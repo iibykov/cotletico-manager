@@ -1,0 +1,9 @@
+services:
+  manager:
+    build: .
+    ports:
+      - "127.0.0.1:8822:8822"
+    volumes:
+      - tournaments:/saves
+volumes:
+  tournaments:
