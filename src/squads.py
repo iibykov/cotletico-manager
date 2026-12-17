@@ -8,13 +8,40 @@ from src.team import Team
 DATA = Path(__file__).resolve().parents[1] / "data"
 GROUPS = json.loads((DATA / "group.json").read_text())
 TEAMS = {t.name: t for t in Team.from_json_file(DATA / "players.json", DATA / "flags.json")}
-NAMES = dict(
-    zip(
-        (t for g in GROUPS.values() for t in g),
-        "Катар Эквадор Сенегал Нидерланды Англия Иран США Уэльс Аргентина Саудовская_Аравия Мексика Польша Франция Австралия Дания Тунис Испания Коста-Рика Германия Япония Бельгия Канада Марокко Хорватия Бразилия Сербия Швейцария Камерун Португалия Гана Уругвай Южная_Корея".split(),
-        strict=True,
-    )
-)
+NAMES = {
+    "Qatar": "Катар",
+    "Ecuador": "Эквадор",
+    "Senegal": "Сенегал",
+    "Netherlands": "Нидерланды",
+    "England": "Англия",
+    "Iran": "Иран",
+    "USA": "США",
+    "Wales": "Уэльс",
+    "Argentina": "Аргентина",
+    "Saudi_Arabia": "Саудовская Аравия",
+    "Mexico": "Мексика",
+    "Poland": "Польша",
+    "France": "Франция",
+    "Australia": "Австралия",
+    "Denmark": "Дания",
+    "Tunisia": "Тунис",
+    "Spain": "Испания",
+    "Costa_Rica": "Коста-Рика",
+    "Germany": "Германия",
+    "Japan": "Япония",
+    "Belgium": "Бельгия",
+    "Canada": "Канада",
+    "Morocco": "Марокко",
+    "Croatia": "Хорватия",
+    "Brazil": "Бразилия",
+    "Serbia": "Сербия",
+    "Switzerland": "Швейцария",
+    "Cameroon": "Камерун",
+    "Portugal": "Португалия",
+    "Ghana": "Гана",
+    "Uruguay": "Уругвай",
+    "South_Korea": "Южная Корея",
+}
 FORMATIONS = ["4-4-2", "4-3-3", "3-5-2", "4-5-1", "5-3-2", "3-4-3", "5-4-1"]
 TACTICS = ["style", "press", "tempo", "passing", "width", "line"]
 POSITIONS = {
@@ -34,7 +61,7 @@ LABELS = {
 def catalogue(team):
     t = TEAMS[team]
     return dict(
-        name=NAMES[team].replace("_", " "),
+        name=NAMES[team],
         rating=round(t.get_rating() / 11, 1),
         flag=t.flag.split("/")[-1],
         players=[
@@ -51,7 +78,7 @@ def catalogue(team):
 
 
 CATALOG = {t: catalogue(t) for t in TEAMS}
-if set(CATALOG) != set(NAMES):
+if set(CATALOG) != set(NAMES) or set(CATALOG) != {t for g in GROUPS.values() for t in g}:
     raise ValueError("Group and squad lists disagree")
 
 

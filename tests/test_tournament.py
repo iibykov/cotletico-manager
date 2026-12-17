@@ -88,3 +88,44 @@ def test_autosave(tmp_path, monkeypatch):
     assert c.get(path).json()["live"]["minute"] == 12
     assert c.post(path, json={"action": "finish", "rev": 3}).json()["champion"]
     assert c.get("/api/games").json()[0]["played"] == 64
+
+
+def test_every_team_can_start():
+    for team in CATALOG:
+        g = new(team, 0)
+        assert team in g["pending"][0]["teams"]
+        assert all(team not in m["teams"] for m in g["results"])
+
+
+def test_decisions_and_recovery():
+    from src.tournament import recover
+
+    g = new("Qatar", 0)
+    start(g)
+    m = g["live"]
+    s = g["states"]["Qatar"]
+    sent, hurt, booked = s["xi"][1:4]
+    m["sent"][0] = [sent]
+    m["hurt"][0] = [hurt]
+    s["yellows"][booked] = 1
+    m["booked"][0] = [booked]
+    recover(s, m, 0, "Qatar")
+    assert set(s["xi"]).isdisjoint({sent, hurt, booked})
+    assert s["ban"][sent] == s["ban"][booked] == s["injury"][hurt] == 1
+    for key in ("sent", "hurt", "booked"):
+        m[key][0] = []
+    recover(s, m, 0, "Qatar")
+    assert not any(s["injury"] + s["ban"])
+
+
+def test_no_duplicate_live_fixture(tmp_path, monkeypatch):
+    monkeypatch.setattr(api, "DB", tmp_path / "game.sqlite")
+    c = TestClient(api.app)
+    game = c.post("/api/games", json={"team": "Qatar", "seed": 25}).json()
+    path = "/api/games/1"
+    live = c.post(path, json={"action": "start", "rev": 1}).json()
+    assert live["live"]["number"] == 1 and len(live["pending"]) == 47
+    bad = game["squad"]
+    bad["xi"][1] = bad["xi"][0]
+    assert c.post(path, json={"action": "lineup", "rev": 2, "lineup": bad}).status_code == 422
+    assert c.get(path).json()["rev"] == 2

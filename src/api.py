@@ -56,12 +56,18 @@ def save(db, id, rev, g):
 
 
 def view(id, rev, g, partial=False):
-    result = dict(id=id, rev=rev, team=g["team"], live=g["live"], squad=g["states"].get(g["team"]))
+    result = dict(
+        id=id,
+        rev=rev,
+        team=g["team"],
+        live=g["live"],
+        pending=g["pending"],
+        squad=g["states"].get(g["team"]),
+    )
     if not partial:
         result.update(
             seed=g["seed"],
             results=g["results"],
-            pending=g["pending"],
             champion=g["champion"],
             tables=tables(g),
             **awards(g),
