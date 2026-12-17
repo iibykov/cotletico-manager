@@ -1,9 +1,10 @@
-from src.player import PlayerStatus, Player
 import json
+
+from src.player import Player, PlayerStatus
 
 
 class Team:
-    def __init__(self, name, players, formation='4-4-2', flag=None, coach=''):
+    def __init__(self, name, players, formation="4-4-2", flag=None, coach=""):
         self.name = name
         self.flag = flag
         self.players = players
@@ -12,9 +13,13 @@ class Team:
 
     @staticmethod
     def __check_formation(formation: str) -> str:
-        default_formation = '4-4-2'
-        if not isinstance(formation, str) or len(formation.split('-')) != 3 or \
-                not all([i.isdigit() for i in (formation.split('-'))]) or sum(map(int, formation.split('-'))) != 10:
+        default_formation = "4-4-2"
+        if (
+            not isinstance(formation, str)
+            or len(formation.split("-")) != 3
+            or not all([i.isdigit() for i in (formation.split("-"))])
+            or sum(map(int, formation.split("-"))) != 10
+        ):
             return default_formation
         return formation
 
@@ -26,14 +31,14 @@ class Team:
             for player_info in data[team_name]:
                 pl = Player(**player_info)
                 players.append(pl)
-                pl.statistics = dict({'injured': False, 'red': False})
+                pl.statistics = dict({"injured": False, "red": False})
             tm = Team(team_name, players, flag=flags[team_name])
             teams.append(tm)
         return teams
 
     @staticmethod
     def from_json_file(players_filename: str, flags_filename: str):
-        data = ''
+        data = ""
         with open(players_filename) as files:
             text = files.read()
             data = json.loads(text)
@@ -59,19 +64,19 @@ class Team:
         return players
 
     def get_defenders(self, status: PlayerStatus = None, number: int = None):
-        return self.get_players_by_position(('LB', 'CB', 'RB', 'LWB', 'RWB'), status, number)
+        return self.get_players_by_position(("LB", "CB", "RB", "LWB", "RWB"), status, number)
 
     def get_goalkeepers(self, status: PlayerStatus = None, number: int = None):
-        return self.get_players_by_position(('GK',), status, number)
+        return self.get_players_by_position(("GK",), status, number)
 
     def get_forwards(self, status: PlayerStatus = None, number: int = None):
-        return self.get_players_by_position(('LW', 'RW', 'ST', 'SS'), status, number)
+        return self.get_players_by_position(("LW", "RW", "ST", "SS"), status, number)
 
     def get_midfielders(self, status: PlayerStatus = None, number: int = None):
-        return self.get_players_by_position(('CDM', 'LM', 'CM', 'RM', 'CAM'), status, number)
+        return self.get_players_by_position(("CDM", "LM", "CM", "RM", "CAM"), status, number)
 
     def ideal_squad(self):
-        def_slots, mid_slots, frw_slots = map(int, self.formation.split('-'))
+        def_slots, mid_slots, frw_slots = map(int, self.formation.split("-"))
 
         goalkeepers = self.get_goalkeepers(PlayerStatus.OK, 1)
         defenders = self.get_defenders(PlayerStatus.OK, def_slots)

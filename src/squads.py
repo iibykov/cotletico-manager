@@ -1,0 +1,149 @@
+"""Static player catalogue and per-career squad management."""
+
+import json
+from pathlib import Path
+
+from src.team import Team
+
+DATA = Path(__file__).resolve().parents[1] / "data"
+GROUPS = json.loads((DATA / "group.json").read_text())
+TEAMS = {t.name: t for t in Team.from_json_file(DATA / "players.json", DATA / "flags.json")}
+NAMES = dict(
+    zip(
+        (t for g in GROUPS.values() for t in g),
+        "Катар Эквадор Сенегал Нидерланды Англия Иран США Уэльс Аргентина Саудовская_Аравия Мексика Польша Франция Австралия Дания Тунис Испания Коста-Рика Германия Япония Бельгия Канада Марокко Хорватия Бразилия Сербия Швейцария Камерун Португалия Гана Уругвай Южная_Корея".split(),
+        strict=True,
+    )
+)
+FORMATIONS = ["4-4-2", "4-3-3", "3-5-2", "4-5-1", "5-3-2", "3-4-3", "5-4-1"]
+TACTICS = ["style", "press", "tempo", "passing", "width", "line"]
+POSITIONS = {
+    "GK": "G",
+    **dict.fromkeys("LB CB RB LWB RWB".split(), "D"),
+    **dict.fromkeys("CDM LM CM RM CAM".split(), "M"),
+    **dict.fromkeys("LW RW ST SS".split(), "F"),
+}
+LABELS = {
+    "C. Ronaldo": "Ronaldo",
+    "Neymar": "Neymar",
+    "Alisson": "Alisson",
+    "Bruno Miguel": "B. Fernandes",
+}
+
+
+def catalogue(team):
+    t = TEAMS[team]
+    return dict(
+        name=NAMES[team].replace("_", " "),
+        rating=round(t.get_rating() / 11, 1),
+        flag=t.flag.split("/")[-1],
+        players=[
+            dict(
+                name=f"{p.name} {p.surname}" if p.name != p.surname else p.name,
+                short=LABELS.get(p.name, p.surname),
+                pos=p.position,
+                role=POSITIONS[p.position],
+                rating=p.rating,
+            )
+            for p in t.players
+        ],
+    )
+
+
+CATALOG = {t: catalogue(t) for t in TEAMS}
+if set(CATALOG) != set(NAMES):
+    raise ValueError("Group and squad lists disagree")
+
+
+def slots(formation):
+    return "G" + "".join(role * int(n) for role, n in zip("DMF", formation.split("-"), strict=True))
+
+
+def fresh(team):
+    n = len(CATALOG[team]["players"])
+    s = dict(
+        formation="4-4-2",
+        tactic=dict.fromkeys(TACTICS, 0),
+        xi=[],
+        energy=[100.0] * n,
+        injury=[0] * n,
+        ban=[0] * n,
+        yellows=[0] * n,
+        captain=None,
+        penalty=None,
+        setpiece=None,
+    )
+    auto(team, s)
+    return s
+
+
+def effective(p, energy, role):
+    penalty = 0 if role == p["role"] else (35 if "G" in (role, p["role"]) else 8)
+    return p["rating"] - penalty - (100 - energy) * 0.22
+
+
+def available(s, i):
+    return not (s["injury"][i] or s["ban"][i])
+
+
+def assign(team, s):
+    players = CATALOG[team]["players"]
+    for key, bonus in [("captain", ""), ("penalty", "F"), ("setpiece", "M")]:
+        if s[key] not in s["xi"] or s[key] is None:
+            s[key] = max(
+                (i for i in s["xi"] if i is not None),
+                key=lambda i: players[i]["rating"] + 5 * (players[i]["role"] == bonus),
+            )
+
+
+def auto(team, s):
+    players = CATALOG[team]["players"]
+    pool = [i for i in range(len(players)) if available(s, i)]
+    if len(pool) < 11:
+        raise ValueError("Недостаточно доступных игроков")
+    s["xi"] = []
+    for role in slots(s["formation"]):
+        i = max(
+            pool,
+            key=lambda i: (players[i]["role"] == role, effective(players[i], s["energy"][i], role)),
+        )
+        s["xi"].append(i)
+        pool.remove(i)
+    assign(team, s)
+
+
+def choose(team, s, form, xi, tactic, roles, live=None):
+    if (
+        form not in FORMATIONS
+        or set(tactic) != set(TACTICS)
+        or any(v not in (-1, 0, 1) for v in tactic.values())
+    ):
+        raise ValueError("Неверные настройки тактики")
+    ids = [i for i in xi if i is not None]
+    if (
+        len(xi) != 11
+        or len(ids) != len(set(ids))
+        or len(ids) != len(set(s["xi"]) - {None})
+        or xi[0] is None
+        or any(i < 0 or i >= len(s["energy"]) or not available(s, i) for i in ids)
+    ):
+        raise ValueError("Проверьте состав и доступность игроков")
+    if set(roles) != {"captain", "penalty", "setpiece"} or not set(roles.values()) <= set(ids):
+        raise ValueError("Назначьте капитана и исполнителей из состава")
+    if live:
+        side = live["teams"].index(team)
+        left = live["out"][side]
+        incoming = set(ids) - set(s["xi"])
+        outgoing = set(s["xi"]) - set(ids) - {None}
+        if incoming.intersection(left) or live["subs"][side] + len(incoming) > 5 + (
+            live["minute"] >= 90
+        ):
+            raise ValueError("Замена невозможна")
+        for old, new in zip(sorted(outgoing), sorted(incoming), strict=True):
+            left.append(old)
+            live["subs"][side] += 1
+            live["events"].append(
+                dict(minute=live["minute"], side=side, kind="sub", player=new, other=old)
+            )
+            live["used"][side].append(new)
+    s.update(formation=form, xi=xi, tactic=tactic, **roles)

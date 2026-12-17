@@ -1,4 +1,6 @@
 import unittest
+
+from src.squads import DATA
 from src.team import Team
 
 
@@ -7,7 +9,7 @@ class TestPlayer(unittest.TestCase):
         """
         Initializing a national team from a text file
         """
-        teams = Team.from_json_file('../data/players.json', '../data/flags.json')
+        teams = Team.from_json_file(DATA / "players.json", DATA / "flags.json")
         self.team = teams[0]
 
     def test_get_goalkeepers_all(self):
@@ -22,7 +24,7 @@ class TestPlayer(unittest.TestCase):
         self.assertEqual(best_forward.rating, 90)  # 'Harry Kane' 90
 
     def test_ideal_squad(self):
-        self.assertEqual(len(self.team.ideal_squad), 11)
+        self.assertEqual(len(self.team.ideal_squad()), 11)
         self.assertEqual(self.team.get_rating(), 941)
 
 

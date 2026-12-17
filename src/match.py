@@ -1,27 +1,145 @@
-from enum import Enum
-from src.team import Team
+"""One ledger of match events, including shoot-outs separate from regulation goals."""
+
+from src.squads import CATALOG, assign, available, choose, effective, slots
 
 
-class MatchStatus(Enum):
-    NOT_PLAYED = 0
-    PLAYED = 1
+def kickoff(fixture, seed):
+    return dict(
+        **fixture,
+        minute=0,
+        events=[],
+        stats=[
+            dict.fromkeys(
+                [
+                    "possession",
+                    "shots",
+                    "onTarget",
+                    "xg",
+                    "corners",
+                    "fouls",
+                    "yellow",
+                    "red",
+                    "fair",
+                ],
+                0,
+            )
+            for _ in range(2)
+        ],
+        score=[0, 0],
+        pens=None,
+        winner=None,
+        seed=seed,
+        subs=[0, 0],
+        out=[[], []],
+        used=[[], []],
+        booked=[[], []],
+        sent=[[], []],
+        hurt=[[], []],
+        owner=0,
+        phase="build",
+    )
 
 
-class Match:
-    def __init__(self, number, stadium, date, host: Team, guest: Team, status=MatchStatus.NOT_PLAYED,
-                 attendance=None, events=None, statistics=None):
-        self.number = number
-        self.stadium = stadium
-        self.date = date
-        self.host = host
-        self.guest = guest
-        self.status = status
-        self.attendance = attendance
-        self.events = events
-        self.statistics = statistics
+def record(m, side, kind, player=None, other=None):
+    m["events"].append(dict(minute=m["minute"], side=side, kind=kind, player=player, other=other))
+    if kind == "goal":
+        m["score"][side] += 1
 
-    def add_event(self, event):
-        self.events.append(event)
 
-    def update_statistics(self, statistics):
-        self.statistics = statistics
+def strength(team, s):
+    players = CATALOG[team]["players"]
+    lines = {r: [] for r in "GDMF"}
+    for r, i in zip(slots(s["formation"]), s["xi"]):
+        if i is not None:
+            lines[r].append(effective(players[i], s["energy"][i], r))
+
+    def avg(r, n):
+        return sum(lines[r]) / max(1, len(lines[r])) + 3 * (len(lines[r]) - n)
+
+    captain = (players[s["captain"]]["rating"] - 75) * 0.1
+    return (avg("G", 1), avg("D", 4) + captain, avg("M", 4) + captain, avg("F", 2) + captain)
+
+
+def automatic_sub(m, side, s):
+    t = m["teams"][side]
+    players = CATALOG[t]["players"]
+    bench = [
+        i
+        for i in range(len(players))
+        if available(s, i)
+        and i not in s["xi"]
+        and i not in m["out"][side]
+        and players[i]["role"] != "G"
+    ]
+    if not bench or m["subs"][side] >= 5 + (m["minute"] >= 90):
+        return
+    xi = s["xi"][:]
+    index = min([j for j in range(1, 11) if xi[j] is not None], key=lambda j: s["energy"][xi[j]])
+    role = slots(s["formation"])[index]
+    xi[index] = max(bench, key=lambda i: effective(players[i], s["energy"][i], role))
+    tmp = dict(s, xi=xi)
+    assign(t, tmp)
+    choose(
+        t,
+        s,
+        s["formation"],
+        xi,
+        s["tactic"],
+        {k: tmp[k] for k in ("captain", "penalty", "setpiece")},
+        m,
+    )
+
+
+def foul(m, side, s, rng):
+    stat = m["stats"][side]
+    stat["fouls"] += 1
+    player = rng.choice([p for p in s["xi"][1:] if p is not None])
+    draw = rng.random()
+    if draw >= 0.164 or len([i for i in s["xi"] if i is not None]) <= 7:
+        return
+    second = player in m["booked"][side]
+    if draw >= 0.006:
+        stat["yellow"] += 1
+        if not second:
+            m["booked"][side].append(player)
+            stat["fair"] += 1
+            record(m, side, "yellow", player)
+            return
+    stat["red"] += 1
+    stat["fair"] += 2 if draw >= 0.006 else 4
+    m["sent"][side].append(player)
+    m["out"][side].append(player)
+    s["xi"][s["xi"].index(player)] = None
+    assign(m["teams"][side], s)
+    record(m, side, "second" if draw >= 0.006 else "red", player)
+
+
+def shootout(m, squads, rng):
+    m["pens"] = [0, 0]
+    orders = []
+    for t, s in zip(m["teams"], squads):
+        ps = CATALOG[t]["players"]
+        orders.append(
+            sorted(
+                [i for i in s["xi"] if i is not None],
+                key=lambda i: (i == s["penalty"], ps[i]["rating"]),
+                reverse=True,
+            )
+        )
+    size = min(map(len, orders))
+    kicks = [0, 0]
+    while True:
+        for i in range(2):
+            p = orders[i][kicks[i] % size]
+            rating = CATALOG[m["teams"][i]]["players"][p]["rating"]
+            keeper = CATALOG[m["teams"][1 - i]]["players"][squads[1 - i]["xi"][0]]["rating"]
+            goal = rng.random() < 0.76 + (rating - keeper) * 0.004
+            record(m, i, "converted" if goal else "missed", p)
+            m["pens"][i] += int(goal)
+            kicks[i] += 1
+            if max(kicks) <= 5 and any(
+                m["pens"][j] > m["pens"][1 - j] + 5 - kicks[1 - j] for j in (0, 1)
+            ):
+                return
+        if kicks[0] >= 5 and m["pens"][0] != m["pens"][1]:
+            return

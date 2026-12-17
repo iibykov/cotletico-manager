@@ -1,35 +1,132 @@
-from match_event_generator import MatchEventGenerator
-from schedule import Schedule
-from match import Match, MatchStatus
+"""Serializable tournament state. No live objects or process-local RNG in saves."""
+
+from collections import Counter
+
+from src.match import kickoff
+from src.match_event_generator import advance
+from src.schedule import fixtures, playoff
+from src.squads import CATALOG, TEAMS, auto, available, fresh
 
 
-class Tournament:
-    def __init__(self, name: str, schedule: Schedule, teams, groups):
-        self.name = name
-        self.schedule = schedule
-        self.teams = teams
-        self.groups = groups
-        self.generator = MatchEventGenerator()
+def new(team, seed):
+    if team is not None and team not in TEAMS:
+        raise ValueError("Неизвестная сборная")
+    g = dict(
+        team=team,
+        seed=seed,
+        states={t: fresh(t) for t in TEAMS},
+        results=[],
+        live=None,
+        pending=fixtures(),
+        champion=None,
+    )
+    if team:
+        seek(g)
+    return g
 
-    def __get_team(self, team_name: str):
-        for team in self.teams:
-            if team.name == team_name:
-                return team
-        return None
 
-    def run(self):
-        while self.schedule.has_next_match():
-            self.play_next_match()
+def start(g):
+    if g["live"] or not g["pending"]:
+        raise ValueError("Матч недоступен")
+    f = g["pending"].pop(0)
+    m = kickoff(f, g["seed"] * 100 + f["number"])
+    for i, t in enumerate(m["teams"]):
+        s = g["states"][t]
+        if t != g["team"]:
+            auto(t, s)
+        m["used"][i] = s["xi"][:]
+    g["live"] = m
 
-    def play_next_match(self):
-        match = self.schedule.get_next_match()
-        host = self.__get_team(match.host)
-        guest = self.__get_team(match.guest)
 
-        # if unknown team
-        if host is not None and guest is not None:
-            self.generator.play_match(match, host, guest)
-        self.schedule.set_match_status(match.number, MatchStatus.PLAYED)
+def recover(s, m, i, team):
+    for p, val in enumerate(s["energy"]):
+        s["energy"][p] = min(100, val + 27)
+        s["injury"][p] = max(0, s["injury"][p] - 1)
+        s["ban"][p] = max(0, s["ban"][p] - 1)
+    for p in m["hurt"][i]:
+        s["injury"][p] = 1
+    for p in m["booked"][i]:
+        s["yellows"][p] += 1
+        if s["yellows"][p] == 2:
+            s["ban"][p] = 1
+            s["yellows"][p] = 0
+    for p in m["sent"][i]:
+        s["ban"][p] = 1
+        s["yellows"][p] = 0
+    if m["number"] >= 57:
+        s["yellows"] = [0] * len(s["yellows"])
+    # Emergency clearance for very small historic rosters, never reinstate a red card first.
+    for field in ("injury", "ban"):
+        for p in range(len(s[field])):
+            if sum(available(s, j) for j in range(len(s[field]))) >= 11:
+                break
+            s[field][p] = 0
+    if None in s["xi"] or any(not available(s, p) for p in s["xi"]):
+        auto(team, s)
 
-    def get_winner(self):
-        pass
+
+def play(g, steps=120):
+    if not g["live"]:
+        start(g)
+    m = g["live"]
+    if not advance(m, g["states"], g["team"], steps):
+        return False
+    for i, t in enumerate(m["teams"]):
+        recover(g["states"][t], m, i, t)
+    for k in ("seed", "lines", "phase", "owner", "booked", "hurt", "sent", "out"):
+        m.pop(k, None)
+    g["results"].append(m)
+    g["live"] = None
+    if not g["pending"]:
+        g["pending"] = playoff(g)
+        if not g["pending"]:
+            g["champion"] = m["winner"]
+    return True
+
+
+def seek(g):
+    """Stop before the manager's next game, or before the final for spectators."""
+    while (
+        g["pending"]
+        and g["team"] not in g["pending"][0]["teams"]
+        and g["pending"][0]["number"] != 64
+    ):
+        play(g)
+
+
+def finish(g):
+    while not g["champion"]:
+        play(g)
+
+
+def awards(g):
+    counts = Counter()
+    for m in g["results"]:
+        for t, ids in zip(m["teams"], m["used"]):
+            for p in ids:
+                counts[t, p, "played"] += 1
+        for e in m["events"]:
+            t = m["teams"][e["side"]]
+            p = e["player"]
+            if e["kind"] == "goal":
+                counts[t, p, "goals"] += 1
+                if e["other"] is not None:
+                    counts[t, e["other"], "assists"] += 1
+            elif e["kind"] in ("yellow", "red", "second"):
+                counts[t, p, "cards"] += 1
+    ranking = []
+    for (t, p, k), v in counts.items():
+        if k != "played":
+            continue
+        goals, assists, cards = (counts[t, p, c] for c in ("goals", "assists", "cards"))
+        rating = goals * 5 + assists * 3 + v - cards * 2
+        ranking.append(
+            dict(team=t, id=p, goals=goals, assists=assists, played=v, cards=cards, value=rating)
+        )
+    ranking.sort(key=lambda r: -r["value"])
+    best = []
+    for role, n in zip("GDMF", [1, 4, 3, 3]):
+        best.extend(
+            [r for r in ranking if CATALOG[r["team"]]["players"][r["id"]]["role"] == role][:n]
+        )
+    return dict(ranking=ranking, best=best)
