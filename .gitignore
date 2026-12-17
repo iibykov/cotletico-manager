@@ -130,3 +130,9 @@ dmypy.json
 
 # IntellijIdea files
 .idea/
+node_modules/
+*.sqlite*
+playwright-report/
+test-results/
+.ruff_cache/
+.DS_Store

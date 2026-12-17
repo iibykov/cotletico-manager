@@ -7223,7 +7223,7 @@
     {
       "name": "Riley",
       "surname": "McGree",
-      "position": "СМ",
+      "position": "CM",
       "rating": 70,
       "birthdate": "11/02/1998",
       "number": 14,
@@ -7233,7 +7233,7 @@
     {
       "name": "Trent",
       "surname": "Sainsbury",
-      "position": "СB",
+      "position": "CB",
       "rating": 72,
       "birthdate": "01/05/1992",
       "number": 20,
@@ -7341,7 +7341,7 @@
       "statistics": []
     }
   ],
-  "Costa-Rica": [
+  "Costa_Rica": [
     {
       "name": "Keylor",
       "surname": "Navas",
