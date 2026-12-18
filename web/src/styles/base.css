@@ -1,0 +1,265 @@
+:root {
+  --ink: #071414;
+  --panel: #102322;
+  --line: #ffffff17;
+  --muted: #a3b8b4;
+  --lime: #ccff49;
+  --heading: "Oswald Variable", sans-serif;
+  color: #f4f9f6;
+  background: var(--ink);
+  font:
+    15px/1.5 "Manrope Variable",
+    sans-serif;
+  font-weight: 550;
+  color-scheme: dark;
+  font-variant-numeric: tabular-nums;
+}
+* {
+  box-sizing: border-box;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  transition:
+    background 0.16s,
+    color 0.16s,
+    border-color 0.16s,
+    transform 0.16s;
+}
+button:disabled {
+  cursor: default;
+}
+button:not(.fixture, .tie):disabled {
+  opacity: 0.52;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+svg {
+  flex-shrink: 0;
+}
+button svg,
+.meta svg,
+.link svg,
+nav svg {
+  width: 18px;
+  height: 18px;
+}
+select,
+input {
+  background: #071918;
+  padding: 11px 15px;
+  border: 1px solid #ffffff2e;
+  border-radius: 8px;
+  color: white;
+  font-weight: 700;
+}
+h1,
+h2,
+.brand,
+.versus strong,
+.scoreboard > div {
+  font-family: var(--heading);
+  font-weight: 600;
+  line-height: 1.12;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+h1 {
+  font-size: clamp(34px, 4.2vw, 56px);
+  margin: 8px 0 30px;
+}
+h2 {
+  font-size: 32px;
+}
+h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 19px;
+}
+h4,
+.eyebrow,
+footer {
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.13em;
+  font-weight: 800;
+  color: var(--muted);
+}
+small,
+.muted,
+.meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+.lime,
+.eyebrow,
+.link,
+.brand span,
+.active {
+  color: var(--lime);
+}
+.app {
+  background:
+    radial-gradient(ellipse at 30% 0%, #12332e, transparent 55%), var(--ink);
+  min-height: 100svh;
+}
+.shell {
+  width: min(90%, 1250px);
+  margin-inline: auto;
+}
+.bar,
+.brand,
+nav,
+nav button,
+.tools,
+.tools button,
+.primary,
+.secondary,
+.link,
+.actions,
+.team,
+.row,
+.eyebrow,
+.between,
+.meta,
+.pill,
+.goal,
+.heading,
+footer,
+.panel.save {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bar,
+.between,
+.heading {
+  justify-content: space-between;
+}
+header {
+  border-bottom: 1px solid var(--line);
+  background: #051210bf;
+}
+.bar {
+  min-height: 76px;
+}
+.brand {
+  font-size: 20px;
+  gap: 4px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  transform: skew(-6deg);
+}
+.brand img {
+  width: 42px;
+  margin-right: 8px;
+}
+nav {
+  gap: 4px;
+}
+nav button,
+.tools button {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 750;
+}
+nav button {
+  color: #c3d2cb;
+  gap: 7px;
+}
+nav .active,
+.tabs .active,
+.slider .active {
+  color: var(--lime);
+  background: #ccff4916;
+}
+nav button:hover,
+.tools button:hover,
+.tabs button:hover,
+.slider button:hover {
+  background: #ffffff10;
+}
+.tools button:last-child {
+  border: 1px solid #ffffff35;
+}
+.primary,
+.secondary {
+  padding: 0 20px;
+  min-height: 48px;
+  justify-content: center;
+  border-radius: 9px;
+  font-weight: 800;
+  font-size: 15px;
+}
+.primary {
+  color: #0a190d;
+  background: var(--lime);
+  box-shadow: 0 4px 24px #c1ff4010;
+}
+.primary:not(:disabled):hover {
+  background: #e2ff8a;
+  transform: translateY(-1px);
+}
+.secondary {
+  background: #142c2bee;
+  border: 1px solid #ffffff26;
+  color: white;
+}
+.secondary:not(:disabled):hover,
+.panel.save:hover,
+.tie:not(:disabled):hover {
+  background: #23413d;
+  border-color: #bcf14c77;
+}
+.link {
+  font-size: 14px;
+  font-weight: 750;
+  gap: 5px;
+}
+.link:hover {
+  color: white;
+}
+.full {
+  width: 100%;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #010d0cbf;
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  z-index: 5;
+}
+.dialog {
+  width: min(420px, 95vw);
+}
+.loader,
+.error {
+  position: fixed;
+  bottom: 22px;
+  right: 24px;
+  padding: 15px;
+  border-radius: 12px;
+  display: flex;
+  gap: 15px;
+  z-index: 6;
+  background: #243c37;
+}
+.error {
+  background: #933d30;
+}
+.dialog {
+  max-height: 92svh;
+  overflow: auto;
+}

@@ -1,0 +1,57 @@
+.matchcols:has(.pitchview) > section:last-child {
+  grid-column: 1/-1;
+}
+.matchcols:has(.pitchview) > section:last-child {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 28px;
+}
+.matchcols:has(.pitchview) > section:last-child h3 {
+  grid-column: 1/-1;
+}
+.playname,
+.teamselect {
+  margin: 12px 0;
+  justify-content: center;
+  min-height: 41px;
+}
+.playname select {
+  font-size: 13px;
+  max-width: 70%;
+  padding: 8px;
+}
+.teamselect button {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  padding: 7px;
+  border-radius: 6px;
+}
+.teamselect button.active {
+  background: #cbff4912;
+}
+.grass {
+  display: block;
+  width: 100%;
+  background:
+    repeating-linear-gradient(45deg, #ffffff02 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse, #237259, #104431);
+  border-radius: 8px;
+}
+.shotdot {
+  cursor: pointer;
+}
+.shotdot:hover,
+.shotdot:focus {
+  stroke: white;
+  stroke-width: 0.7;
+}
+.pitchinfo {
+  min-height: 24px;
+}
+.matchcols:has(.pitchview) .feed {
+  max-height: 490px;
+}

@@ -1,0 +1,195 @@
+.scorebox {
+  margin-bottom: 20px;
+  padding: 22px;
+}
+.scoreboard {
+  max-width: 790px;
+  margin: 20px auto;
+}
+.scoreboard > section {
+  min-width: 130px;
+}
+.scoreboard h1 {
+  font-size: 64px;
+  margin: 4px 0 0;
+}
+.scoreboard .flag {
+  width: 68px;
+  height: 46px;
+  margin-bottom: 10px;
+}
+.progress,
+.meter {
+  height: 4px;
+  background: #ffffff1a;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress {
+  margin: 25px auto;
+  max-width: 730px;
+}
+.progress div {
+  transition: width 0.2s;
+}
+.feed {
+  max-height: 430px;
+  overflow: auto;
+  margin-top: 14px;
+}
+.moment {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 11px 6px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  margin: 0;
+}
+.moment small {
+  display: block;
+  font-size: 11px;
+}
+.moment b {
+  width: 36px;
+  flex-shrink: 0;
+  text-align: center;
+  color: #b1c2bd;
+}
+.moment.goal,
+.moment.converted {
+  background: #ccff4912;
+  color: var(--lime);
+}
+.moment.yellow {
+  color: #ffd86d;
+}
+.moment.red,
+.moment.second,
+.moment.missed,
+.sent {
+  color: #ff826b;
+}
+.stat {
+  font-size: 13px;
+  margin-top: 18px;
+  color: var(--muted);
+}
+.stat b {
+  color: white;
+  font-size: 15px;
+}
+.meter {
+  margin-top: 6px;
+}
+.scorers {
+  display: flex;
+  justify-content: space-between;
+  margin: auto;
+  max-width: 780px;
+  color: #d4e4df;
+  font-size: 13px;
+  font-weight: 700;
+}
+.scorers > div {
+  width: 44%;
+}
+.moment.var,
+.review {
+  color: #8ce5ff;
+  background: #183c46;
+}
+.moment.confirmed {
+  color: var(--lime);
+}
+.moment.disallowed {
+  color: #ff9978;
+}
+.moment.forward,
+.moment.woodwork,
+.moment.coach,
+.moment.bench,
+.moment.clearance {
+  color: #ffd69a;
+}
+.moment > svg {
+  margin-left: auto;
+  margin-right: 8px;
+}
+.review {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  font-weight: 800;
+  border-radius: 8px;
+}
+.weather,
+.stadiumsound,
+.teamselect,
+.playname,
+.mental {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.weather {
+  color: #def0da;
+}
+.stadiumsound {
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+.stadiumsound input {
+  width: 80px;
+  padding: 0;
+  accent-color: var(--lime);
+}
+.briefing {
+  margin-top: 16px;
+}
+.talks p,
+.pitchinfo,
+.mental {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+.mood {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 12px 0 20px;
+  font-size: 13px;
+}
+.mood b,
+.mental b {
+  color: var(--lime);
+}
+.mood .meter {
+  height: 5px;
+}
+.talks button {
+  font-size: 13px;
+}
+.interval {
+  width: min(100%, 560px);
+}
+.interval h3 {
+  margin-bottom: 12px;
+  justify-content: center;
+}
+.interval .actions {
+  margin-top: 15px;
+}
+.moment.own {
+  color: #fba688;
+}
+.moment.plan,
+.moment.free,
+.moment.added {
+  color: #94dbff;
+}
+.moment b {
+  min-width: 42px;
+}

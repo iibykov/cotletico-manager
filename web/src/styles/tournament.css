@@ -1,0 +1,310 @@
+.content {
+  padding-top: 42px;
+  padding-bottom: 50px;
+}
+.panel,
+.groups section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.pad,
+.tablewrap h3 {
+  padding: 24px;
+}
+.cols,
+.choose,
+.groups,
+.stack,
+.hub {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+.cols {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.choose {
+  grid-template-columns: minmax(0, 1fr) 340px;
+}
+.groups {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.groups section {
+  padding: 12px;
+}
+.groups h4 {
+  padding: 5px 12px 10px;
+}
+.groups button {
+  width: 100%;
+  padding: 11px 12px;
+  display: flex;
+  justify-content: space-between;
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+.groups button b {
+  color: var(--muted);
+}
+.groups button:hover,
+.fixture:not(:disabled):hover,
+.bench button:hover {
+  background: #ffffff0c;
+}
+.groups .selected,
+.picked.row {
+  color: var(--lime);
+  background: #c9ff4912;
+  border-color: var(--lime);
+}
+.flag {
+  width: 25px;
+  height: 18px;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 1px 5px #0003;
+  flex-shrink: 0;
+}
+.team {
+  font-weight: 750;
+}
+.profile {
+  position: sticky;
+  top: 20px;
+}
+.profiletop {
+  text-align: center;
+  background: radial-gradient(at top, #29534c, #142d29);
+  padding: 30px;
+}
+.profiletop .flag {
+  width: 76px;
+  height: 54px;
+  margin: 0 auto 15px;
+}
+.profiletop span {
+  color: #b6c8c0;
+  font-size: 14px;
+  display: block;
+  margin-top: 8px;
+}
+.row {
+  width: 100%;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  gap: 14px;
+}
+.goal,
+.pill {
+  font-size: 14px;
+  color: #d4e4df;
+}
+.goal {
+  margin: 20px 0;
+}
+.pill {
+  background: #122d28;
+  padding: 10px 18px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+}
+.goal svg,
+.pill svg {
+  color: var(--lime);
+}
+.heading {
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+.heading h1 {
+  margin-bottom: 0;
+}
+h1 .team {
+  gap: 18px;
+}
+h1 .flag {
+  width: 1.28em;
+  height: 0.89em;
+}
+.hub {
+  grid-template-columns: 1.3fr 1fr;
+}
+.stadium,
+.scorebox {
+  background-position: center;
+  background-size: cover;
+  padding: 38px 20px;
+  text-align: center;
+}
+.stadium .eyebrow,
+.meta,
+.actions,
+.scoreboard .eyebrow {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.start {
+  justify-content: flex-start;
+}
+.meta {
+  margin-top: 10px;
+  color: #eee;
+}
+.versus,
+.scoreboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin: 64px 0;
+}
+.versus > div:nth-child(2),
+.scoreboard > div:nth-child(2) {
+  grid-column: 3;
+  grid-row: 1;
+}
+.versus > div,
+.scoreboard > div {
+  text-align: center;
+  min-width: 0;
+}
+.versus strong,
+.scoreboard > div {
+  font-size: clamp(20px, 2.1vw, 30px);
+  display: block;
+  overflow-wrap: anywhere;
+}
+.versus .flag,
+.scoreboard .flag {
+  width: 86px;
+  height: 60px;
+  margin: 0 auto 20px;
+  border-radius: 6px;
+}
+.versus > b {
+  font: 600 24px "Oswald Variable";
+  color: var(--lime);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: center;
+}
+td,
+th {
+  padding: 14px 5px;
+  white-space: nowrap;
+}
+td:first-child,
+th:first-child {
+  padding-left: 17px;
+}
+td:last-child,
+th:last-child {
+  padding-right: 17px;
+}
+td:nth-child(2),
+th:nth-child(2) {
+  text-align: left;
+}
+th {
+  font-size: 12px;
+  color: var(--muted);
+  background: #0616136b;
+}
+td {
+  border-top: 1px solid var(--line);
+}
+td .row {
+  padding: 0;
+  border: none;
+}
+.mine {
+  background: #ceff490c;
+  color: var(--lime);
+}
+.tablewrap {
+  overflow-x: auto;
+}
+.fixture {
+  display: grid;
+  position: relative;
+  grid-template-columns: 1fr 74px 1fr;
+  width: 100%;
+  gap: 10px;
+  padding: 15px 20px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.fixture .team:first-child {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.fixture .team:last-of-type {
+  text-align: left;
+}
+.fixture b {
+  background: #051615aa;
+  border-radius: 5px;
+  padding: 5px;
+}
+.fixture small {
+  display: block;
+  font-size: 11px;
+}
+.fixture svg {
+  position: absolute;
+  right: 4px;
+  color: var(--muted);
+}
+.champion {
+  background:
+    linear-gradient(90deg, #031311d9, transparent),
+    url(/cup.png) 75% 48% / cover;
+  padding: 56px;
+  margin-bottom: 22px;
+}
+.champion h1 {
+  margin: 20px 0;
+}
+.champion p {
+  margin-bottom: 25px;
+}
+.panel > .link {
+  margin-top: 20px;
+}
+.bracket {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(218px, 1fr));
+  gap: 15px;
+  overflow: auto;
+}
+.bracket section > div {
+  height: 740px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+.tie {
+  width: 100%;
+  padding: 12px 14px;
+  min-height: 72px;
+  font-size: 14px;
+}
+.tie .between + .between {
+  margin-top: 7px;
+}
+.panel.save {
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+}
+.panel.save > *:first-child {
+  min-width: 160px;
+}

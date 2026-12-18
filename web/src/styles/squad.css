@@ -1,0 +1,154 @@
+.pitch {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-around;
+  min-height: 510px;
+  isolation: isolate;
+  border-radius: 12px;
+  background:
+    repeating-linear-gradient(#ffffff04 0 10%, #00000006 10% 20%),
+    radial-gradient(ellipse, #26684b, #124535);
+}
+.markings {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #ffffff4a;
+  z-index: -1;
+  background: linear-gradient(
+    transparent 49.88%,
+    #ffffff4a 50%,
+    transparent 50.12%
+  );
+}
+.markings:after,
+.markings i {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 48%;
+  height: 15%;
+  border: 1px solid #ffffff4a;
+  transform: translateX(-50%);
+}
+.markings i:last-child {
+  bottom: 0;
+}
+.markings:after {
+  width: 24%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.pitchline {
+  display: flex;
+  justify-content: space-evenly;
+}
+.footballer,
+.sent {
+  position: relative;
+  width: 19%;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 4px 0;
+}
+.footballer svg {
+  width: 52px;
+  height: 52px;
+  color: #f6faf8;
+  stroke: #c8ddd9;
+  stroke-width: 1;
+  filter: drop-shadow(0 5px 5px #0005);
+}
+.footballer:hover svg,
+.footballer.picked svg {
+  color: var(--lime);
+  stroke: var(--lime);
+}
+.footballer.bad:not(.picked) svg,
+.warning {
+  color: #ffa86d;
+}
+.footballer b {
+  position: absolute;
+  top: 21px;
+  color: #071414;
+  font-weight: 900;
+}
+.footballer em {
+  position: absolute;
+  top: 9px;
+  right: 8%;
+  background: var(--lime);
+  border-radius: 100%;
+  width: 19px;
+  color: #102322;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 900;
+}
+.footballer span {
+  font-size: 12px;
+  font-weight: 800;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 5px;
+  padding: 3px 6px;
+  background: #071414cc;
+}
+.footballer .energy {
+  width: 64%;
+  height: 4px;
+  padding: 0;
+}
+.energy i,
+.progress div,
+.meter i {
+  height: 100%;
+  display: block;
+  background: var(--lime);
+}
+.tabs,
+.slider > div {
+  display: flex;
+  background: #081918;
+  border-radius: 10px;
+  padding: 4px;
+}
+.tabs button,
+.slider button {
+  padding: 10px 0;
+  flex: 1;
+  font-size: 14px;
+  font-weight: 750;
+  border-radius: 7px;
+}
+.bench {
+  max-height: 590px;
+  overflow: auto;
+  margin-top: 12px;
+}
+.bench button {
+  padding: 15px 9px;
+}
+.bench small:first-child {
+  width: 36px;
+}
+.slider {
+  margin: 18px 0;
+}
+.slider h4 {
+  margin-bottom: 8px;
+}
+.slider select,
+.slider input {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}

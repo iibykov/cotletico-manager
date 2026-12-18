@@ -1,0 +1,322 @@
+@media (min-aspect-ratio: 19/10) {
+  .home:before {
+    background-size:
+      cover,
+      cover,
+      auto 100%;
+    background-position:
+      center,
+      center,
+      right center;
+  }
+}
+@media (max-width: 1110px) {
+  .bar {
+    flex-wrap: wrap;
+    padding: 16px 0;
+  }
+  .bar nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: center;
+  }
+  .choose {
+    grid-template-columns: 1fr 300px;
+  }
+  .groups {
+    grid-template-columns: 1fr;
+  }
+  .hub {
+    grid-template-columns: 1fr;
+  }
+  .hub .stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hub .stack,
+  .cols {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 435px), 1fr));
+  }
+  .shell {
+    width: 94%;
+  }
+  .home .shell {
+    width: 88%;
+  }
+  .hero h1 {
+    font-size: min(10.3vw, 12vh);
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    font-size: 14px;
+  }
+  .home:before {
+    background:
+      linear-gradient(0deg, #001311 2%, #001311eb 36%, transparent 78%),
+      url(/cup.png) 89% top/auto 62% no-repeat;
+  }
+  .home .tools button {
+    padding: 10px;
+    font-size: 12px;
+  }
+  .home .tools span {
+    display: none;
+  }
+  .home .shell {
+    width: 90%;
+  }
+  .home .bar {
+    min-height: 70px;
+  }
+  .brand {
+    font-size: 16px;
+  }
+  .brand img {
+    width: 33px;
+    margin-right: 2px;
+  }
+  .hero {
+    justify-content: flex-end;
+    padding: clamp(195px, 31svh, 340px) 0 18px;
+  }
+  .hero h1 {
+    font-size: clamp(54px, 14vw, 80px);
+    margin: 14px 0 28px;
+  }
+  .hero .eyebrow {
+    letter-spacing: 0.13em;
+    font-size: 10px;
+  }
+  .menu {
+    width: 100%;
+  }
+  .menu button {
+    height: 54px;
+    font-size: 15px;
+  }
+  .tools {
+    gap: 5px;
+  }
+  footer {
+    padding: 16px 0 24px;
+    font-size: 10px;
+    gap: 12px;
+  }
+  .bar nav {
+    justify-content: flex-start;
+    overflow: auto;
+    max-width: 94vw;
+  }
+  nav button {
+    padding: 9px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .content {
+    padding: 22px 0;
+  }
+  .pad,
+  .tablewrap h3 {
+    padding: 16px;
+  }
+  .cols,
+  .hub .stack,
+  .choose {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .profile {
+    position: sticky;
+    bottom: 0;
+    top: auto;
+    background: #122e28;
+    box-shadow: 0 -8px 18px #07141488;
+    z-index: 1;
+  }
+  .profiletop {
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+  }
+  .profiletop h2 {
+    font-size: 19px;
+  }
+  .profiletop .flag {
+    width: 30px;
+    height: 21px;
+    margin: 0;
+  }
+  .profile .row,
+  .profile h4 {
+    display: none;
+  }
+  .profiletop span {
+    margin: 0;
+    font-size: 11px;
+  }
+  .profile .pad {
+    padding: 10px;
+  }
+  .profile .goal {
+    margin: 0 0 10px;
+    justify-content: center;
+  }
+  .champion {
+    padding: 26px 15px;
+    background-position: 60% center;
+  }
+  .scoreboard h1 {
+    font-size: 42px;
+  }
+  .scoreboard .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  .scoreboard > section {
+    min-width: 95px;
+  }
+  .scoreboard > div {
+    font-size: 16px;
+  }
+  .scoreboard .flag,
+  .versus .flag {
+    width: 54px;
+    height: 38px;
+  }
+  .versus {
+    margin: 40px 0;
+  }
+  .primary,
+  .secondary {
+    padding: 0 13px;
+    font-size: 13px;
+    min-height: 43px;
+    gap: 7px;
+  }
+  .fixture,
+  table {
+    font-size: 12px;
+  }
+  .fixture {
+    padding: 14px 10px;
+    grid-template-columns: 1fr 56px 1fr;
+    gap: 6px;
+  }
+  .team {
+    gap: 6px;
+  }
+  .flag {
+    width: 21px;
+    height: 15px;
+  }
+  .scorebox,
+  .stadium {
+    padding: 20px 10px;
+  }
+  .pitch {
+    min-height: 410px;
+  }
+  .footballer svg {
+    width: 40px;
+    height: 40px;
+  }
+  .footballer b {
+    top: 17px;
+    font-size: 12px;
+  }
+  .footballer span {
+    font-size: 10px;
+  }
+  .panel.save {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+  .panel.save small {
+    font-size: 11px;
+  }
+  .stack,
+  .cols,
+  .choose {
+    gap: 14px;
+  }
+  .groups {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .bar nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .bar nav button {
+    justify-content: center;
+    padding: 8px 0;
+    font-size: 12px;
+  }
+  .bar nav svg {
+    width: 14px;
+  }
+  .scorers {
+    font-size: 11px;
+  }
+}
+@media (min-width: 950px) {
+  .scorebox .scoreboard {
+    margin: 12px auto;
+  }
+  .scorebox .progress {
+    margin: 16px auto;
+  }
+  .scorebox {
+    padding: 15px;
+  }
+  .scorebox .scoreboard .flag {
+    height: 36px;
+    width: 51px;
+  }
+  .scorebox .scoreboard h1 {
+    font-size: 52px;
+  }
+}
+@media (max-width: 760px) {
+  .matchcols:has(.pitchview) > section:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pitchview {
+    padding: 10px;
+  }
+  .talks button,
+  .playname select,
+  .pitchview .tabs button {
+    font-size: 11px;
+  }
+  .talks button {
+    overflow-wrap: anywhere;
+  }
+  .meta {
+    font-size: 11px;
+  }
+  .teamselect button {
+    font-size: 11px;
+  }
+  .playname {
+    gap: 4px;
+  }
+  .playname select {
+    padding-inline: 3px;
+  }
+}
+@media (max-height: 820px) {
+  .hero {
+    padding-block: 26px;
+  }
+  .hero h1 {
+    margin-block: 16px 30px;
+  }
+  .menu button {
+    height: 52px;
+  }
+}

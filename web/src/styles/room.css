@@ -1,0 +1,16 @@
+.lobby {
+  max-width: 540px;
+  margin: 4vh auto;
+}
+.lobby input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--lime);
+}
+.lobby .between {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.interval p {
+  margin-block: 8px;
+}
