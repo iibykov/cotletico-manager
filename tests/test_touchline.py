@@ -187,3 +187,32 @@ def test_lan_routes_are_separate(client, monkeypatch):
     rooms.rooms[code].last -= 7300
     rooms.cleanup()
     assert code not in rooms.rooms
+
+
+def test_partial_room_snapshot_is_private_and_requires_the_same_phase(client):
+    host = client.post("/api/host", json={"team": "Qatar"}).json()
+    code = host["code"]
+    other = client.post("/api/room", json=dict(code=code, action="join", team="Ecuador")).json()
+
+    def move(who, action, state):
+        return client.post(
+            "/api/room",
+            json=dict(
+                code=code,
+                action=action,
+                token=who["token"],
+                epoch=state["epoch"],
+                seen=state["rev"],
+            ),
+        ).json()
+
+    prep = move(host, "begin", host)
+    ready = move(other, "ready", prep)
+    assert ready["partial"] and "results" not in ready["game"]
+    assert ready["game"]["team"] == "Ecuador"
+    start = move(host, "ready", ready)
+    assert "partial" not in start and "results" in start["game"]
+    fresh = move(other, "poll", prep)
+    assert "partial" not in fresh
+    assert not {"seed", "states"} & fresh["game"].keys()
+    assert not {"seed", "lines", "talks", "starting", "width"} & fresh["game"]["live"].keys()

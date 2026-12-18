@@ -16,9 +16,10 @@ from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from src.coaching import TALKS, init_match, prepare, speech
-from src.rooms import Lineup, mount
+from src.commands import Lineup
+from src.rooms import mount
 from src.schedule import STADIUMS, tables
-from src.squads import CATALOG, DATA, FORMATIONS, GROUPS, assign, auto, choose
+from src.squads import CATALOG, DATA, FORMATIONS, GROUPS, assign, auto
 from src.tournament import awards, finish, new, play, seek, start
 
 DB = Path(os.environ.get("COTLETICO_DB", DATA.parent / "saves.sqlite"))
@@ -172,18 +173,7 @@ def decide(id: int, d: Decision):
                 and d.lineup
                 and team in (g["live"] or g["pending"][0])["teams"]
             ):
-                line = d.lineup
-                choose(
-                    team,
-                    s,
-                    line.formation,
-                    line.xi,
-                    line.tactic,
-                    dict(captain=line.captain, penalty=line.penalty, setpiece=line.setpiece),
-                    g["live"],
-                )
-                if g["live"]:
-                    g["live"].pop("lines", None)
+                d.lineup.apply(g, team)
             else:
                 raise ValueError("Действие недоступно")
         except ValueError as exc:
