@@ -29,6 +29,9 @@ import {
   api,
   db,
   init,
+  initialLanguage,
+  selectLanguage,
+  type Language,
   name,
 } from "./model";
 import { Team, Table } from "./ui";
@@ -43,6 +46,7 @@ function App() {
   const [error, warn] = useState("");
   const [busy, wait] = useState(false);
   const lock = useRef(false);
+  const [language, setLanguage] = useState<Language>(initialLanguage);
   const [settings, show] = useState(false);
   const [replay, review] = useState<Match>();
   const [speed, setSpeed] = useState(
@@ -132,7 +136,7 @@ function App() {
             onClick={() => go("home")}
             aria-label="Главное меню"
           >
-            <img src="/crest.svg" />
+            <img src="/crest.svg?v=2" />
             COTLETICO <span>MANAGER</span>
           </button>
           {playing && (
@@ -323,6 +327,24 @@ function App() {
                 <X />
               </button>
             </div>
+            <label className="slider block">
+              Имена футболистов
+              <select
+                value={language}
+                onChange={(e) => {
+                  const next = e.target.value as Language;
+                  selectLanguage(next);
+                  localStorage.setItem("playerNames", next);
+                  setLanguage(next);
+                }}
+              >
+                <option value="auto">
+                  По языку браузера ({navigator.language})
+                </option>
+                <option value="ru">Русский</option>
+                <option value="original">Оригинальное написание</option>
+              </select>
+            </label>
             <label className="slider block">
               Скорость трансляции
               <select

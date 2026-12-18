@@ -78,6 +78,12 @@ def catalogue(team):
 
 
 CATALOG = {t: catalogue(t) for t in TEAMS}
+# Index translations by the original spelling, never by mutable lineup position.
+RUSSIAN = json.loads((DATA / "names.ru.json").read_text(encoding="utf-8"))
+for team, nation in CATALOG.items():
+    for player in nation["players"]:
+        player["ru"] = RUSSIAN[team][player["name"]]
+
 if set(CATALOG) != set(NAMES) or set(CATALOG) != {t for g in GROUPS.values() for t in g}:
     raise ValueError("Group and squad lists disagree")
 
@@ -113,12 +119,20 @@ def available(s, i):
     return not (s["injury"][i] or s["ban"][i])
 
 
+def field_players(team, xi):
+    """Both the actual keeper and registered keepers are ineligible for standards."""
+    roster = CATALOG[team]["players"]
+    return [p for p in xi[1:] if p is not None and roster[p]["role"] != "G"]
+
+
 def assign(team, s):
     players = CATALOG[team]["players"]
+    field = field_players(team, s["xi"])
     for key, bonus in [("captain", ""), ("penalty", "F"), ("setpiece", "M")]:
-        if s[key] not in s["xi"] or s[key] is None:
+        pool = s["xi"] if key == "captain" else field
+        if s[key] is None or s[key] not in pool:
             s[key] = max(
-                (i for i in s["xi"] if i is not None),
+                (i for i in pool if i is not None),
                 key=lambda i: players[i]["rating"] + 5 * (players[i]["role"] == bonus),
             )
 
@@ -157,6 +171,9 @@ def choose(team, s, form, xi, tactic, roles, live=None):
         raise ValueError("Проверьте состав и доступность игроков")
     if set(roles) != {"captain", "penalty", "setpiece"} or not set(roles.values()) <= set(ids):
         raise ValueError("Назначьте капитана и исполнителей из состава")
+    eligible = field_players(team, xi)
+    if roles["penalty"] not in eligible or roles["setpiece"] not in eligible:
+        raise ValueError("Для пенальти и угловых выберите полевого игрока")
     if live:
         side = live["teams"].index(team)
         left = live["out"][side]

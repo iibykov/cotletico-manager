@@ -1,0 +1,3811 @@
+{
+  "England": {
+    "Harry Kane": {
+      "name": "Гарри Кейн",
+      "short": "Кейн",
+      "genitive": "Кейна"
+    },
+    "Raheem Sterling": {
+      "name": "Рахим Стерлинг",
+      "short": "Стерлинг",
+      "genitive": "Стерлинга"
+    },
+    "Jadon Sancho": {
+      "name": "Джейдон Санчо",
+      "short": "Санчо",
+      "genitive": "Санчо"
+    },
+    "Trent Alexander-Arnold": {
+      "name": "Трент Александер-Арнольд",
+      "short": "Александер-Арнольд",
+      "genitive": "Александер-Арнольда"
+    },
+    "Jamie Vardy": {
+      "name": "Джейми Варди",
+      "short": "Варди",
+      "genitive": "Варди"
+    },
+    "Marcus Rashford": {
+      "name": "Маркус Рэшфорд",
+      "short": "Рэшфорд",
+      "genitive": "Рэшфорда"
+    },
+    "Kyle Walker": {
+      "name": "Кайл Уокер",
+      "short": "Уокер",
+      "genitive": "Уокера"
+    },
+    "Luke Shaw": {
+      "name": "Люк Шоу",
+      "short": "Шоу",
+      "genitive": "Шоу"
+    },
+    "Jack Grealish": {
+      "name": "Джек Грилиш",
+      "short": "Грилиш",
+      "genitive": "Грилиша"
+    },
+    "Harry Maguire": {
+      "name": "Гарри Магуайр",
+      "short": "Магуайр",
+      "genitive": "Магуайра"
+    },
+    "Jordan Henderson": {
+      "name": "Джордан Хендерсон",
+      "short": "Джо. Хендерсон",
+      "genitive": "Джо. Хендерсона"
+    },
+    "Kieran Trippier": {
+      "name": "Киран Триппьер",
+      "short": "Триппьер",
+      "genitive": "Триппьера"
+    },
+    "Phil Foden": {
+      "name": "Фил Фоден",
+      "short": "Фоден",
+      "genitive": "Фодена"
+    },
+    "Jordan Pickford": {
+      "name": "Джордан Пикфорд",
+      "short": "Пикфорд",
+      "genitive": "Пикфорда"
+    },
+    "Nick Pope": {
+      "name": "Ник Поуп",
+      "short": "Поуп",
+      "genitive": "Поупа"
+    },
+    "Aaron Wan-Bissaka": {
+      "name": "Аарон Уан-Биссака",
+      "short": "Уан-Биссака",
+      "genitive": "Уан-Биссаки"
+    },
+    "Mason Mount": {
+      "name": "Мэйсон Маунт",
+      "short": "Маунт",
+      "genitive": "Маунта"
+    },
+    "John Stones": {
+      "name": "Джон Стоунз",
+      "short": "Стоунз",
+      "genitive": "Стоунза"
+    },
+    "Ben Chilwell": {
+      "name": "Бен Чилуэлл",
+      "short": "Чилуэлл",
+      "genitive": "Чилуэлла"
+    },
+    "James Maddison": {
+      "name": "Джеймс Мэддисон",
+      "short": "Мэддисон",
+      "genitive": "Мэддисона"
+    },
+    "Declan Rice": {
+      "name": "Деклан Райс",
+      "short": "Райс",
+      "genitive": "Райса"
+    },
+    "Joe Gomez": {
+      "name": "Джо Гомес",
+      "short": "Гомес",
+      "genitive": "Гомеса"
+    },
+    "Reece James": {
+      "name": "Рис Джеймс",
+      "short": "Джеймс",
+      "genitive": "Джеймса"
+    },
+    "Kalvin Phillips": {
+      "name": "Калвин Филлипс",
+      "short": "Филлипс",
+      "genitive": "Филлипса"
+    },
+    "James Ward-Prowse": {
+      "name": "Джеймс Уорд-Праус",
+      "short": "Уорд-Праус",
+      "genitive": "Уорд-Прауса"
+    },
+    "Danny Ings": {
+      "name": "Дэнни Ингс",
+      "short": "Ингс",
+      "genitive": "Ингса"
+    },
+    "Harvey Barnes": {
+      "name": "Харви Барнс",
+      "short": "Барнс",
+      "genitive": "Барнса"
+    },
+    "Dominic Calvert-Lewin": {
+      "name": "Доминик Калверт-Льюин",
+      "short": "Калверт-Льюин",
+      "genitive": "Калверт-Льюина"
+    },
+    "James Tarkowski": {
+      "name": "Джеймс Тарковски",
+      "short": "Тарковски",
+      "genitive": "Тарковски"
+    },
+    "Dele Alli": {
+      "name": "Деле Алли",
+      "short": "Алли",
+      "genitive": "Алли"
+    },
+    "Dean Henderson": {
+      "name": "Дин Хендерсон",
+      "short": "Дин. Хендерсон",
+      "genitive": "Дин. Хендерсона"
+    },
+    "Bukayo Saka": {
+      "name": "Букайо Сака",
+      "short": "Сака",
+      "genitive": "Саки"
+    },
+    "Michael Keane": {
+      "name": "Майкл Кин",
+      "short": "Кин",
+      "genitive": "Кина"
+    },
+    "Alex Oxlade-Chamberlain": {
+      "name": "Алекс Окслейд-Чемберлен",
+      "short": "Окслейд-Чемберлен",
+      "genitive": "Окслейд-Чемберлена"
+    },
+    "Jude Bellingham": {
+      "name": "Джуд Беллингем",
+      "short": "Беллингем",
+      "genitive": "Беллингема"
+    },
+    "Michail Antonio": {
+      "name": "Микаил Антонио",
+      "short": "Антонио",
+      "genitive": "Антонио"
+    },
+    "James Milner": {
+      "name": "Джеймс Милнер",
+      "short": "Милнер",
+      "genitive": "Милнера"
+    },
+    "Jesse Lingard": {
+      "name": "Джесси Лингард",
+      "short": "Лингард",
+      "genitive": "Лингарда"
+    },
+    "Aaron Cresswell": {
+      "name": "Аарон Крессуэлл",
+      "short": "Крессуэлл",
+      "genitive": "Крессуэлла"
+    },
+    "Callum Wilson": {
+      "name": "Каллум Уилсон",
+      "short": "Уилсон",
+      "genitive": "Уилсона"
+    }
+  },
+  "Belgium": {
+    "Kevin De Bruyne": {
+      "name": "Кевин Де Брёйне",
+      "short": "Де Брёйне",
+      "genitive": "Де Брёйне"
+    },
+    "Thibaut Courtois": {
+      "name": "Тибо Куртуа",
+      "short": "Куртуа",
+      "genitive": "Куртуа"
+    },
+    "Romelu Lukaku": {
+      "name": "Ромелу Лукаку",
+      "short": "Лукаку",
+      "genitive": "Лукаку"
+    },
+    "Koen Casteels": {
+      "name": "Кун Кастельс",
+      "short": "Кастельс",
+      "genitive": "Кастельса"
+    },
+    "Eden Hazard": {
+      "name": "Эден Азар",
+      "short": "Э. Азар",
+      "genitive": "Э. Азара"
+    },
+    "Youri Tielemans": {
+      "name": "Юри Тилеманс",
+      "short": "Тилеманс",
+      "genitive": "Тилеманса"
+    },
+    "Yannick Carrasco": {
+      "name": "Янник Карраско",
+      "short": "Карраско",
+      "genitive": "Карраско"
+    },
+    "Dries Mertens": {
+      "name": "Дрис Мертенс",
+      "short": "Мертенс",
+      "genitive": "Мертенса"
+    },
+    "Axel Witsel": {
+      "name": "Аксель Витсель",
+      "short": "Витсель",
+      "genitive": "Витселя"
+    },
+    "Thorgan Hazard": {
+      "name": "Торган Азар",
+      "short": "Т. Азар",
+      "genitive": "Т. Азара"
+    },
+    "Jan Vertonghen": {
+      "name": "Ян Вертонген",
+      "short": "Вертонген",
+      "genitive": "Вертонгена"
+    },
+    "Adnan Januzaj": {
+      "name": "Аднан Янузай",
+      "short": "Янузай",
+      "genitive": "Янузая"
+    },
+    "Radja Nainggolan": {
+      "name": "Раджа Наингголан",
+      "short": "Наингголан",
+      "genitive": "Наингголана"
+    },
+    "Simon Mignolet": {
+      "name": "Симон Миньоле",
+      "short": "Миньоле",
+      "genitive": "Миньоле"
+    },
+    "Jason Denayer": {
+      "name": "Джейсон Денайер",
+      "short": "Денайер",
+      "genitive": "Денайера"
+    },
+    "Mousa Dembélé": {
+      "name": "Муса Дембеле",
+      "short": "Дембеле",
+      "genitive": "Дембеле"
+    },
+    "Timothy Castagne": {
+      "name": "Тимоти Кастань",
+      "short": "Кастань",
+      "genitive": "Кастаня"
+    },
+    "Dennis Praet": {
+      "name": "Деннис Прат",
+      "short": "Прат",
+      "genitive": "Прата"
+    },
+    "Hans Vanaken": {
+      "name": "Ханс Ванакен",
+      "short": "Ванакен",
+      "genitive": "Ванакена"
+    },
+    "Dedryck Boyata": {
+      "name": "Дедрик Боята",
+      "short": "Боята",
+      "genitive": "Бояты"
+    },
+    "Thomas Meunier": {
+      "name": "Тома Мёнье",
+      "short": "Мёнье",
+      "genitive": "Мёнье"
+    },
+    "Leander Dendoncker": {
+      "name": "Леандер Дендонкер",
+      "short": "Дендонкер",
+      "genitive": "Дендонкера"
+    },
+    "Nacer Chadli": {
+      "name": "Насер Шадли",
+      "short": "Шадли",
+      "genitive": "Шадли"
+    },
+    "Matz Sels": {
+      "name": "Матс Селс",
+      "short": "Селс",
+      "genitive": "Селса"
+    }
+  },
+  "Croatia": {
+    "Luka Modrić": {
+      "name": "Лука Модрич",
+      "short": "Модрич",
+      "genitive": "Модрича"
+    },
+    "Marcelo Brozović": {
+      "name": "Марсело Брозович",
+      "short": "Брозович",
+      "genitive": "Брозовича"
+    },
+    "Mateo Kovačić": {
+      "name": "Матео Ковачич",
+      "short": "Ковачич",
+      "genitive": "Ковачича"
+    },
+    "Andrej Kramarić": {
+      "name": "Андрей Крамарич",
+      "short": "Крамарич",
+      "genitive": "Крамарича"
+    },
+    "Dominik Livaković": {
+      "name": "Доминик Ливакович",
+      "short": "Ливакович",
+      "genitive": "Ливаковича"
+    },
+    "Ante Rebić": {
+      "name": "Анте Ребич",
+      "short": "Ребич",
+      "genitive": "Ребича"
+    },
+    "Ivan Rakitić": {
+      "name": "Иван Ракитич",
+      "short": "Ракитич",
+      "genitive": "Ракитича"
+    },
+    "Ivan Perišić": {
+      "name": "Иван Перишич",
+      "short": "Перишич",
+      "genitive": "Перишича"
+    },
+    "Nikola Vlašić": {
+      "name": "Никола Влашич",
+      "short": "Влашич",
+      "genitive": "Влашича"
+    },
+    "Šime Vrsaljko": {
+      "name": "Шиме Врсалько",
+      "short": "Врсалько",
+      "genitive": "Врсалько"
+    },
+    "Mario Pašalić": {
+      "name": "Марио Пашалич",
+      "short": "Пашалич",
+      "genitive": "Пашалича"
+    },
+    "Domagoj Vida": {
+      "name": "Домагой Вида",
+      "short": "Вида",
+      "genitive": "Виды"
+    },
+    "Duje Ćaleta-Car": {
+      "name": "Дуе Чалета-Цар",
+      "short": "Чалета-Цар",
+      "genitive": "Чалета-Цара"
+    },
+    "Ante Budimir": {
+      "name": "Анте Будимир",
+      "short": "Будимир",
+      "genitive": "Будимира"
+    },
+    "Mislav Oršić": {
+      "name": "Мислав Оршич",
+      "short": "Оршич",
+      "genitive": "Оршича"
+    },
+    "Borna Sosa": {
+      "name": "Борна Соса",
+      "short": "Соса",
+      "genitive": "Сосы"
+    },
+    "Adrian Semper": {
+      "name": "Адриан Шемпер",
+      "short": "Шемпер",
+      "genitive": "Шемпера"
+    },
+    "Borna Barisic": {
+      "name": "Борна Баришич",
+      "short": "Баришич",
+      "genitive": "Баришича"
+    },
+    "Josko Gvardiol": {
+      "name": "Йошко Гвардиол",
+      "short": "Гвардиол",
+      "genitive": "Гвардиола"
+    }
+  },
+  "Denmark": {
+    "Kasper Schmeichel": {
+      "name": "Каспер Шмейхель",
+      "short": "Шмейхель",
+      "genitive": "Шмейхеля"
+    },
+    "Pierre-Emile Højbjerg": {
+      "name": "Пьер-Эмиль Хёйбьерг",
+      "short": "Хёйбьерг",
+      "genitive": "Хёйбьерга"
+    },
+    "Simon Kjær": {
+      "name": "Симон Кьер",
+      "short": "Кьер",
+      "genitive": "Кьера"
+    },
+    "Christian Eriksen": {
+      "name": "Кристиан Эриксен",
+      "short": "Эриксен",
+      "genitive": "Эриксена"
+    },
+    "Thomas Delaney": {
+      "name": "Томас Дилейни",
+      "short": "Дилейни",
+      "genitive": "Дилейни"
+    },
+    "Daniel Wass": {
+      "name": "Даниэль Васс",
+      "short": "Васс",
+      "genitive": "Васса"
+    },
+    "Andreas Christensen": {
+      "name": "Андреас Кристенсен",
+      "short": "Кристенсен",
+      "genitive": "Кристенсена"
+    },
+    "Kasper Dolberg": {
+      "name": "Каспер Дольберг",
+      "short": "Дольберг",
+      "genitive": "Дольберга"
+    },
+    "Jannik Vestergaard": {
+      "name": "Янник Вестергор",
+      "short": "Вестергор",
+      "genitive": "Вестергора"
+    },
+    "Yussuf Poulsen": {
+      "name": "Юссуф Поульсен",
+      "short": "Поульсен",
+      "genitive": "Поульсена"
+    },
+    "Joakim Mæhle": {
+      "name": "Йоаким Меле",
+      "short": "Меле",
+      "genitive": "Меле"
+    },
+    "Mikkel Damsgaard": {
+      "name": "Миккель Дамсгор",
+      "short": "Дамсгор",
+      "genitive": "Дамсгора"
+    },
+    "Martin Braithwaite": {
+      "name": "Мартин Брейтуэйт",
+      "short": "Брейтуэйт",
+      "genitive": "Брейтуэйта"
+    },
+    "Frederik Ronnow": {
+      "name": "Фредерик Рённов",
+      "short": "Рённов",
+      "genitive": "Рённова"
+    },
+    "Rasmus Falk": {
+      "name": "Расмус Фальк",
+      "short": "Фальк",
+      "genitive": "Фалька"
+    },
+    "Philip Billing": {
+      "name": "Филип Биллинг",
+      "short": "Биллинг",
+      "genitive": "Биллинга"
+    },
+    "Alexander Bah": {
+      "name": "Александер Ба",
+      "short": "Ба",
+      "genitive": "Ба"
+    }
+  },
+  "France": {
+    "Kylian Mbappé": {
+      "name": "Килиан Мбаппе",
+      "short": "Мбаппе",
+      "genitive": "Мбаппе"
+    },
+    "N'Golo Kanté": {
+      "name": "Н’Голо Канте",
+      "short": "Канте",
+      "genitive": "Канте"
+    },
+    "Karim Benzema": {
+      "name": "Карим Бензема",
+      "short": "Бензема",
+      "genitive": "Бензема"
+    },
+    "Paul Pogba": {
+      "name": "Поль Погба",
+      "short": "Погба",
+      "genitive": "Погба"
+    },
+    "Hugo Lloris": {
+      "name": "Уго Льорис",
+      "short": "Льорис",
+      "genitive": "Льориса"
+    },
+    "Raphaël Varane": {
+      "name": "Рафаэль Варан",
+      "short": "Варан",
+      "genitive": "Варана"
+    },
+    "Kingsley Coman": {
+      "name": "Кингсли Коман",
+      "short": "Коман",
+      "genitive": "Комана"
+    },
+    "Antoine Griezmann": {
+      "name": "Антуан Гризманн",
+      "short": "Гризманн",
+      "genitive": "Гризманна"
+    },
+    "Wissam Ben Yedder": {
+      "name": "Виссам Бен Йеддер",
+      "short": "Бен Йеддер",
+      "genitive": "Бен Йеддера"
+    },
+    "Theo Hernández": {
+      "name": "Тео Эрнандес",
+      "short": "Т. Эрнандес",
+      "genitive": "Т. Эрнандеса"
+    },
+    "Mike Maignan": {
+      "name": "Майк Меньян",
+      "short": "Меньян",
+      "genitive": "Меньяна"
+    },
+    "Lucas Digne": {
+      "name": "Люка Динь",
+      "short": "Динь",
+      "genitive": "Диня"
+    },
+    "Nabil Fekir": {
+      "name": "Набиль Фекир",
+      "short": "Фекир",
+      "genitive": "Фекира"
+    },
+    "Ferland Mendy": {
+      "name": "Ферлан Менди",
+      "short": "Менди",
+      "genitive": "Менди"
+    },
+    "Thomas Lemar": {
+      "name": "Тома Лемар",
+      "short": "Лемар",
+      "genitive": "Лемара"
+    },
+    "Lucas Hernández": {
+      "name": "Люка Эрнандес",
+      "short": "Л. Эрнандес",
+      "genitive": "Л. Эрнандеса"
+    },
+    "Presnel Kimpembe": {
+      "name": "Преснель Кимпембе",
+      "short": "Кимпембе",
+      "genitive": "Кимпембе"
+    },
+    "Ousmane Dembélé": {
+      "name": "Усман Дембеле",
+      "short": "Дембеле",
+      "genitive": "Дембеле"
+    },
+    "Jules Koundé": {
+      "name": "Жюль Кунде",
+      "short": "Кунде",
+      "genitive": "Кунде"
+    },
+    "Alphonse Areola": {
+      "name": "Альфонс Ареола",
+      "short": "Ареола",
+      "genitive": "Ареолы"
+    },
+    "Tanguy Ndombele": {
+      "name": "Танги Ндомбеле",
+      "short": "Ндомбеле",
+      "genitive": "Ндомбеле"
+    },
+    "Alexandre Lacazette": {
+      "name": "Александр Ляказетт",
+      "short": "Ляказетт",
+      "genitive": "Ляказетта"
+    },
+    "Dayot Upamecano": {
+      "name": "Дайо Упамекано",
+      "short": "Упамекано",
+      "genitive": "Упамекано"
+    },
+    "Clément Lenglet": {
+      "name": "Клеман Лангле",
+      "short": "Лангле",
+      "genitive": "Лангле"
+    },
+    "Jordan Veretout": {
+      "name": "Жордан Верету",
+      "short": "Верету",
+      "genitive": "Верету"
+    },
+    "Adrien Rabiot": {
+      "name": "Адриен Рабьо",
+      "short": "Рабьо",
+      "genitive": "Рабьо"
+    },
+    "Christopher Nkunku": {
+      "name": "Кристофер Нкунку",
+      "short": "Нкунку",
+      "genitive": "Нкунку"
+    },
+    "Houssem Aouar": {
+      "name": "Хуссем Ауар",
+      "short": "Ауар",
+      "genitive": "Ауара"
+    },
+    "Steve Mandanda": {
+      "name": "Стив Манданда",
+      "short": "Манданда",
+      "genitive": "Манданды"
+    },
+    "Benjamin André": {
+      "name": "Бенжамен Андре",
+      "short": "Андре",
+      "genitive": "Андре"
+    },
+    "Nordi Mukiele": {
+      "name": "Норди Мукиеле",
+      "short": "Мукиеле",
+      "genitive": "Мукиеле"
+    },
+    "Anthony Martial": {
+      "name": "Антони Марсьяль",
+      "short": "Марсьяль",
+      "genitive": "Марсьяля"
+    },
+    "André-Pierre Gignac": {
+      "name": "Андре-Пьер Жиньяк",
+      "short": "Жиньяк",
+      "genitive": "Жиньяка"
+    },
+    "Moussa Diaby": {
+      "name": "Мусса Диаби",
+      "short": "Диаби",
+      "genitive": "Диаби"
+    },
+    "Kurt Zouma": {
+      "name": "Курт Зума",
+      "short": "Зума",
+      "genitive": "Зума"
+    },
+    "Corentin Tolisso": {
+      "name": "Корентен Толиссо",
+      "short": "Толиссо",
+      "genitive": "Толиссо"
+    },
+    "Francis Coquelin": {
+      "name": "Франсис Коклен",
+      "short": "Коклен",
+      "genitive": "Коклена"
+    },
+    "Téji Savanier": {
+      "name": "Тежи Саванье",
+      "short": "Саванье",
+      "genitive": "Саванье"
+    },
+    "Gaëtan Laborde": {
+      "name": "Гаэтан Лаборд",
+      "short": "Лаборд",
+      "genitive": "Лаборда"
+    },
+    "Florian Thauvin": {
+      "name": "Флорьян Товен",
+      "short": "Товен",
+      "genitive": "Товена"
+    }
+  },
+  "Germany": {
+    "Manuel Neuer": {
+      "name": "Мануэль Нойер",
+      "short": "Нойер",
+      "genitive": "Нойера"
+    },
+    "Marc-André ter Stegen": {
+      "name": "Марк-Андре тер Штеген",
+      "short": "тер Штеген",
+      "genitive": "тер Штегена"
+    },
+    "Joshua Kimmich": {
+      "name": "Йозуа Киммих",
+      "short": "Киммих",
+      "genitive": "Киммиха"
+    },
+    "Toni Kroos": {
+      "name": "Тони Кроос",
+      "short": "Кроос",
+      "genitive": "Крооса"
+    },
+    "Leon Goretzka": {
+      "name": "Леон Горецка",
+      "short": "Горецка",
+      "genitive": "Горецки"
+    },
+    "Thomas Müller": {
+      "name": "Томас Мюллер",
+      "short": "Мюллер",
+      "genitive": "Мюллера"
+    },
+    "Mats Hummels": {
+      "name": "Матс Хуммельс",
+      "short": "Хуммельс",
+      "genitive": "Хуммельса"
+    },
+    "Serge Gnabry": {
+      "name": "Серж Гнабри",
+      "short": "Гнабри",
+      "genitive": "Гнабри"
+    },
+    "İlkay Gündoğan": {
+      "name": "Илкай Гюндоган",
+      "short": "Гюндоган",
+      "genitive": "Гюндогана"
+    },
+    "Marco Reus": {
+      "name": "Марко Ройс",
+      "short": "Ройс",
+      "genitive": "Ройса"
+    },
+    "Leroy Sané": {
+      "name": "Лерой Сане",
+      "short": "Сане",
+      "genitive": "Сане"
+    },
+    "Kai Havertz": {
+      "name": "Кай Хаверц",
+      "short": "Хаверц",
+      "genitive": "Хаверца"
+    },
+    "Timo Werner": {
+      "name": "Тимо Вернер",
+      "short": "Вернер",
+      "genitive": "Вернера"
+    },
+    "Matthias Ginter": {
+      "name": "Маттиас Гинтер",
+      "short": "Гинтер",
+      "genitive": "Гинтера"
+    },
+    "Robin Gosens": {
+      "name": "Робин Госенс",
+      "short": "Госенс",
+      "genitive": "Госенса"
+    },
+    "Bernd Leno": {
+      "name": "Бернд Лено",
+      "short": "Лено",
+      "genitive": "Лено"
+    },
+    "Kevin Volland": {
+      "name": "Кевин Фолланд",
+      "short": "Фолланд",
+      "genitive": "Фолланда"
+    },
+    "Antonio Rüdiger": {
+      "name": "Антонио Рюдигер",
+      "short": "Рюдигер",
+      "genitive": "Рюдигера"
+    },
+    "Emre Can": {
+      "name": "Эмре Джан",
+      "short": "Джан",
+      "genitive": "Джана"
+    },
+    "Kevin Trapp": {
+      "name": "Кевин Трапп",
+      "short": "Трапп",
+      "genitive": "Траппа"
+    },
+    "Oliver Baumann": {
+      "name": "Оливер Бауманн",
+      "short": "Бауманн",
+      "genitive": "Бауманна"
+    },
+    "Lars Stindl": {
+      "name": "Ларс Штиндль",
+      "short": "Штиндль",
+      "genitive": "Штиндля"
+    },
+    "Mario Götze": {
+      "name": "Марио Гётце",
+      "short": "Гётце",
+      "genitive": "Гётце"
+    },
+    "Florian Neuhaus": {
+      "name": "Флориан Нойхаус",
+      "short": "Нойхаус",
+      "genitive": "Нойхауса"
+    },
+    "Niklas Süle": {
+      "name": "Никлас Зюле",
+      "short": "Зюле",
+      "genitive": "Зюле"
+    },
+    "Maximilian Arnold": {
+      "name": "Максимилиан Арнольд",
+      "short": "Арнольд",
+      "genitive": "Арнольда"
+    },
+    "Julian Brandt": {
+      "name": "Юлиан Брандт",
+      "short": "Брандт",
+      "genitive": "Брандта"
+    },
+    "Max Kruse": {
+      "name": "Макс Крузе",
+      "short": "Крузе",
+      "genitive": "Крузе"
+    },
+    "Ridle Baku": {
+      "name": "Ридле Баку",
+      "short": "Баку",
+      "genitive": "Баку"
+    },
+    "Philipp Max": {
+      "name": "Филипп Макс",
+      "short": "Макс",
+      "genitive": "Макса"
+    },
+    "Julian Draxler": {
+      "name": "Юлиан Дракслер",
+      "short": "Дракслер",
+      "genitive": "Дракслера"
+    },
+    "Lukas Klostermann": {
+      "name": "Лукас Клостерманн",
+      "short": "Клостерманн",
+      "genitive": "Клостерманна"
+    },
+    "Diego Demme": {
+      "name": "Диего Демме",
+      "short": "Демме",
+      "genitive": "Демме"
+    },
+    "Mesut Özil": {
+      "name": "Месут Озил",
+      "short": "Озил",
+      "genitive": "Озила"
+    },
+    "Mahmoud Dahoud": {
+      "name": "Махмуд Дауд",
+      "short": "Дауд",
+      "genitive": "Дауда"
+    },
+    "Christian Günter": {
+      "name": "Кристиан Гюнтер",
+      "short": "Гюнтер",
+      "genitive": "Гюнтера"
+    },
+    "Kerem Demirbay": {
+      "name": "Керем Демирбай",
+      "short": "Демирбай",
+      "genitive": "Демирбая"
+    },
+    "Jonas Hofmann": {
+      "name": "Йонас Хофманн",
+      "short": "Хофманн",
+      "genitive": "Хофманна"
+    },
+    "Julian Weigl": {
+      "name": "Юлиан Вайгль",
+      "short": "Вайгль",
+      "genitive": "Вайгля"
+    },
+    "Karim Bellarabi": {
+      "name": "Карим Беллараби",
+      "short": "Беллараби",
+      "genitive": "Беллараби"
+    }
+  },
+  "Netherlands": {
+    "Virgil van Dijk": {
+      "name": "Вирджил ван Дейк",
+      "short": "ван Дейк",
+      "genitive": "ван Дейка"
+    },
+    "Frenkie de Jong": {
+      "name": "Френки де Йонг",
+      "short": "Ф. де Йонг",
+      "genitive": "Ф. де Йонга"
+    },
+    "Memphis Depay": {
+      "name": "Мемфис Депай",
+      "short": "Депай",
+      "genitive": "Депая"
+    },
+    "Stefan de Vrij": {
+      "name": "Стефан де Врей",
+      "short": "де Врей",
+      "genitive": "де Врея"
+    },
+    "Matthijs de Ligt": {
+      "name": "Маттейс де Лигт",
+      "short": "де Лигт",
+      "genitive": "де Лигта"
+    },
+    "Georginio Wijnaldum": {
+      "name": "Джорджиньо Вейналдум",
+      "short": "Вейналдум",
+      "genitive": "Вейналдума"
+    },
+    "Wout Weghorst": {
+      "name": "Ваут Вегхорст",
+      "short": "Вегхорст",
+      "genitive": "Вегхорста"
+    },
+    "Denzel Dumfries": {
+      "name": "Дензел Думфрис",
+      "short": "Думфрис",
+      "genitive": "Думфриса"
+    },
+    "Marten de Roon": {
+      "name": "Мартен де Рон",
+      "short": "де Рон",
+      "genitive": "де Рона"
+    },
+    "Daley Blind": {
+      "name": "Дейли Блинд",
+      "short": "Блинд",
+      "genitive": "Блинда"
+    },
+    "Jasper Cillessen": {
+      "name": "Яспер Силлессен",
+      "short": "Силлессен",
+      "genitive": "Силлессена"
+    },
+    "Donny van de Beek": {
+      "name": "Донни ван де Бек",
+      "short": "ван де Бек",
+      "genitive": "ван де Бека"
+    },
+    "Steven Berghuis": {
+      "name": "Стивен Бергхёйс",
+      "short": "Бергхёйс",
+      "genitive": "Бергхёйса"
+    },
+    "Hans Hateboer": {
+      "name": "Ханс Хатебур",
+      "short": "Хатебур",
+      "genitive": "Хатебура"
+    },
+    "Quincy Promes": {
+      "name": "Квинси Промес",
+      "short": "Промес",
+      "genitive": "Промеса"
+    },
+    "Steven Bergwijn": {
+      "name": "Стивен Бергвейн",
+      "short": "Бергвейн",
+      "genitive": "Бергвейна"
+    },
+    "Donyell Malen": {
+      "name": "Дониелл Мален",
+      "short": "Мален",
+      "genitive": "Малена"
+    },
+    "Davy Klaassen": {
+      "name": "Дэви Классен",
+      "short": "Классен",
+      "genitive": "Классена"
+    },
+    "Teun Koopmeiners": {
+      "name": "Тён Копмейнерс",
+      "short": "Копмейнерс",
+      "genitive": "Копмейнерса"
+    },
+    "Owen Wijndal": {
+      "name": "Оуэн Вейндал",
+      "short": "Вейндал",
+      "genitive": "Вейндала"
+    },
+    "Luuk de Jong": {
+      "name": "Люк де Йонг",
+      "short": "Л. де Йонг",
+      "genitive": "Л. де Йонга"
+    },
+    "Sven Botman": {
+      "name": "Свен Ботман",
+      "short": "Ботман",
+      "genitive": "Ботмана"
+    },
+    "Rick Karsdorp": {
+      "name": "Рик Карсдорп",
+      "short": "Карсдорп",
+      "genitive": "Карсдорпа"
+    },
+    "Ryan Gravenberch": {
+      "name": "Райан Гравенберх",
+      "short": "Гравенберх",
+      "genitive": "Гравенберха"
+    },
+    "Ruud Vormer": {
+      "name": "Руд Вормер",
+      "short": "Вормер",
+      "genitive": "Вормера"
+    },
+    "Noa Lang": {
+      "name": "Ноа Ланг",
+      "short": "Ланг",
+      "genitive": "Ланга"
+    },
+    "Cody Gakpo": {
+      "name": "Коди Гакпо",
+      "short": "Гакпо",
+      "genitive": "Гакпо"
+    },
+    "Nathan Aké": {
+      "name": "Натан Аке",
+      "short": "Аке",
+      "genitive": "Аке"
+    },
+    "Justin Bijlow": {
+      "name": "Джастин Бейлоу",
+      "short": "Бейлоу",
+      "genitive": "Бейлоу"
+    },
+    "Joey Veerman": {
+      "name": "Джоуи Верман",
+      "short": "Верман",
+      "genitive": "Вермана"
+    },
+    "Marco Bizot": {
+      "name": "Марко Бизот",
+      "short": "Бизот",
+      "genitive": "Бизота"
+    },
+    "Tyrell Malacia": {
+      "name": "Тирелл Маласия",
+      "short": "Маласия",
+      "genitive": "Маласии"
+    },
+    "Tim Krul": {
+      "name": "Тим Крул",
+      "short": "Крул",
+      "genitive": "Крула"
+    }
+  },
+  "Poland": {
+    "Robert Lewandowski": {
+      "name": "Роберт Левандовски",
+      "short": "Левандовски",
+      "genitive": "Левандовски"
+    },
+    "Wojciech Szczęsny": {
+      "name": "Войцех Щенсны",
+      "short": "Щенсны",
+      "genitive": "Щенсны"
+    },
+    "Łukasz Fabiański": {
+      "name": "Лукаш Фабьянски",
+      "short": "Фабьянски",
+      "genitive": "Фабьянски"
+    },
+    "Piotr Zieliński": {
+      "name": "Пётр Зелиньски",
+      "short": "Зелиньски",
+      "genitive": "Зелиньски"
+    },
+    "Arkadiusz Milik": {
+      "name": "Аркадиуш Милик",
+      "short": "Милик",
+      "genitive": "Милика"
+    },
+    "Rafał Gikiewicz": {
+      "name": "Рафал Гикевич",
+      "short": "Гикевич",
+      "genitive": "Гикевича"
+    },
+    "Bartłomiej Drągowski": {
+      "name": "Бартломей Дронговски",
+      "short": "Дронговски",
+      "genitive": "Дронговски"
+    },
+    "Krzysztof Piatek": {
+      "name": "Кшиштоф Пёнтек",
+      "short": "Пёнтек",
+      "genitive": "Пёнтека"
+    },
+    "Adrian Mierzejewski": {
+      "name": "Адриан Межеевски",
+      "short": "Межеевски",
+      "genitive": "Межеевски"
+    },
+    "Karol Linetty": {
+      "name": "Кароль Линетты",
+      "short": "Линетты",
+      "genitive": "Линетты"
+    },
+    "Adrian Bojewski": {
+      "name": "Адриан Боевски",
+      "short": "Боевски",
+      "genitive": "Боевски"
+    },
+    "Mateusz Klich": {
+      "name": "Матеуш Клих",
+      "short": "Клих",
+      "genitive": "Клиха"
+    },
+    "Krystian Bielik": {
+      "name": "Кристиан Белик",
+      "short": "Белик",
+      "genitive": "Белика"
+    },
+    "Jan Bednarek": {
+      "name": "Ян Беднарек",
+      "short": "Беднарек",
+      "genitive": "Беднарека"
+    },
+    "Maciej Rybus": {
+      "name": "Мацей Рыбус",
+      "short": "Рыбус",
+      "genitive": "Рыбуса"
+    },
+    "Tomasz Kedziora": {
+      "name": "Томаш Кендзёра",
+      "short": "Кендзёра",
+      "genitive": "Кендзёры"
+    },
+    "Pawel Dawidowicz": {
+      "name": "Павел Давидович",
+      "short": "Давидович",
+      "genitive": "Давидовича"
+    },
+    "Michal Helik": {
+      "name": "Михал Хелик",
+      "short": "Хелик",
+      "genitive": "Хелика"
+    },
+    "Robert Gumny": {
+      "name": "Роберт Гумны",
+      "short": "Гумны",
+      "genitive": "Гумны"
+    }
+  },
+  "Portugal": {
+    "C. Ronaldo dos Santos Aveiro": {
+      "name": "Криштиану Роналду",
+      "short": "Роналду",
+      "genitive": "Роналду"
+    },
+    "Bruno Miguel Borges Fernandes": {
+      "name": "Бруну Фернандеш",
+      "short": "Фернандеш",
+      "genitive": "Фернандеша"
+    },
+    "Rúben Santos Gato Alves Dias": {
+      "name": "Рубен Диаш",
+      "short": "Диаш",
+      "genitive": "Диаша"
+    },
+    "João Pedro Cavaco Cancelo": {
+      "name": "Жоау Канселу",
+      "short": "Канселу",
+      "genitive": "Канселу"
+    },
+    "Bernardo Mota Carvalho e Silva": {
+      "name": "Бернарду Силва",
+      "short": "Б. Силва",
+      "genitive": "Б. Силвы"
+    },
+    "Ricardo Barbosa Pereira": {
+      "name": "Рикарду Перейра",
+      "short": "Р. Перейра",
+      "genitive": "Р. Перейры"
+    },
+    "Raphaël Guerreiro": {
+      "name": "Рафаэл Геррейру",
+      "short": "Геррейру",
+      "genitive": "Геррейру"
+    },
+    "André Miguel Valente da Silva": {
+      "name": "Андре Силва",
+      "short": "А. Силва",
+      "genitive": "А. Силвы"
+    },
+    "João Félix Sequeira": {
+      "name": "Жоау Феликс",
+      "short": "Феликс",
+      "genitive": "Феликса"
+    },
+    "Anthony Lopes": {
+      "name": "Антони Лопеш",
+      "short": "Лопеш",
+      "genitive": "Лопеша"
+    },
+    "Rui Pedro dos Santos Patrício": {
+      "name": "Руй Патрисиу",
+      "short": "Патрисиу",
+      "genitive": "Патрисиу"
+    },
+    "Diogo José Teixeira da Silva": {
+      "name": "Диогу Жота",
+      "short": "Жота",
+      "genitive": "Жоты"
+    },
+    "Rúben Diogo da Silva Neves": {
+      "name": "Рубен Невеш",
+      "short": "Невеш",
+      "genitive": "Невеша"
+    },
+    "João Maria Palhinha Gonçalves": {
+      "name": "Жоау Пальинья",
+      "short": "Пальинья",
+      "genitive": "Пальиньи"
+    },
+    "Rafael A. Ferreira Silva": {
+      "name": "Рафа Силва",
+      "short": "Раф. Силва",
+      "genitive": "Раф. Силвы"
+    },
+    "Képler Laveran Lima Ferreira": {
+      "name": "Пепе",
+      "short": "Пепе",
+      "genitive": "Пепе"
+    },
+    "Luis Miguel Afonso Fernandes": {
+      "name": "Пицци",
+      "short": "Пицци",
+      "genitive": "Пицци"
+    },
+    "Pedro António Pereira Gonçalves": {
+      "name": "Педру Гонсалвеш",
+      "short": "Гонсалвеш",
+      "genitive": "Гонсалвеша"
+    },
+    "Danilo Luís Hélio Pereira": {
+      "name": "Данилу Перейра",
+      "short": "Д. Перейра",
+      "genitive": "Д. Перейры"
+    },
+    "Rui Tiago Dantas da Silva": {
+      "name": "Руй Силва",
+      "short": "Руй. Силва",
+      "genitive": "Руй. Силвы"
+    },
+    "Gonçalo Manuel Ganchinho Guedes": {
+      "name": "Гонсалу Гедеш",
+      "short": "Гедеш",
+      "genitive": "Гедеша"
+    },
+    "Luís Carlos Almeida da Cunha": {
+      "name": "Нани",
+      "short": "Нани",
+      "genitive": "Нани"
+    },
+    "José Miguel da Rocha Fonte": {
+      "name": "Жозе Фонте",
+      "short": "Фонте",
+      "genitive": "Фонте"
+    },
+    "Renato Júnior Luz Sanches": {
+      "name": "Ренату Саншеш",
+      "short": "Саншеш",
+      "genitive": "Саншеша"
+    },
+    "Sérgio Miguel Relvas de Oliveira": {
+      "name": "Сержиу Оливейра",
+      "short": "Оливейра",
+      "genitive": "Оливейры"
+    },
+    "Nélson Cabral Semedo": {
+      "name": "Нелсон Семеду",
+      "short": "Семеду",
+      "genitive": "Семеду"
+    },
+    "João Mário Naval Costa Eduardo": {
+      "name": "Жоау Мариу",
+      "short": "Жоау Мариу",
+      "genitive": "Жоау Мариу"
+    },
+    "João Filipe Moutinho": {
+      "name": "Жоау Моутинью",
+      "short": "Моутинью",
+      "genitive": "Моутинью"
+    },
+    "José Pedro Malheiro de Sá": {
+      "name": "Жозе Са",
+      "short": "Са",
+      "genitive": "Са"
+    },
+    "Ricardo Jorge da Luz Horta": {
+      "name": "Рикарду Орта",
+      "short": "Орта",
+      "genitive": "Орты"
+    },
+    "João Paulo Dias Fernandes": {
+      "name": "Паулинью",
+      "short": "Паулинью",
+      "genitive": "Паулинью"
+    },
+    "Ricardo Sousa Esgaio": {
+      "name": "Рикарду Эшгаю",
+      "short": "Эшгаю",
+      "genitive": "Эшгаю"
+    },
+    "Nuno Alexandre Tavares Mendes": {
+      "name": "Нуну Мендеш",
+      "short": "Мендеш",
+      "genitive": "Мендеша"
+    },
+    "Gelson Dany Batalha Martins": {
+      "name": "Желсон Мартинш",
+      "short": "Мартинш",
+      "genitive": "Мартинша"
+    },
+    "Nuno Miguel Jerónimo Sequeira": {
+      "name": "Нуну Секейра",
+      "short": "Секейра",
+      "genitive": "Секейры"
+    },
+    "Nuno Miguel Gomes dos Santos": {
+      "name": "Нуну Сантуш",
+      "short": "Сантуш",
+      "genitive": "Сантуша"
+    },
+    "Mário Rui Silva Duarte": {
+      "name": "Мариу Руй",
+      "short": "Руй",
+      "genitive": "Руя"
+    },
+    "Miguel Luís Pinto Veloso": {
+      "name": "Мигел Велозу",
+      "short": "Велозу",
+      "genitive": "Велозу"
+    },
+    "William Silva de Carvalho": {
+      "name": "Вильям Карвалью",
+      "short": "Карвалью",
+      "genitive": "Карвалью"
+    },
+    "Pedro Lomba Neto": {
+      "name": "Педру Нету",
+      "short": "Нету",
+      "genitive": "Нету"
+    }
+  },
+  "Serbia": {
+    "Sergej Milinković-Savić": {
+      "name": "Сергей Милинкович-Савич",
+      "short": "Милинкович-Савич",
+      "genitive": "Милинковича-Савича"
+    },
+    "Filip Kostić": {
+      "name": "Филип Костич",
+      "short": "Костич",
+      "genitive": "Костича"
+    },
+    "Dušan Tadić": {
+      "name": "Душан Тадич",
+      "short": "Тадич",
+      "genitive": "Тадича"
+    },
+    "Marko Dmitrović": {
+      "name": "Марко Дмитрович",
+      "short": "Дмитрович",
+      "genitive": "Дмитровича"
+    },
+    "Nemanja Gudelj": {
+      "name": "Неманя Гудель",
+      "short": "Гудель",
+      "genitive": "Гуделя"
+    },
+    "Nemanja Maksimović": {
+      "name": "Неманя Максимович",
+      "short": "Максимович",
+      "genitive": "Максимовича"
+    },
+    "Nemanja Matić": {
+      "name": "Неманя Матич",
+      "short": "Матич",
+      "genitive": "Матича"
+    },
+    "Luka Jović": {
+      "name": "Лука Йович",
+      "short": "Йович",
+      "genitive": "Йовича"
+    },
+    "Uroš Račić": {
+      "name": "Урош Рачич",
+      "short": "Рачич",
+      "genitive": "Рачича"
+    },
+    "Aleksandar Kolarov": {
+      "name": "Александар Коларов",
+      "short": "Коларов",
+      "genitive": "Коларова"
+    },
+    "Predrag Rajković": {
+      "name": "Предраг Райкович",
+      "short": "Райкович",
+      "genitive": "Райковича"
+    },
+    "Dušan Vlahović": {
+      "name": "Душан Влахович",
+      "short": "Влахович",
+      "genitive": "Влаховича"
+    },
+    "Nikola Milenkovic": {
+      "name": "Никола Миленкович",
+      "short": "Миленкович",
+      "genitive": "Миленковича"
+    },
+    "Ivan Radovanovic": {
+      "name": "Иван Радованович",
+      "short": "Радованович",
+      "genitive": "Радовановича"
+    },
+    "Matija Nastasic": {
+      "name": "Матия Настасич",
+      "short": "Настасич",
+      "genitive": "Настасича"
+    },
+    "Mihailo Ristic": {
+      "name": "Михаило Ристич",
+      "short": "Ристич",
+      "genitive": "Ристича"
+    },
+    "Stefan Mitrovic": {
+      "name": "Стефан Митрович",
+      "short": "Митрович",
+      "genitive": "Митровича"
+    },
+    "Milos Veljkovic": {
+      "name": "Милош Велькович",
+      "short": "Велькович",
+      "genitive": "Вельковича"
+    }
+  },
+  "Spain": {
+    "Sergio Ramos García": {
+      "name": "Серхио Рамос",
+      "short": "Рамос",
+      "genitive": "Рамоса"
+    },
+    "Sergio Busquets Burgos": {
+      "name": "Серхио Бускетс",
+      "short": "Бускетс",
+      "genitive": "Бускетса"
+    },
+    "Gerard Moreno Balagueró": {
+      "name": "Жерар Морено",
+      "short": "Морено",
+      "genitive": "Морено"
+    },
+    "Marcos Llorente Moreno": {
+      "name": "Маркос Льоренте",
+      "short": "Льоренте",
+      "genitive": "Льоренте"
+    },
+    "Aymeric Laporte": {
+      "name": "Эмерик Ляпорт",
+      "short": "Ляпорт",
+      "genitive": "Ляпорта"
+    },
+    "Daniel Parejo Muñoz": {
+      "name": "Даниэль Парехо",
+      "short": "Парехо",
+      "genitive": "Парехо"
+    },
+    "Rodrigo Hernández Cascante": {
+      "name": "Родри",
+      "short": "Родри",
+      "genitive": "Родри"
+    },
+    "Jordi Alba Ramos": {
+      "name": "Жорди Альба",
+      "short": "Альба",
+      "genitive": "Альбы"
+    },
+    "Thiago Alcântara": {
+      "name": "Тьяго Алькантара",
+      "short": "Алькантара",
+      "genitive": "Алькантары"
+    },
+    "David Josué Jiménez Silva": {
+      "name": "Давид Сильва",
+      "short": "Сильва",
+      "genitive": "Сильвы"
+    },
+    "Mikel Oyarzabal Ugarte": {
+      "name": "Микель Оярсабаль",
+      "short": "Оярсабаль",
+      "genitive": "Оярсабаля"
+    },
+    "Jorge Resurrección": {
+      "name": "Коке",
+      "short": "Коке",
+      "genitive": "Коке"
+    },
+    "Daniel Carvajal Ramos": {
+      "name": "Дани Карвахаль",
+      "short": "Карвахаль",
+      "genitive": "Карвахаля"
+    },
+    "David De Gea Quintana": {
+      "name": "Давид де Хеа",
+      "short": "де Хеа",
+      "genitive": "де Хеа"
+    },
+    "Jesús Navas González": {
+      "name": "Хесус Навас",
+      "short": "Навас",
+      "genitive": "Наваса"
+    },
+    "Iago Aspas Juncal": {
+      "name": "Яго Аспас",
+      "short": "Аспас",
+      "genitive": "Аспаса"
+    },
+    "Luis Alberto Romero Alconchel": {
+      "name": "Луис Альберто",
+      "short": "Луис Альберто",
+      "genitive": "Луиса Альберто"
+    },
+    "Gerard Piqué Bernabeu": {
+      "name": "Жерар Пике",
+      "short": "Пике",
+      "genitive": "Пике"
+    },
+    "Mikel Merino Zazón": {
+      "name": "Микель Мерино",
+      "short": "Мерино",
+      "genitive": "Мерино"
+    },
+    "Sergio Canales Madrazo": {
+      "name": "Серхио Каналес",
+      "short": "Каналес",
+      "genitive": "Каналеса"
+    },
+    "Sergio Asenjo Andrés": {
+      "name": "Серхио Асенхо",
+      "short": "Асенхо",
+      "genitive": "Асенхо"
+    },
+    "José Ángel Esmoris Tasende": {
+      "name": "Анхелиньо",
+      "short": "Анхелиньо",
+      "genitive": "Анхелиньо"
+    },
+    "José Luís Gayà Peña": {
+      "name": "Хосе Гайя",
+      "short": "Гайя",
+      "genitive": "Гайи"
+    },
+    "Iker Muniain Goñi": {
+      "name": "Икер Муниаин",
+      "short": "Муниаин",
+      "genitive": "Муниаина"
+    },
+    "Marco Asensio Willemsen": {
+      "name": "Марко Асенсио",
+      "short": "Асенсио",
+      "genitive": "Асенсио"
+    },
+    "César Azpilicueta Tanco": {
+      "name": "Сесар Аспиликуэта",
+      "short": "Аспиликуэта",
+      "genitive": "Аспиликуэты"
+    },
+    "Álvaro Borja Morata Martín": {
+      "name": "Альваро Мората",
+      "short": "Мората",
+      "genitive": "Мораты"
+    },
+    "Cristian Portugues Manzanera": {
+      "name": "Порту",
+      "short": "Порту",
+      "genitive": "Порту"
+    },
+    "Yuri Berchiche Izeta": {
+      "name": "Юри Берчиче",
+      "short": "Берчиче",
+      "genitive": "Берчиче"
+    },
+    "Saúl Ñíguez Esclápez": {
+      "name": "Сауль Ньигес",
+      "short": "Ньигес",
+      "genitive": "Ньигеса"
+    },
+    "Alejandro Grimaldo García": {
+      "name": "Алехандро Гримальдо",
+      "short": "Гримальдо",
+      "genitive": "Гримальдо"
+    },
+    "Juan Bernat Velasco": {
+      "name": "Хуан Бернат",
+      "short": "Бернат",
+      "genitive": "Берната"
+    },
+    "Unai Simón Mendibil": {
+      "name": "Унаи Симон",
+      "short": "Симон",
+      "genitive": "Симона"
+    },
+    "José Gómez Campaña": {
+      "name": "Хосе Кампанья",
+      "short": "Кампанья",
+      "genitive": "Кампаньи"
+    },
+    "Fabián Ruiz Peña": {
+      "name": "Фабиан Руис",
+      "short": "Руис",
+      "genitive": "Руиса"
+    },
+    "Mario Hermoso Canseco": {
+      "name": "Марио Эрмосо",
+      "short": "Эрмосо",
+      "genitive": "Эрмосо"
+    },
+    "Francisco Román Alarcón Suárez": {
+      "name": "Иско",
+      "short": "Иско",
+      "genitive": "Иско"
+    },
+    "Ferran Torres García": {
+      "name": "Ферран Торрес",
+      "short": "Ф. Торрес",
+      "genitive": "Ф. Торреса"
+    },
+    "Daniel Olmo Carvajal": {
+      "name": "Дани Ольмо",
+      "short": "Ольмо",
+      "genitive": "Ольмо"
+    },
+    "Pau Francisco Torres": {
+      "name": "Пау Торрес",
+      "short": "П. Торрес",
+      "genitive": "П. Торреса"
+    }
+  },
+  "Switzerland": {
+    "Yann Sommer": {
+      "name": "Ян Зоммер",
+      "short": "Зоммер",
+      "genitive": "Зоммера"
+    },
+    "Denis Zakaria": {
+      "name": "Денис Закария",
+      "short": "Закария",
+      "genitive": "Закарии"
+    },
+    "Remo Freuler": {
+      "name": "Ремо Фройлер",
+      "short": "Фройлер",
+      "genitive": "Фройлера"
+    },
+    "Roman Bürki": {
+      "name": "Роман Бюрки",
+      "short": "Бюрки",
+      "genitive": "Бюрки"
+    },
+    "Manuel Akanji": {
+      "name": "Мануэль Аканджи",
+      "short": "Аканджи",
+      "genitive": "Аканджи"
+    },
+    "Kevin Mbabu": {
+      "name": "Кевин Мбабу",
+      "short": "Мбабу",
+      "genitive": "Мбабу"
+    },
+    "Xherdan Shaqiri": {
+      "name": "Джердан Шакири",
+      "short": "Шакири",
+      "genitive": "Шакири"
+    },
+    "Gregor Kobel": {
+      "name": "Грегор Кобель",
+      "short": "Кобель",
+      "genitive": "Кобеля"
+    },
+    "Granit Xhaka": {
+      "name": "Гранит Джака",
+      "short": "Джака",
+      "genitive": "Джаки"
+    },
+    "Nico Elvedi": {
+      "name": "Нико Эльведи",
+      "short": "Эльведи",
+      "genitive": "Эльведи"
+    },
+    "Marwin Hitz": {
+      "name": "Марвин Хитц",
+      "short": "Хитц",
+      "genitive": "Хитца"
+    },
+    "Haris Seferović": {
+      "name": "Харис Сеферович",
+      "short": "Сеферович",
+      "genitive": "Сеферовича"
+    },
+    "Renato Steffen": {
+      "name": "Ренато Штеффен",
+      "short": "Штеффен",
+      "genitive": "Штеффена"
+    },
+    "Djibril Sow": {
+      "name": "Джибриль Соу",
+      "short": "Соу",
+      "genitive": "Соу"
+    },
+    "Breel Embolo": {
+      "name": "Брил Эмболо",
+      "short": "Эмболо",
+      "genitive": "Эмболо"
+    },
+    "Jonas Omlin": {
+      "name": "Йонас Омлин",
+      "short": "Омлин",
+      "genitive": "Омлина"
+    },
+    "Fabian Schar": {
+      "name": "Фабиан Шер",
+      "short": "Шер",
+      "genitive": "Шера"
+    },
+    "Ricardo Rodriguez": {
+      "name": "Рикардо Родригес",
+      "short": "Родригес",
+      "genitive": "Родригеса"
+    },
+    "Fabian Lustenberger": {
+      "name": "Фабиан Лустенбергер",
+      "short": "Лустенбергер",
+      "genitive": "Лустенбергера"
+    },
+    "Silvan Widmer": {
+      "name": "Сильван Видмер",
+      "short": "Видмер",
+      "genitive": "Видмера"
+    }
+  },
+  "Argentina": {
+    "Lionel Messi": {
+      "name": "Лионель Месси",
+      "short": "Месси",
+      "genitive": "Месси"
+    },
+    "Sergio Agüero": {
+      "name": "Серхио Агуэро",
+      "short": "Агуэро",
+      "genitive": "Агуэро"
+    },
+    "Paulo Dybala": {
+      "name": "Пауло Дибала",
+      "short": "Дибала",
+      "genitive": "Дибалы"
+    },
+    "Ángel Di María": {
+      "name": "Анхель Ди Мария",
+      "short": "Ди Мария",
+      "genitive": "Ди Марии"
+    },
+    "Lautaro Martínez": {
+      "name": "Лаутаро Мартинес",
+      "short": "Лау. Мартинес",
+      "genitive": "Лау. Мартинеса"
+    },
+    "Alejandro Gómez": {
+      "name": "Алехандро Гомес",
+      "short": "Гомес",
+      "genitive": "Гомеса"
+    },
+    "Marcos Acuña": {
+      "name": "Маркос Акунья",
+      "short": "Акунья",
+      "genitive": "Акуньи"
+    },
+    "Emiliano Martínez": {
+      "name": "Эмилиано Мартинес",
+      "short": "Э. Мартинес",
+      "genitive": "Э. Мартинеса"
+    },
+    "Lucas Ocampos": {
+      "name": "Лукас Окампос",
+      "short": "Окампос",
+      "genitive": "Окампоса"
+    },
+    "Ángel Correa": {
+      "name": "Анхель Корреа",
+      "short": "А. Корреа",
+      "genitive": "А. Корреа"
+    },
+    "Mauro Icardi": {
+      "name": "Мауро Икарди",
+      "short": "Икарди",
+      "genitive": "Икарди"
+    },
+    "Rodrigo Javier De Paul": {
+      "name": "Родриго Де Пауль",
+      "short": "Де Пауль",
+      "genitive": "Де Пауля"
+    },
+    "Éver Banega": {
+      "name": "Эвер Банега",
+      "short": "Банега",
+      "genitive": "Банеги"
+    },
+    "Nicolás Tagliafico": {
+      "name": "Николас Тальяфико",
+      "short": "Тальяфико",
+      "genitive": "Тальяфико"
+    },
+    "Cristian Romero": {
+      "name": "Кристиан Ромеро",
+      "short": "Ромеро",
+      "genitive": "Ромеро"
+    },
+    "Giovani Lo Celso": {
+      "name": "Джовани Ло Чельсо",
+      "short": "Ло Чельсо",
+      "genitive": "Ло Чельсо"
+    },
+    "Leandro Paredes": {
+      "name": "Леандро Паредес",
+      "short": "Паредес",
+      "genitive": "Паредеса"
+    },
+    "Agustín Marchesín": {
+      "name": "Агустин Марчесин",
+      "short": "Марчесин",
+      "genitive": "Марчесина"
+    },
+    "Juan Musso": {
+      "name": "Хуан Муссо",
+      "short": "Муссо",
+      "genitive": "Муссо"
+    },
+    "Joaquín Correa": {
+      "name": "Хоакин Корреа",
+      "short": "Х. Корреа",
+      "genitive": "Х. Корреа"
+    },
+    "Nicolás Otamendi": {
+      "name": "Николас Отаменди",
+      "short": "Отаменди",
+      "genitive": "Отаменди"
+    },
+    "Gonzalo Higuaín": {
+      "name": "Гонсало Игуаин",
+      "short": "Игуаин",
+      "genitive": "Игуаина"
+    },
+    "Roberto Pereyra": {
+      "name": "Роберто Перейра",
+      "short": "Перейра",
+      "genitive": "Перейры"
+    },
+    "Gerónimo Rulli": {
+      "name": "Херонимо Рульи",
+      "short": "Рульи",
+      "genitive": "Рульи"
+    },
+    "Esteban Andrada": {
+      "name": "Эстебан Андрада",
+      "short": "Андрада",
+      "genitive": "Андрады"
+    },
+    "Eduardo Salvio": {
+      "name": "Эдуардо Сальвио",
+      "short": "Сальвио",
+      "genitive": "Сальвио"
+    },
+    "Enzo Pérez": {
+      "name": "Энцо Перес",
+      "short": "Перес",
+      "genitive": "Переса"
+    },
+    "Walter Benítez": {
+      "name": "Вальтер Бенитес",
+      "short": "Бенитес",
+      "genitive": "Бенитеса"
+    },
+    "Franco Armani": {
+      "name": "Франко Армани",
+      "short": "Армани",
+      "genitive": "Армани"
+    },
+    "Emiliano Buendía": {
+      "name": "Эмилиано Буэндия",
+      "short": "Буэндия",
+      "genitive": "Буэндии"
+    },
+    "Nahuel Guzmán": {
+      "name": "Науэль Гусман",
+      "short": "Гусман",
+      "genitive": "Гусмана"
+    },
+    "Lisandro Martínez": {
+      "name": "Лисандро Мартинес",
+      "short": "Лис. Мартинес",
+      "genitive": "Лис. Мартинеса"
+    },
+    "Matías Suárez": {
+      "name": "Матиас Суарес",
+      "short": "Суарес",
+      "genitive": "Суареса"
+    },
+    "Ezequiel Ávila": {
+      "name": "Эсекьель Авила",
+      "short": "Авила",
+      "genitive": "Авилы"
+    },
+    "Luis Miguel Rodríguez": {
+      "name": "Луис Мигель Родригес",
+      "short": "Родригес",
+      "genitive": "Родригеса"
+    },
+    "Marcos Senesi": {
+      "name": "Маркос Сенеси",
+      "short": "Сенеси",
+      "genitive": "Сенеси"
+    },
+    "Cristian Pavón": {
+      "name": "Кристиан Павон",
+      "short": "Павон",
+      "genitive": "Павона"
+    },
+    "Gonzalo Montiel": {
+      "name": "Гонсало Монтиэль",
+      "short": "Монтиэль",
+      "genitive": "Монтиэля"
+    },
+    "Cristian Ansaldi": {
+      "name": "Кристиан Ансальди",
+      "short": "Ансальди",
+      "genitive": "Ансальди"
+    },
+    "Erik Lamela": {
+      "name": "Эрик Ламела",
+      "short": "Ламела",
+      "genitive": "Ламелы"
+    }
+  },
+  "Brazil": {
+    "Neymar da Silva Santos Jr.": {
+      "name": "Неймар",
+      "short": "Неймар",
+      "genitive": "Неймара"
+    },
+    "Alisson Ramses Becker": {
+      "name": "Алисон Бекер",
+      "short": "Алисон",
+      "genitive": "Алисона"
+    },
+    "Carlos Henrique Venancio Casimiro": {
+      "name": "Каземиро",
+      "short": "Каземиро",
+      "genitive": "Каземиро"
+    },
+    "Ederson Santana de Moraes": {
+      "name": "Эдерсон",
+      "short": "Эдерсон",
+      "genitive": "Эдерсона"
+    },
+    "Marcos Aoás Corrêa": {
+      "name": "Маркиньос",
+      "short": "Маркиньос",
+      "genitive": "Маркиньоса"
+    },
+    "Fábio Henrique Tavares": {
+      "name": "Фабиньо",
+      "short": "Фабиньо",
+      "genitive": "Фабиньо"
+    },
+    "Thiago Emiliano da Silva": {
+      "name": "Тиаго Силва",
+      "short": "Силва",
+      "genitive": "Силвы"
+    },
+    "Roberto Firmino Barbosa de Oliveira": {
+      "name": "Роберто Фирмино",
+      "short": "Фирмино",
+      "genitive": "Фирмино"
+    },
+    "Fernando Reges": {
+      "name": "Фернандо",
+      "short": "Фернандо",
+      "genitive": "Фернандо"
+    },
+    "Felipe Augusto de Almeida Monteiro": {
+      "name": "Фелипе",
+      "short": "Фелипе",
+      "genitive": "Фелипе"
+    },
+    "José Paulo Bezerra M. Júnior": {
+      "name": "Паулиньо",
+      "short": "Паулиньо",
+      "genitive": "Паулиньо"
+    },
+    "Allan Marques Loureiro": {
+      "name": "Аллан",
+      "short": "Аллан",
+      "genitive": "Аллана"
+    },
+    "Alex Sandro Lobo Silva": {
+      "name": "Алекс Сандро",
+      "short": "Алекс Сандро",
+      "genitive": "Алекса Сандро"
+    },
+    "Arthur Henrique Ramos Oliveira Melo": {
+      "name": "Артур Мело",
+      "short": "Мело",
+      "genitive": "Мело"
+    },
+    "Fernando Luiz Rosa": {
+      "name": "Фернандиньо",
+      "short": "Фернандиньо",
+      "genitive": "Фернандиньо"
+    },
+    "Gabriel Fernando de Jesus": {
+      "name": "Габриэл Жезус",
+      "short": "Жезус",
+      "genitive": "Жезуса"
+    },
+    "Alex Nicolao Telles": {
+      "name": "Алекс Теллес",
+      "short": "Теллес",
+      "genitive": "Теллеса"
+    },
+    "Norberto Murara Neto": {
+      "name": "Нето",
+      "short": "Нето",
+      "genitive": "Нето"
+    },
+    "Anderson Souza Conceição": {
+      "name": "Талиска",
+      "short": "Талиска",
+      "genitive": "Талиски"
+    },
+    "Richarlison de Andrade": {
+      "name": "Ришарлисон",
+      "short": "Ришарлисон",
+      "genitive": "Ришарлисона"
+    },
+    "Raphael Dias Belloli": {
+      "name": "Рафинья",
+      "short": "Рафинья",
+      "genitive": "Рафиньи"
+    },
+    "Oscar dos Santos Emboaba": {
+      "name": "Оскар",
+      "short": "Оскар",
+      "genitive": "Оскара"
+    },
+    "Éder Gabriel Militão": {
+      "name": "Эдер Милитан",
+      "short": "Милитан",
+      "genitive": "Милитана"
+    },
+    "Philippe Coutinho Correia": {
+      "name": "Филиппе Коутиньо",
+      "short": "Коутиньо",
+      "genitive": "Коутиньо"
+    },
+    "Gabriel Armando de Abreu": {
+      "name": "Габриэл Паулиста",
+      "short": "Паулиста",
+      "genitive": "Паулисты"
+    },
+    "Diego Carlos Santos Silva": {
+      "name": "Диего Карлос",
+      "short": "Диего Карлос",
+      "genitive": "Диего Карлоса"
+    },
+    "Renan Augusto Lodi dos Santos": {
+      "name": "Ренан Лоди",
+      "short": "Лоди",
+      "genitive": "Лоди"
+    },
+    "Lucas Tolentino Coelho de Lima": {
+      "name": "Лукас Пакета",
+      "short": "Пакета",
+      "genitive": "Пакеты"
+    },
+    "Danilo Luiz da Silva": {
+      "name": "Данило",
+      "short": "Данило",
+      "genitive": "Данило"
+    },
+    "Frederico de Paula Santos": {
+      "name": "Фред",
+      "short": "Фред",
+      "genitive": "Фреда"
+    },
+    "Otávio Edmilson da Silva Monteiro": {
+      "name": "Отавио",
+      "short": "Отавио",
+      "genitive": "Отавио"
+    },
+    "Lucas Rodrigues M. Silva": {
+      "name": "Лукас Моура",
+      "short": "Моура",
+      "genitive": "Моуры"
+    },
+    "Lucas Pezzini Leiva": {
+      "name": "Лукас Лейва",
+      "short": "Лейва",
+      "genitive": "Лейвы"
+    },
+    "Marcelo Vieira da Silva": {
+      "name": "Марсело",
+      "short": "Марсело",
+      "genitive": "Марсело"
+    },
+    "Gerson Santos da Silva": {
+      "name": "Жерсон",
+      "short": "Жерсон",
+      "genitive": "Жерсона"
+    },
+    "Ismaily Gonçalves dos S.": {
+      "name": "Исмаили",
+      "short": "Исмаили",
+      "genitive": "Исмаили"
+    },
+    "Rafael Alcântara": {
+      "name": "Рафа Алькантара",
+      "short": "Алькантара",
+      "genitive": "Алькантары"
+    },
+    "João Pedro G. Santos Galvão": {
+      "name": "Жоау Педро",
+      "short": "Жоау Педро",
+      "genitive": "Жоау Педро"
+    },
+    "Vinícius José de Oliveira Júnior": {
+      "name": "Винисиус Жуниор",
+      "short": "Жуниор",
+      "genitive": "Жуниора"
+    },
+    "Everton Sousa Soares": {
+      "name": "Эвертон Соарес",
+      "short": "Соарес",
+      "genitive": "Соареса"
+    }
+  },
+  "Ecuador": {
+    "Pervis Estupiñán": {
+      "name": "Первис Эступиньян",
+      "short": "Эступиньян",
+      "genitive": "Эступиньяна"
+    },
+    "Felipe Caicedo": {
+      "name": "Фелипе Кайседо",
+      "short": "Кайседо",
+      "genitive": "Кайседо"
+    },
+    "Ángel Mena": {
+      "name": "Анхель Мена",
+      "short": "Мена",
+      "genitive": "Мены"
+    },
+    "Pedro Ortiz": {
+      "name": "Педро Ортис",
+      "short": "Ортис",
+      "genitive": "Ортиса"
+    },
+    "Wellington Ramirez": {
+      "name": "Веллингтон Рамирес",
+      "short": "Рамирес",
+      "genitive": "Рамиреса"
+    },
+    "Piero Hincapie": {
+      "name": "Пьеро Инкапье",
+      "short": "Инкапье",
+      "genitive": "Инкапье"
+    },
+    "Felix Torres": {
+      "name": "Феликс Торрес",
+      "short": "Торрес",
+      "genitive": "Торреса"
+    },
+    "Byron Castillo": {
+      "name": "Байрон Кастильо",
+      "short": "Б. Кастильо",
+      "genitive": "Б. Кастильо"
+    },
+    "Mario Pineida": {
+      "name": "Марио Пинейда",
+      "short": "Пинейда",
+      "genitive": "Пинейды"
+    },
+    "Luis Fernando Castillo": {
+      "name": "Луис Фернандо Кастильо",
+      "short": "Л. Кастильо",
+      "genitive": "Л. Кастильо"
+    },
+    "Damian Diaz": {
+      "name": "Дамиан Диас",
+      "short": "Диас",
+      "genitive": "Диаса"
+    },
+    "Junior Sornoza": {
+      "name": "Хуниор Сорноса",
+      "short": "Сорноса",
+      "genitive": "Сорносы"
+    },
+    "Carlos Gruezo": {
+      "name": "Карлос Груэсо",
+      "short": "Груэсо",
+      "genitive": "Груэсо"
+    },
+    "Efren Mera": {
+      "name": "Эфрен Мера",
+      "short": "Мера",
+      "genitive": "Меры"
+    },
+    "Jose Cifuentes": {
+      "name": "Хосе Сифуэнтес",
+      "short": "Сифуэнтес",
+      "genitive": "Сифуэнтеса"
+    },
+    "Fidel Martinez": {
+      "name": "Фидель Мартинес",
+      "short": "Мартинес",
+      "genitive": "Мартинеса"
+    },
+    "Enner Valencia": {
+      "name": "Эннер Валенсия",
+      "short": "Валенсия",
+      "genitive": "Валенсии"
+    }
+  },
+  "Uruguay": {
+    "Luis Suárez": {
+      "name": "Луис Суарес",
+      "short": "Л. Суарес",
+      "genitive": "Л. Суареса"
+    },
+    "Edinson Cavani": {
+      "name": "Эдинсон Кавани",
+      "short": "Кавани",
+      "genitive": "Кавани"
+    },
+    "José María Giménez": {
+      "name": "Хосе Мария Хименес",
+      "short": "Хименес",
+      "genitive": "Хименеса"
+    },
+    "Federico Valverde": {
+      "name": "Федерико Вальверде",
+      "short": "Вальверде",
+      "genitive": "Вальверде"
+    },
+    "Sebastián Coates": {
+      "name": "Себастьян Коатес",
+      "short": "Коатес",
+      "genitive": "Коатеса"
+    },
+    "Fernando Muslera": {
+      "name": "Фернандо Муслера",
+      "short": "Муслера",
+      "genitive": "Муслеры"
+    },
+    "Lucas Torreira": {
+      "name": "Лукас Торрейра",
+      "short": "Торрейра",
+      "genitive": "Торрейры"
+    },
+    "Nicolás Lodeiro": {
+      "name": "Николас Лодейро",
+      "short": "Лодейро",
+      "genitive": "Лодейро"
+    },
+    "Jonathan Rodríguez": {
+      "name": "Хонатан Родригес",
+      "short": "Родригес",
+      "genitive": "Родригеса"
+    },
+    "Maximiliano Gómez": {
+      "name": "Максимилиано Гомес",
+      "short": "Гомес",
+      "genitive": "Гомеса"
+    },
+    "Diego Godín": {
+      "name": "Диего Годин",
+      "short": "Годин",
+      "genitive": "Година"
+    },
+    "Mauro Arambarri": {
+      "name": "Мауро Арамбарри",
+      "short": "Арамбарри",
+      "genitive": "Арамбарри"
+    },
+    "Nicolás De la Cruz": {
+      "name": "Николас Де ла Крус",
+      "short": "Де ла Крус",
+      "genitive": "Де ла Круса"
+    },
+    "Rodrigo Bentancur": {
+      "name": "Родриго Бентанкур",
+      "short": "Бентанкур",
+      "genitive": "Бентанкура"
+    },
+    "Damián Suárez": {
+      "name": "Дамиан Суарес",
+      "short": "Д. Суарес",
+      "genitive": "Д. Суареса"
+    },
+    "Lucas Olaza": {
+      "name": "Лукас Оласа",
+      "short": "Оласа",
+      "genitive": "Оласы"
+    },
+    "Matias Vecino": {
+      "name": "Матиас Весино",
+      "short": "Весино",
+      "genitive": "Весино"
+    },
+    "Sebastián Sosa": {
+      "name": "Себастьян Соса",
+      "short": "Соса",
+      "genitive": "Сосы"
+    },
+    "Nahitan Nández": {
+      "name": "Наитан Нандес",
+      "short": "Нандес",
+      "genitive": "Нандеса"
+    },
+    "Fernando Gorriarán": {
+      "name": "Фернандо Горриаран",
+      "short": "Горриаран",
+      "genitive": "Горриарана"
+    }
+  },
+  "Canada": {
+    "Alphonso Davies": {
+      "name": "Альфонсо Дэвис",
+      "short": "Дэвис",
+      "genitive": "Дэвиса"
+    },
+    "Jonathan David": {
+      "name": "Джонатан Дэвид",
+      "short": "Дэвид",
+      "genitive": "Дэвида"
+    },
+    "Maxime Crepeau": {
+      "name": "Максим Крепо",
+      "short": "Крепо",
+      "genitive": "Крепо"
+    },
+    "Dayne St. Clair": {
+      "name": "Дейн Сент-Клэр",
+      "short": "Сент-Клэр",
+      "genitive": "Сент-Клэра"
+    },
+    "Sam Adekugbe": {
+      "name": "Сэм Адекугбе",
+      "short": "Адекугбе",
+      "genitive": "Адекугбе"
+    },
+    "Richie Laryea": {
+      "name": "Ричи Ларья",
+      "short": "Ларья",
+      "genitive": "Ларьи"
+    },
+    "Doneil Henry": {
+      "name": "Донейл Генри",
+      "short": "Генри",
+      "genitive": "Генри"
+    },
+    "Zachary Brault-Guillard": {
+      "name": "Закари Бро-Гийяр",
+      "short": "Бро-Гийяр",
+      "genitive": "Бро-Гийяра"
+    },
+    "Kamal Miller": {
+      "name": "Камал Миллер",
+      "short": "Миллер",
+      "genitive": "Миллера"
+    },
+    "Stephen Eustaquio": {
+      "name": "Стивен Эуштакиу",
+      "short": "Эуштакиу",
+      "genitive": "Эуштакиу"
+    },
+    "Atiba Hutchinson": {
+      "name": "Атиба Хатчинсон",
+      "short": "Хатчинсон",
+      "genitive": "Хатчинсона"
+    },
+    "Scott Arfield": {
+      "name": "Скотт Арфилд",
+      "short": "Арфилд",
+      "genitive": "Арфилда"
+    },
+    "Jonathan Osorio": {
+      "name": "Джонатан Осорио",
+      "short": "Осорио",
+      "genitive": "Осорио"
+    },
+    "Mark-Anthony Kaye": {
+      "name": "Марк-Энтони Кей",
+      "short": "Кей",
+      "genitive": "Кея"
+    },
+    "Samuel Piette": {
+      "name": "Самюэль Пьетт",
+      "short": "Пьетт",
+      "genitive": "Пьетта"
+    },
+    "Cyle Larin": {
+      "name": "Кайл Ларин",
+      "short": "Ларин",
+      "genitive": "Ларина"
+    },
+    "Lucas Cavallini": {
+      "name": "Лукас Каваллини",
+      "short": "Каваллини",
+      "genitive": "Каваллини"
+    }
+  },
+  "Mexico": {
+    "Raúl Jiménez": {
+      "name": "Рауль Хименес",
+      "short": "Хименес",
+      "genitive": "Хименеса"
+    },
+    "Carlos Vela": {
+      "name": "Карлос Вела",
+      "short": "Вела",
+      "genitive": "Велы"
+    },
+    "Jesús Corona": {
+      "name": "Хесус Корона",
+      "short": "Корона",
+      "genitive": "Короны"
+    },
+    "Héctor Herrera": {
+      "name": "Эктор Эррера",
+      "short": "Эррера",
+      "genitive": "Эрреры"
+    },
+    "Hirving Lozano": {
+      "name": "Ирвинг Лосано",
+      "short": "Лосано",
+      "genitive": "Лосано"
+    },
+    "Guillermo Ochoa": {
+      "name": "Гильермо Очоа",
+      "short": "Очоа",
+      "genitive": "Очоа"
+    },
+    "Luis Rodríguez": {
+      "name": "Луис Родригес",
+      "short": "Родригес",
+      "genitive": "Родригеса"
+    },
+    "Alfredo Talavera": {
+      "name": "Альфредо Талавера",
+      "short": "Талавера",
+      "genitive": "Талаверы"
+    },
+    "Andrés Guardado": {
+      "name": "Андрес Гуардадо",
+      "short": "Гуардадо",
+      "genitive": "Гуардадо"
+    },
+    "Javier Hernández": {
+      "name": "Хавьер Эрнандес",
+      "short": "Эрнандес",
+      "genitive": "Эрнандеса"
+    },
+    "Orbelín Pineda": {
+      "name": "Орбелин Пинеда",
+      "short": "Пинеда",
+      "genitive": "Пинеды"
+    },
+    "Jonathan dos Santos": {
+      "name": "Джонатан дос Сантос",
+      "short": "дос Сантос",
+      "genitive": "дос Сантоса"
+    },
+    "Luis Romo": {
+      "name": "Луис Ромо",
+      "short": "Ромо",
+      "genitive": "Ромо"
+    },
+    "Luis Montes": {
+      "name": "Луис Монтес",
+      "short": "Л. Монтес",
+      "genitive": "Л. Монтеса"
+    },
+    "Rogelio Funes Mori": {
+      "name": "Рохелио Фунес Мори",
+      "short": "Фунес Мори",
+      "genitive": "Фунес Мори"
+    },
+    "Edson Álvarez": {
+      "name": "Эдсон Альварес",
+      "short": "Альварес",
+      "genitive": "Альвареса"
+    },
+    "Hector Moreno": {
+      "name": "Эктор Морено",
+      "short": "Морено",
+      "genitive": "Морено"
+    },
+    "Hector Araujo": {
+      "name": "Эктор Араухо",
+      "short": "Араухо",
+      "genitive": "Араухо"
+    },
+    "Jorge Sanchez": {
+      "name": "Хорхе Санчес",
+      "short": "Санчес",
+      "genitive": "Санчеса"
+    },
+    "Jesus Gallardo": {
+      "name": "Хесус Гальярдо",
+      "short": "Гальярдо",
+      "genitive": "Гальярдо"
+    },
+    "Cesar Montes": {
+      "name": "Сесар Монтес",
+      "short": "С. Монтес",
+      "genitive": "С. Монтеса"
+    }
+  },
+  "USA": {
+    "Christian Pulisic": {
+      "name": "Кристиан Пулишич",
+      "short": "Пулишич",
+      "genitive": "Пулишича"
+    },
+    "John Brooks": {
+      "name": "Джон Брукс",
+      "short": "Брукс",
+      "genitive": "Брукса"
+    },
+    "Weston McKennie": {
+      "name": "Уэстон Маккенни",
+      "short": "Маккенни",
+      "genitive": "Маккенни"
+    },
+    "Zack Steffen": {
+      "name": "Зак Стеффен",
+      "short": "Стеффен",
+      "genitive": "Стеффена"
+    },
+    "Tyler Adams": {
+      "name": "Тайлер Адамс",
+      "short": "Адамс",
+      "genitive": "Адамса"
+    },
+    "Giovanni Reyna": {
+      "name": "Джованни Рейна",
+      "short": "Рейна",
+      "genitive": "Рейны"
+    },
+    "Matt Turner": {
+      "name": "Мэтт Тёрнер",
+      "short": "Тёрнер",
+      "genitive": "Тёрнера"
+    },
+    "Sergino Dest": {
+      "name": "Сержиньо Дест",
+      "short": "Дест",
+      "genitive": "Деста"
+    },
+    "Aaron Long": {
+      "name": "Аарон Лонг",
+      "short": "Лонг",
+      "genitive": "Лонга"
+    },
+    "Walker Zimmerman": {
+      "name": "Уокер Циммерман",
+      "short": "Циммерман",
+      "genitive": "Циммермана"
+    },
+    "Reggie Cannon": {
+      "name": "Реджи Кэннон",
+      "short": "Кэннон",
+      "genitive": "Кэннона"
+    },
+    "Antonee Robinson": {
+      "name": "Антони Робинсон",
+      "short": "Робинсон",
+      "genitive": "Робинсона"
+    },
+    "Cristian Roldan": {
+      "name": "Кристиан Ролдан",
+      "short": "Ролдан",
+      "genitive": "Ролдана"
+    },
+    "Darlington Nagbe": {
+      "name": "Дарлингтон Нагбе",
+      "short": "Нагбе",
+      "genitive": "Нагбе"
+    },
+    "Djordje Mihailovic": {
+      "name": "Джордже Михайлович",
+      "short": "Михайлович",
+      "genitive": "Михайловича"
+    },
+    "Jordan Siebatcheu": {
+      "name": "Джордан Сибачё",
+      "short": "Сибачё",
+      "genitive": "Сибачё"
+    },
+    "Jesus Ferreira": {
+      "name": "Хесус Феррейра",
+      "short": "Феррейра",
+      "genitive": "Феррейры"
+    }
+  },
+  "Cameroon": {
+    "Joel Matip": {
+      "name": "Жоэль Матип",
+      "short": "Матип",
+      "genitive": "Матипа"
+    },
+    "Karl Toko Ekambi": {
+      "name": "Карл Токо Экамби",
+      "short": "Токо Экамби",
+      "genitive": "Токо Экамби"
+    },
+    "Jean-Pierre Nsame": {
+      "name": "Жан-Пьер Нсаме",
+      "short": "Нсаме",
+      "genitive": "Нсаме"
+    },
+    "Vincent Aboubakar": {
+      "name": "Венсан Абубакар",
+      "short": "Абубакар",
+      "genitive": "Абубакара"
+    },
+    "Andre Onana": {
+      "name": "Андре Онана",
+      "short": "Онана",
+      "genitive": "Онана"
+    },
+    "Simon Ngapandouetnbu": {
+      "name": "Симон Нгапандуэтнбу",
+      "short": "Нгапандуэтнбу",
+      "genitive": "Нгапандуэтнбу"
+    },
+    "Nicolas Nkoulou": {
+      "name": "Николя Нкулу",
+      "short": "Нкулу",
+      "genitive": "Нкулу"
+    },
+    "Harold Moukoudi": {
+      "name": "Харольд Мукуди",
+      "short": "Мукуди",
+      "genitive": "Мукуди"
+    },
+    "Ambroise Oyongo": {
+      "name": "Амбруаз Ойонго",
+      "short": "Ойонго",
+      "genitive": "Ойонго"
+    },
+    "Jean-Charles Castelletto": {
+      "name": "Жан-Шарль Кастеллетто",
+      "short": "Кастеллетто",
+      "genitive": "Кастеллетто"
+    },
+    "Collins Fai": {
+      "name": "Коллинз Фай",
+      "short": "Фай",
+      "genitive": "Фая"
+    },
+    "Andre-Franck Zambo Anguissa": {
+      "name": "Андре-Франк Замбо Ангисса",
+      "short": "Замбо Ангисса",
+      "genitive": "Замбо Ангиссы"
+    },
+    "Yvan Neyou": {
+      "name": "Иван Нею",
+      "short": "Нею",
+      "genitive": "Нею"
+    },
+    "Yan Brice Eteki": {
+      "name": "Ян Брис Этеки",
+      "short": "Этеки",
+      "genitive": "Этеки"
+    },
+    "Martin Hongla": {
+      "name": "Мартин Онгла",
+      "short": "Онгла",
+      "genitive": "Онглы"
+    },
+    "Kunde Malong": {
+      "name": "Кунде Малонг",
+      "short": "Малонг",
+      "genitive": "Малонга"
+    },
+    "James Lea Siliki": {
+      "name": "Джеймс Леа Силики",
+      "short": "Леа Силики",
+      "genitive": "Леа Силики"
+    }
+  },
+  "Ghana": {
+    "Thomas Partey": {
+      "name": "Томас Парти",
+      "short": "Парти",
+      "genitive": "Парти"
+    },
+    "Kevin-Prince Boateng": {
+      "name": "Кевин-Принс Боатенг",
+      "short": "К. Боатенг",
+      "genitive": "К. Боатенга"
+    },
+    "Mohammed Kudus": {
+      "name": "Мохаммед Кудус",
+      "short": "Кудус",
+      "genitive": "Кудуса"
+    },
+    "Frank Acheampong": {
+      "name": "Франк Ачеампонг",
+      "short": "Ачеампонг",
+      "genitive": "Ачеампонга"
+    },
+    "Richard Ofori": {
+      "name": "Ричард Офори",
+      "short": "Офори",
+      "genitive": "Офори"
+    },
+    "Lawrence Ati Zigi": {
+      "name": "Лоуренс Ати Зиги",
+      "short": "Ати Зиги",
+      "genitive": "Ати Зиги"
+    },
+    "Mohammed Salisu": {
+      "name": "Мохаммед Салису",
+      "short": "Салису",
+      "genitive": "Салису"
+    },
+    "Alexander Djiku": {
+      "name": "Александер Джику",
+      "short": "Джику",
+      "genitive": "Джику"
+    },
+    "Abdul Rahman Baba": {
+      "name": "Абдул Рахман Баба",
+      "short": "А. Баба",
+      "genitive": "А. Бабы"
+    },
+    "Daniel Amartey": {
+      "name": "Даниэль Амарти",
+      "short": "Амарти",
+      "genitive": "Амарти"
+    },
+    "Joseph Aidoo": {
+      "name": "Джозеф Айду",
+      "short": "Айду",
+      "genitive": "Айду"
+    },
+    "Andy Yiadom": {
+      "name": "Энди Йиадом",
+      "short": "Йиадом",
+      "genitive": "Йиадома"
+    },
+    "Alfred Duncan": {
+      "name": "Альфред Дункан",
+      "short": "Дункан",
+      "genitive": "Дункана"
+    },
+    "Bernard Mensah": {
+      "name": "Бернард Менса",
+      "short": "Менса",
+      "genitive": "Менсы"
+    },
+    "Iddrisu Baba": {
+      "name": "Иддрису Баба",
+      "short": "И. Баба",
+      "genitive": "И. Бабы"
+    },
+    "Emmanuel Boateng": {
+      "name": "Эммануэль Боатенг",
+      "short": "Э. Боатенг",
+      "genitive": "Э. Боатенга"
+    },
+    "Jordan Ayew": {
+      "name": "Джордан Айю",
+      "short": "Айю",
+      "genitive": "Айю"
+    }
+  },
+  "Morocco": {
+    "Achraf Hakimi": {
+      "name": "Ашраф Хакими",
+      "short": "Хакими",
+      "genitive": "Хакими"
+    },
+    "Hakim Ziyech": {
+      "name": "Хаким Зиеш",
+      "short": "Зиеш",
+      "genitive": "Зиеша"
+    },
+    "Yassine Bounou": {
+      "name": "Яссин Буну",
+      "short": "Буну",
+      "genitive": "Буну"
+    },
+    "Youssef En-Nesyri": {
+      "name": "Юссеф Эн-Несири",
+      "short": "Эн-Несири",
+      "genitive": "Эн-Несири"
+    },
+    "Medhi Benatia": {
+      "name": "Мехди Бенатия",
+      "short": "Бенатия",
+      "genitive": "Бенатии"
+    },
+    "Noussair Mazraoui": {
+      "name": "Нуссаир Мазрауи",
+      "short": "Мазрауи",
+      "genitive": "Мазрауи"
+    },
+    "Zouhair Feddal": {
+      "name": "Зухаир Феддаль",
+      "short": "Феддаль",
+      "genitive": "Феддаля"
+    },
+    "Munir El Haddadi": {
+      "name": "Мунир Эль-Хаддади",
+      "short": "Эль-Хаддади",
+      "genitive": "Эль-Хаддади"
+    },
+    "Youssef El Arabi": {
+      "name": "Юссеф Эль-Араби",
+      "short": "Эль-Араби",
+      "genitive": "Эль-Араби"
+    },
+    "Romain Saïss": {
+      "name": "Ромен Саисс",
+      "short": "Саисс",
+      "genitive": "Саисса"
+    },
+    "Adel Taarabt": {
+      "name": "Адель Таарабт",
+      "short": "Таарабт",
+      "genitive": "Таарабта"
+    },
+    "Nayef Aguerd": {
+      "name": "Наиф Агерд",
+      "short": "Агерд",
+      "genitive": "Агерда"
+    },
+    "Oussama Tannane": {
+      "name": "Уссама Таннане",
+      "short": "Таннане",
+      "genitive": "Таннане"
+    },
+    "Faycal Fajr": {
+      "name": "Файсаль Фаджр",
+      "short": "Фаджр",
+      "genitive": "Фаджра"
+    },
+    "Sofyan Amrabat": {
+      "name": "Софьян Амрабат",
+      "short": "Амрабат",
+      "genitive": "Амрабата"
+    },
+    "Anuar": {
+      "name": "Ануар",
+      "short": "Ануар",
+      "genitive": "Ануара"
+    },
+    "Younes Belhanda": {
+      "name": "Юнес Беланда",
+      "short": "Беланда",
+      "genitive": "Беланды"
+    }
+  },
+  "Senegal": {
+    "Sadio Mané": {
+      "name": "Садио Мане",
+      "short": "Мане",
+      "genitive": "Мане"
+    },
+    "Kalidou Koulibaly": {
+      "name": "Калиду Кулибали",
+      "short": "Кулибали",
+      "genitive": "Кулибали"
+    },
+    "Édouard Mendy": {
+      "name": "Эдуар Менди",
+      "short": "Э. Менди",
+      "genitive": "Э. Менди"
+    },
+    "Idrissa Gueye": {
+      "name": "Идрисса Гейе",
+      "short": "Гейе",
+      "genitive": "Гейе"
+    },
+    "Cheikhou Kouyaté": {
+      "name": "Шейху Куяте",
+      "short": "Куяте",
+      "genitive": "Куяте"
+    },
+    "Abdou Diallo": {
+      "name": "Абду Диалло",
+      "short": "А. Диалло",
+      "genitive": "А. Диалло"
+    },
+    "Ismaïla Sarr": {
+      "name": "Исмаила Сарр",
+      "short": "Сарр",
+      "genitive": "Сарра"
+    },
+    "Alfred Gomis": {
+      "name": "Альфред Гомис",
+      "short": "Гомис",
+      "genitive": "Гомиса"
+    },
+    "Pape Abou Cisse": {
+      "name": "Пап Абу Сиссе",
+      "short": "Сиссе",
+      "genitive": "Сиссе"
+    },
+    "Salif Sane": {
+      "name": "Салиф Сане",
+      "short": "Сане",
+      "genitive": "Сане"
+    },
+    "Youssouf Sabaly": {
+      "name": "Юссуф Сабали",
+      "short": "Сабали",
+      "genitive": "Сабали"
+    },
+    "Nampalys Mendy": {
+      "name": "Нампалис Менди",
+      "short": "Н. Менди",
+      "genitive": "Н. Менди"
+    },
+    "Abdoulaye Seck": {
+      "name": "Абдулай Сек",
+      "short": "Сек",
+      "genitive": "Сека"
+    },
+    "Alfred N'DIAYE": {
+      "name": "Альфред Н’Диай",
+      "short": "Н’Диай",
+      "genitive": "Н’Диая"
+    },
+    "Younousse Sankhare": {
+      "name": "Юнусс Санкаре",
+      "short": "Санкаре",
+      "genitive": "Санкаре"
+    },
+    "Habib Diallo": {
+      "name": "Хабиб Диалло",
+      "short": "Х. Диалло",
+      "genitive": "Х. Диалло"
+    }
+  },
+  "Tunisia": {
+    "Ellyes Skhiri": {
+      "name": "Эльес Схири",
+      "short": "Схири",
+      "genitive": "Схири"
+    },
+    "Wahbi Khazri": {
+      "name": "Вахби Хазри",
+      "short": "Хазри",
+      "genitive": "Хазри"
+    },
+    "Dylan Bronn": {
+      "name": "Дилан Бронн",
+      "short": "Бронн",
+      "genitive": "Бронна"
+    },
+    "Naim Sliti": {
+      "name": "Наим Слити",
+      "short": "Слити",
+      "genitive": "Слити"
+    },
+    "Saad Bguir": {
+      "name": "Саад Бгир",
+      "short": "Бгир",
+      "genitive": "Бгира"
+    },
+    "Yoann Touzghar": {
+      "name": "Йоан Тузгар",
+      "short": "Тузгар",
+      "genitive": "Тузгара"
+    },
+    "Jeremy Dudziak": {
+      "name": "Жереми Дудзяк",
+      "short": "Дудзяк",
+      "genitive": "Дудзяка"
+    },
+    "Saif-Eddine Khaoui": {
+      "name": "Сейф-Эддин Хауи",
+      "short": "Хауи",
+      "genitive": "Хауи"
+    },
+    "Ali Abdi": {
+      "name": "Али Абди",
+      "short": "Абди",
+      "genitive": "Абди"
+    },
+    "Oussama Haddadi": {
+      "name": "Уссама Хаддади",
+      "short": "Хаддади",
+      "genitive": "Хаддади"
+    },
+    "Yassine Meriah": {
+      "name": "Яссин Мерья",
+      "short": "Мерья",
+      "genitive": "Мерьи"
+    },
+    "Mohamed Drager": {
+      "name": "Мохамед Дрегер",
+      "short": "Дрегер",
+      "genitive": "Дрегера"
+    },
+    "Bassem Srarfi": {
+      "name": "Бассем Срарфи",
+      "short": "Срарфи",
+      "genitive": "Срарфи"
+    },
+    "Amor Layouni": {
+      "name": "Амор Лаюни",
+      "short": "Лаюни",
+      "genitive": "Лаюни"
+    },
+    "Sebastian Tounekti": {
+      "name": "Себастьян Тунекти",
+      "short": "Тунекти",
+      "genitive": "Тунекти"
+    },
+    "Mortadha Ouanes": {
+      "name": "Мортада Уанес",
+      "short": "Уанес",
+      "genitive": "Уанеса"
+    }
+  },
+  "Iran": {
+    "Mehdi Taremi": {
+      "name": "Мехди Тареми",
+      "short": "Тареми",
+      "genitive": "Тареми"
+    },
+    "Karim Ansarifard": {
+      "name": "Карим Ансарифард",
+      "short": "Ансарифард",
+      "genitive": "Ансарифарда"
+    },
+    "Kaveh Rezaei": {
+      "name": "Каве Резаи",
+      "short": "Резаи",
+      "genitive": "Резаи"
+    },
+    "Amir Abedzadeh": {
+      "name": "Амир Абедзаде",
+      "short": "Абедзаде",
+      "genitive": "Абедзаде"
+    },
+    "Alireza Beiranvand": {
+      "name": "Алиреза Бейранванд",
+      "short": "Бейранванд",
+      "genitive": "Бейранванда"
+    },
+    "Ali Gholizadeh": {
+      "name": "Али Голизаде",
+      "short": "Голизаде",
+      "genitive": "Голизаде"
+    },
+    "Saman Ghoddos": {
+      "name": "Саман Годдос",
+      "short": "Годдос",
+      "genitive": "Годдоса"
+    },
+    "Saeid Ezatolahi": {
+      "name": "Саид Эззатолахи",
+      "short": "Эззатолахи",
+      "genitive": "Эззатолахи"
+    },
+    "Mohammad Naderi": {
+      "name": "Мохаммад Надери",
+      "short": "Надери",
+      "genitive": "Надери"
+    },
+    "Alireza Jahanbakhsh": {
+      "name": "Алиреза Джаханбахш",
+      "short": "Джаханбахш",
+      "genitive": "Джаханбахша"
+    },
+    "Ehsan Haji Safi": {
+      "name": "Эхсан Хаджсафи",
+      "short": "Хаджсафи",
+      "genitive": "Хаджсафи"
+    },
+    "Sadegh Moharrami": {
+      "name": "Садег Мохаррами",
+      "short": "Мохаррами",
+      "genitive": "Мохаррами"
+    },
+    "Steven Beitashour": {
+      "name": "Стивен Бейташур",
+      "short": "Бейташур",
+      "genitive": "Бейташура"
+    },
+    "Morteza Pouraliganji": {
+      "name": "Мортеза Пуралиганджи",
+      "short": "Пуралиганджи",
+      "genitive": "Пуралиганджи"
+    },
+    "Majid Hosseini": {
+      "name": "Маджид Хосейни",
+      "short": "Хосейни",
+      "genitive": "Хосейни"
+    },
+    "Ali Alipour": {
+      "name": "Али Алипур",
+      "short": "Алипур",
+      "genitive": "Алипура"
+    }
+  },
+  "Japan": {
+    "Daichi Kamada": {
+      "name": "Даити Камада",
+      "short": "Камада",
+      "genitive": "Камады"
+    },
+    "Wataru Endo": {
+      "name": "Ватару Эндо",
+      "short": "Эндо",
+      "genitive": "Эндо"
+    },
+    "Junya Ito": {
+      "name": "Дзюня Ито",
+      "short": "Ито",
+      "genitive": "Ито"
+    },
+    "Takashi Inui": {
+      "name": "Такаси Инуи",
+      "short": "Инуи",
+      "genitive": "Инуи"
+    },
+    "Makoto Hasebe": {
+      "name": "Макото Хасэбэ",
+      "short": "Хасэбэ",
+      "genitive": "Хасэбэ"
+    },
+    "Shoya Nakajima": {
+      "name": "Сёя Накадзима",
+      "short": "Накадзима",
+      "genitive": "Накадзимы"
+    },
+    "Ritsu Doan": {
+      "name": "Рицу Доан",
+      "short": "Доан",
+      "genitive": "Доана"
+    },
+    "Kaoru Mitoma": {
+      "name": "Каору Митома",
+      "short": "Митома",
+      "genitive": "Митомы"
+    },
+    "Yu Kobayashi": {
+      "name": "Ю Кобаяси",
+      "short": "Кобаяси",
+      "genitive": "Кобаяси"
+    },
+    "Eiji Kawashima": {
+      "name": "Эйдзи Кавасима",
+      "short": "Кавасима",
+      "genitive": "Кавасимы"
+    },
+    "Masaaki Higashiguchi": {
+      "name": "Масааки Хигасигути",
+      "short": "Хигасигути",
+      "genitive": "Хигасигути"
+    },
+    "Hiroki Sakai": {
+      "name": "Хироки Сакаи",
+      "short": "Сакаи",
+      "genitive": "Сакаи"
+    },
+    "Takehiro Tomiyasu": {
+      "name": "Такэхиро Томиясу",
+      "short": "Томиясу",
+      "genitive": "Томиясу"
+    },
+    "Ko Itakura": {
+      "name": "Ко Итакура",
+      "short": "Итакура",
+      "genitive": "Итакуры"
+    },
+    "Maya Yoshida": {
+      "name": "Мая Ёсида",
+      "short": "Ёсида",
+      "genitive": "Ёсиды"
+    },
+    "Gen Shoji": {
+      "name": "Гэн Сёдзи",
+      "short": "Сёдзи",
+      "genitive": "Сёдзи"
+    },
+    "Miki Yamane": {
+      "name": "Мики Яманэ",
+      "short": "Яманэ",
+      "genitive": "Яманэ"
+    }
+  },
+  "South_Korea": {
+    "Heung Min Son": {
+      "name": "Сон Хын Мин",
+      "short": "Сон Хын Мин",
+      "genitive": "Сон Хын Мина"
+    },
+    "Hyeon Woo Jo": {
+      "name": "Чо Хён У",
+      "short": "Чо Хён У",
+      "genitive": "Чо Хён У"
+    },
+    "Hyeon Mu Kang": {
+      "name": "Кан Хён Му",
+      "short": "Кан Хён Му",
+      "genitive": "Кан Хён Му"
+    },
+    "Hwang Ui Jo": {
+      "name": "Хван Ый Джо",
+      "short": "Хван Ый Джо",
+      "genitive": "Хван Ый Джо"
+    },
+    "Hwang Hee Chan": {
+      "name": "Хван Хи Чхан",
+      "short": "Хван Хи Чхан",
+      "genitive": "Хван Хи Чхана"
+    },
+    "Lee Dong Jun": {
+      "name": "Ли Дон Джун",
+      "short": "Ли Дон Джун",
+      "genitive": "Ли Дон Джуна"
+    },
+    "Kim Min Jae": {
+      "name": "Ким Мин Джэ",
+      "short": "Ким Мин Джэ",
+      "genitive": "Ким Мин Джэ"
+    },
+    "Jang Hyeon Soo": {
+      "name": "Чан Хён Су",
+      "short": "Чан Хён Су",
+      "genitive": "Чан Хён Су"
+    },
+    "Kim  Yun": {
+      "name": "Ким Юн",
+      "short": "Ким Юн",
+      "genitive": "Ким Юна"
+    },
+    "Ki Sung Yueng": {
+      "name": "Ки Сон Ён",
+      "short": "Ки Сон Ён",
+      "genitive": "Ки Сон Ёна"
+    },
+    "Kim Tae Hwan": {
+      "name": "Ким Тхэ Хван",
+      "short": "Ким Тхэ Хван",
+      "genitive": "Ким Тхэ Хвана"
+    },
+    "Kang Sang Woo": {
+      "name": "Кан Сан У",
+      "short": "Кан Сан У",
+      "genitive": "Кан Сан У"
+    },
+    "Hong Chul": {
+      "name": "Хон Чхоль",
+      "short": "Хон Чхоль",
+      "genitive": "Хон Чхоля"
+    },
+    "Lee Jae Sung": {
+      "name": "Ли Джэ Сон",
+      "short": "Ли Джэ Сон",
+      "genitive": "Ли Джэ Сона"
+    },
+    "Yoon Bit Garam": {
+      "name": "Юн Бит Гарам",
+      "short": "Юн Бит Гарам",
+      "genitive": "Юн Бит Гарама"
+    },
+    "Kwon Chang Hoon": {
+      "name": "Квон Чхан Хун",
+      "short": "Квон Чхан Хун",
+      "genitive": "Квон Чхан Хуна"
+    },
+    "Han Kyo Won": {
+      "name": "Хан Гё Вон",
+      "short": "Хан Гё Вон",
+      "genitive": "Хан Гё Вона"
+    }
+  },
+  "Saudi_Arabia": {
+    "Abdullah Al Mayoof": {
+      "name": "Абдулла Аль-Майюф",
+      "short": "Аль-Майюф",
+      "genitive": "Аль-Майюфа"
+    },
+    "Mustafa Maleka": {
+      "name": "Мустафа Малека",
+      "short": "Малека",
+      "genitive": "Малеки"
+    },
+    "Yaser Al Shahrani": {
+      "name": "Ясир Аль-Шахрани",
+      "short": "Аль-Шахрани",
+      "genitive": "Аль-Шахрани"
+    },
+    "Abdulelah Al Amri": {
+      "name": "Абдуллах Аль-Амри",
+      "short": "Аль-Амри",
+      "genitive": "Аль-Амри"
+    },
+    "Mohammed Al Buraik": {
+      "name": "Мохаммед Аль-Бурайк",
+      "short": "Аль-Бурайк",
+      "genitive": "Аль-Бурайка"
+    },
+    "Sultan Al Ghannam": {
+      "name": "Султан Аль-Ганнам",
+      "short": "Аль-Ганнам",
+      "genitive": "Аль-Ганнама"
+    },
+    "Saud Abdulhamid": {
+      "name": "Сауд Абдельхамид",
+      "short": "Абдельхамид",
+      "genitive": "Абдельхамида"
+    },
+    "Ahmed Sharahili": {
+      "name": "Ахмед Шарахили",
+      "short": "Шарахили",
+      "genitive": "Шарахили"
+    },
+    "Salem Al Dawsari": {
+      "name": "Салем Аль-Давсари",
+      "short": "Аль-Давсари",
+      "genitive": "Аль-Давсари"
+    },
+    "Salman Al Faraj": {
+      "name": "Салман Аль-Фарадж",
+      "short": "Аль-Фарадж",
+      "genitive": "Аль-Фараджа"
+    },
+    "Abdullah Ateef": {
+      "name": "Абдулла Атиф",
+      "short": "Атиф",
+      "genitive": "Атифа"
+    },
+    "Mohammed Kanno": {
+      "name": "Мохаммед Канно",
+      "short": "Канно",
+      "genitive": "Канно"
+    },
+    "Abdulmajeed Al Sulayhim": {
+      "name": "Абдельмаджид Аль-Сулайхим",
+      "short": "Аль-Сулайхим",
+      "genitive": "Аль-Сулайхима"
+    },
+    "Abdulelah   Al Malki": {
+      "name": "Абдуллах Аль-Малки",
+      "short": "Аль-Малки",
+      "genitive": "Аль-Малки"
+    },
+    "Saleh Al Shehri": {
+      "name": "Салех Аль-Шехри",
+      "short": "Аль-Шехри",
+      "genitive": "Аль-Шехри"
+    },
+    "Ali Al Zaqan": {
+      "name": "Али Аль-Закан",
+      "short": "Аль-Закан",
+      "genitive": "Аль-Закана"
+    },
+    "Hazaa Al Hazaa": {
+      "name": "Хазза Аль-Хазза",
+      "short": "Аль-Хазза",
+      "genitive": "Аль-Хазза"
+    }
+  },
+  "Qatar": {
+    "Khalid Eissa": {
+      "name": "Халид Исса",
+      "short": "Исса",
+      "genitive": "Иссы"
+    },
+    "Sultan Al Manthari": {
+      "name": "Султан Аль-Мантари",
+      "short": "Аль-Мантари",
+      "genitive": "Аль-Мантари"
+    },
+    "Bandar Al Ahbabi": {
+      "name": "Бандар Аль-Ахбаби",
+      "short": "Аль-Ахбаби",
+      "genitive": "Аль-Ахбаби"
+    },
+    "Ismail Ahmed": {
+      "name": "Исмаил Ахмед",
+      "short": "Ахмед",
+      "genitive": "Ахмеда"
+    },
+    "Saeed Juma": {
+      "name": "Саид Джума",
+      "short": "Джума",
+      "genitive": "Джумы"
+    },
+    "Mohammed Shaker": {
+      "name": "Мохаммед Шакер",
+      "short": "Шакер",
+      "genitive": "Шакера"
+    },
+    "Salem Abdullah": {
+      "name": "Салем Абдулла",
+      "short": "С. Абдулла",
+      "genitive": "С. Абдулла"
+    },
+    "Caio": {
+      "name": "Кайо",
+      "short": "Кайо",
+      "genitive": "Кайо"
+    },
+    "Yahia Nader": {
+      "name": "Яхья Надер",
+      "short": "Надер",
+      "genitive": "Надера"
+    },
+    "Ahmed Barman": {
+      "name": "Ахмед Барман",
+      "short": "Барман",
+      "genitive": "Бармана"
+    },
+    "Jamal Maroof": {
+      "name": "Джамал Маруф",
+      "short": "Маруф",
+      "genitive": "Маруфа"
+    },
+    "Sultan Al Shamsi": {
+      "name": "Султан Аль-Шамси",
+      "short": "Аль-Шамси",
+      "genitive": "Аль-Шамси"
+    },
+    "Rayan Yaslam": {
+      "name": "Райан Яслам",
+      "short": "Яслам",
+      "genitive": "Яслама"
+    },
+    "Mohsen Abdullah": {
+      "name": "Мохсен Абдулла",
+      "short": "М. Абдулла",
+      "genitive": "М. Абдулла"
+    },
+    "Khaled Al Blooshi": {
+      "name": "Халед Аль-Блуши",
+      "short": "Аль-Блуши",
+      "genitive": "Аль-Блуши"
+    },
+    "Mohammed Khalfan": {
+      "name": "Мохаммед Хальфан",
+      "short": "Хальфан",
+      "genitive": "Хальфана"
+    }
+  },
+  "Wales": {
+    "Gareth Bale": {
+      "name": "Гарет Бейл",
+      "short": "Бейл",
+      "genitive": "Бейла"
+    },
+    "Daniel James": {
+      "name": "Дэниел Джеймс",
+      "short": "Джеймс",
+      "genitive": "Джеймса"
+    },
+    "Aaron Ramsey": {
+      "name": "Аарон Рэмзи",
+      "short": "Рэмзи",
+      "genitive": "Рэмзи"
+    },
+    "Harry Wilson": {
+      "name": "Гарри Уилсон",
+      "short": "Уилсон",
+      "genitive": "Уилсона"
+    },
+    "Ben Davies": {
+      "name": "Бен Дэвис",
+      "short": "Б. Дэвис",
+      "genitive": "Б. Дэвиса"
+    },
+    "Brennan Johnson": {
+      "name": "Бреннан Джонсон",
+      "short": "Джонсон",
+      "genitive": "Джонсона"
+    },
+    "David Brooks": {
+      "name": "Дэвид Брукс",
+      "short": "Брукс",
+      "genitive": "Брукса"
+    },
+    "Connor Roberts": {
+      "name": "Коннор Робертс",
+      "short": "Робертс",
+      "genitive": "Робертса"
+    },
+    "Paul Dummett": {
+      "name": "Пол Дамметт",
+      "short": "Дамметт",
+      "genitive": "Дамметта"
+    },
+    "Kieffer Moore": {
+      "name": "Киффер Мур",
+      "short": "Мур",
+      "genitive": "Мура"
+    },
+    "Wayne Hennessey": {
+      "name": "Уэйн Хеннесси",
+      "short": "Хеннесси",
+      "genitive": "Хеннесси"
+    },
+    "Danny Ward": {
+      "name": "Дэнни Уорд",
+      "short": "Уорд",
+      "genitive": "Уорда"
+    },
+    "Adam Davies": {
+      "name": "Адам Дэвис",
+      "short": "А. Дэвис",
+      "genitive": "А. Дэвиса"
+    },
+    "Joe Rodon": {
+      "name": "Джо Родон",
+      "short": "Родон",
+      "genitive": "Родона"
+    },
+    "Ethan Ampadu": {
+      "name": "Итан Ампаду",
+      "short": "Ампаду",
+      "genitive": "Ампаду"
+    },
+    "Joseff Morrell": {
+      "name": "Джозеф Моррелл",
+      "short": "Моррелл",
+      "genitive": "Моррелла"
+    },
+    "Wesley Burns": {
+      "name": "Уэсли Бернс",
+      "short": "Бернс",
+      "genitive": "Бернса"
+    },
+    "Chris Gunter": {
+      "name": "Крис Гантер",
+      "short": "Гантер",
+      "genitive": "Гантера"
+    },
+    "Rhys Norrington-Davies": {
+      "name": "Рис Норрингтон-Дэвис",
+      "short": "Норрингтон-Дэвис",
+      "genitive": "Норрингтон-Дэвиса"
+    }
+  },
+  "Australia": {
+    "Mathew Ryan": {
+      "name": "Мэтью Райан",
+      "short": "Райан",
+      "genitive": "Райана"
+    },
+    "Aaron Mooy": {
+      "name": "Аарон Муй",
+      "short": "Муй",
+      "genitive": "Муя"
+    },
+    "Jamie Maclaren": {
+      "name": "Джейми Макларен",
+      "short": "Макларен",
+      "genitive": "Макларена"
+    },
+    "Danny Vukovic": {
+      "name": "Дэнни Вукович",
+      "short": "Вукович",
+      "genitive": "Вуковича"
+    },
+    "Andrew Redmayne": {
+      "name": "Эндрю Редмэйн",
+      "short": "Редмэйн",
+      "genitive": "Редмэйна"
+    },
+    "Craig Goodwin": {
+      "name": "Крейг Гудвин",
+      "short": "Гудвин",
+      "genitive": "Гудвина"
+    },
+    "Ajdin Hrustic": {
+      "name": "Айдин Хрустич",
+      "short": "Хрустич",
+      "genitive": "Хрустича"
+    },
+    "Martin Boyle": {
+      "name": "Мартин Бойл",
+      "short": "Бойл",
+      "genitive": "Бойла"
+    },
+    "Aziz Behich": {
+      "name": "Азиз Бехич",
+      "short": "Бехич",
+      "genitive": "Бехича"
+    },
+    "Riley McGree": {
+      "name": "Райли Макгри",
+      "short": "Макгри",
+      "genitive": "Макгри"
+    },
+    "Trent Sainsbury": {
+      "name": "Трент Сейнсбери",
+      "short": "Сейнсбери",
+      "genitive": "Сейнсбери"
+    },
+    "Adam Taggart": {
+      "name": "Адам Таггарт",
+      "short": "Таггарт",
+      "genitive": "Таггарта"
+    },
+    "Nathaniel Atkinson": {
+      "name": "Натаниэль Аткинсон",
+      "short": "Аткинсон",
+      "genitive": "Аткинсона"
+    },
+    "Awer Mabil": {
+      "name": "Авер Мабиль",
+      "short": "Мабиль",
+      "genitive": "Мабиля"
+    },
+    "Bailey Wright": {
+      "name": "Бейли Райт",
+      "short": "Райт",
+      "genitive": "Райта"
+    },
+    "Jackson Irvine": {
+      "name": "Джексон Ирвайн",
+      "short": "Ирвайн",
+      "genitive": "Ирвайна"
+    },
+    "Scott Galloway": {
+      "name": "Скотт Галлоуэй",
+      "short": "Галлоуэй",
+      "genitive": "Галлоуэя"
+    },
+    "Daniel De Silva": {
+      "name": "Дэниел Де Силва",
+      "short": "Де Силва",
+      "genitive": "Де Силвы"
+    },
+    "Kenny Dougall": {
+      "name": "Кенни Дугалл",
+      "short": "Дугалл",
+      "genitive": "Дугалла"
+    },
+    "Jason Davidson": {
+      "name": "Джейсон Дэвидсон",
+      "short": "Дэвидсон",
+      "genitive": "Дэвидсона"
+    },
+    "Dimitri Petratos": {
+      "name": "Димитрис Петратос",
+      "short": "Петратос",
+      "genitive": "Петратоса"
+    }
+  },
+  "Costa_Rica": {
+    "Keylor Navas": {
+      "name": "Кейлор Навас",
+      "short": "Навас",
+      "genitive": "Наваса"
+    },
+    "Marcos Urena": {
+      "name": "Маркос Уренья",
+      "short": "Уренья",
+      "genitive": "Уреньи"
+    },
+    "Joel Campbell": {
+      "name": "Хоэль Кэмпбелл",
+      "short": "Кэмпбелл",
+      "genitive": "Кэмпбелла"
+    },
+    "Oscar Duarte": {
+      "name": "Оскар Дуарте",
+      "short": "Дуарте",
+      "genitive": "Дуарте"
+    },
+    "Cristian Gamboa": {
+      "name": "Кристиан Гамбоа",
+      "short": "Гамбоа",
+      "genitive": "Гамбоа"
+    },
+    "Elias Aguilar": {
+      "name": "Элиас Агилар",
+      "short": "Агилар",
+      "genitive": "Агилара"
+    },
+    "Ronald Matarrita": {
+      "name": "Рональд Матаррита",
+      "short": "Матаррита",
+      "genitive": "Матарриты"
+    },
+    "Francisco Calvo": {
+      "name": "Франсиско Кальво",
+      "short": "Кальво",
+      "genitive": "Кальво"
+    },
+    "Randall Leal": {
+      "name": "Рэндалл Леаль",
+      "short": "Леаль",
+      "genitive": "Леаля"
+    },
+    "Luis Diaz": {
+      "name": "Луис Диас",
+      "short": "Диас",
+      "genitive": "Диаса"
+    },
+    "Joseph Mora": {
+      "name": "Джозеф Мора",
+      "short": "Мора",
+      "genitive": "Моры"
+    },
+    "Mayron George": {
+      "name": "Майрон Джордж",
+      "short": "Джордж",
+      "genitive": "Джорджа"
+    },
+    "Ulises Segura": {
+      "name": "Улисес Сегура",
+      "short": "Сегура",
+      "genitive": "Сегуры"
+    },
+    "Marvin Loria": {
+      "name": "Марвин Лория",
+      "short": "Лория",
+      "genitive": "Лории"
+    },
+    "Bryan Oviedo": {
+      "name": "Брайан Овьедо",
+      "short": "Овьедо",
+      "genitive": "Овьедо"
+    },
+    "Manfred Ugalde": {
+      "name": "Манфред Угальде",
+      "short": "Угальде",
+      "genitive": "Угальде"
+    },
+    "Allan Cruz": {
+      "name": "Аллан Крус",
+      "short": "Крус",
+      "genitive": "Круса"
+    },
+    "Ariel Lassiter": {
+      "name": "Ариэль Ласситер",
+      "short": "Ласситер",
+      "genitive": "Ласситера"
+    },
+    "Leonel Moreira": {
+      "name": "Леонель Морейра",
+      "short": "Морейра",
+      "genitive": "Морейры"
+    },
+    "Keysher Fuller": {
+      "name": "Кейшер Фуллер",
+      "short": "Фуллер",
+      "genitive": "Фуллера"
+    },
+    "Celso Borges": {
+      "name": "Сельсо Борхес",
+      "short": "Борхес",
+      "genitive": "Борхеса"
+    }
+  }
+}

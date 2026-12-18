@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from src.schedule import STADIUMS, tables
-from src.squads import CATALOG, DATA, FORMATIONS, GROUPS, auto, choose
+from src.squads import CATALOG, DATA, FORMATIONS, GROUPS, assign, auto, choose
 from src.tournament import awards, finish, new, play, seek, start
 
 DB = Path(os.environ.get("COTLETICO_DB", DATA.parent / "saves.sqlite"))
@@ -38,7 +38,12 @@ def load(db, id):
     row = db.execute("SELECT rev,state FROM careers WHERE id=?", (id,)).fetchone()
     if not row:
         raise HTTPException(404, "Сохранение не найдено")
-    return row["rev"], json.loads(zlib.decompress(row["state"]))
+    game = json.loads(zlib.decompress(row["state"]))
+    # Repair legacy selections in memory only. Completed match records stay intact.
+    if not game["champion"]:
+        for team, squad in game["states"].items():
+            assign(team, squad)
+    return row["rev"], game
 
 
 def save(db, id, rev, g):

@@ -1,4 +1,7 @@
+type PlayerName = { name: string; short: string; genitive: string };
 export type Player = {
+  ru: PlayerName;
+  genitive?: string;
   name: string;
   short: string;
   pos: string;
@@ -32,8 +35,11 @@ export type Moment = {
   kind: string;
   player: number | null;
   other: number | null;
+  reason?: "foul" | "offside";
+  context?: "keeper" | "play" | "penalty" | "corner";
 };
 export type Match = Fixture & {
+  commentaryKey?: number;
   minute: number;
   score: number[];
   pens: number[] | null;
@@ -135,8 +141,28 @@ export async function api<T>(url: string, body?: object): Promise<T> {
     );
   return data;
 }
+let original: Catalog;
+export type Language = "auto" | "ru" | "original";
+export const initialLanguage = (localStorage.getItem("playerNames") ||
+  "auto") as Language;
+export function selectLanguage(lang: Language) {
+  const russian =
+    lang === "auto" ? navigator.language.split("-")[0] === "ru" : lang === "ru";
+  db = russian
+    ? {
+        ...original,
+        teams: Object.fromEntries(
+          Object.entries(original.teams).map(([key, t]) => [
+            key,
+            { ...t, players: t.players.map((p) => ({ ...p, ...p.ru })) },
+          ]),
+        ),
+      }
+    : original;
+}
 export async function init() {
-  db = await api<Catalog>("catalog");
+  original = await api<Catalog>("catalog");
+  selectLanguage(initialLanguage);
 }
 export const name = (t: string) => db.teams[t].name;
 export const group = (t: string) =>

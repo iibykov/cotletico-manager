@@ -135,7 +135,7 @@ nav button,
 .goal,
 .heading,
 footer,
-.save {
+.panel.save {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -161,7 +161,7 @@ header {
   transform: skew(-6deg);
 }
 .brand img {
-  width: 32px;
+  width: 42px;
   margin-right: 8px;
 }
 nav {
@@ -217,7 +217,7 @@ nav button:hover,
   color: white;
 }
 .secondary:not(:disabled):hover,
-.save:hover,
+.panel.save:hover,
 .tie:not(:disabled):hover {
   background: #23413d;
   border-color: #bcf14c77;
@@ -640,12 +640,12 @@ td .row {
 .tie .between + .between {
   margin-top: 7px;
 }
-.save {
+.panel.save {
   width: 100%;
   text-align: left;
   justify-content: space-between;
 }
-.save > *:first-child {
+.panel.save > *:first-child {
   min-width: 160px;
 }
 .pitch {
@@ -987,7 +987,7 @@ td .row {
     font-size: 16px;
   }
   .brand img {
-    width: 26px;
+    width: 33px;
     margin-right: 2px;
   }
   .hero {
@@ -1143,12 +1143,12 @@ td .row {
   .footballer span {
     font-size: 10px;
   }
-  .save {
+  .panel.save {
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 10px;
   }
-  .save small {
+  .panel.save small {
     font-size: 11px;
   }
   .stack,
@@ -1189,4 +1189,38 @@ td .row {
   .scorers {
     font-size: 11px;
   }
+}
+.moment.var,
+.review {
+  color: #8ce5ff;
+  background: #183c46;
+}
+.moment.confirmed {
+  color: var(--lime);
+}
+.moment.disallowed {
+  color: #ff9978;
+}
+.moment.forward,
+.moment.woodwork,
+.moment.coach,
+.moment.bench,
+.moment.clearance {
+  color: #ffd69a;
+}
+.moment > svg {
+  margin-left: auto;
+  margin-right: 8px;
+}
+.review {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  font-weight: 800;
+  border-radius: 8px;
+}
+.dialog {
+  max-height: 92svh;
+  overflow: auto;
 }

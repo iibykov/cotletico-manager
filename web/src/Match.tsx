@@ -7,6 +7,8 @@ import {
   Shirt,
   Goal,
   Watch,
+  MonitorPlay,
+  MessageSquareWarning,
 } from "lucide-react";
 import {
   type Controls,
@@ -17,47 +19,20 @@ import {
   date,
 } from "./model";
 import { Flag } from "./ui";
-function commentary(m: Match, e: Moment) {
+import { describe } from "./commentary";
+
+function commentary(m: Match, e: Moment, index: number) {
   const t = m.teams[e.side];
-  const who = (p: number | null) =>
-    p === null ? "" : db.teams[t].players[p].short;
-  const p = who(e.player);
-  const texts: Record<string, string> = {
-    goal:
-      [
-        "Гол! " + p + " пробивает точно в угол.",
-        "Мяч в сетке! Отличился " + p + ".",
-        "Гол! " + p + " переигрывает вратаря.",
-      ][e.minute % 3] +
-      (e.other !== null ? " Пас — " + who(e.other) + "." : ""),
-    save:
-      e.minute % 2
-        ? "Вратарь парирует удар. Бил " + p + "."
-        : p + " бьёт в створ, голкипер на месте.",
-    wide:
-      e.minute % 2 ? p + " отправляет мяч выше ворот." : p + " бьёт мимо цели.",
-    yellow: "Жёлтая карточка. Предупреждён " + p + ".",
-    second: "Вторая жёлтая! " + p + " покидает поле.",
-    red: "Прямая красная карточка. Удалён " + p + ".",
-    corner: "Угловой подаёт " + p + ".",
-    injury: p + " получил повреждение и играет через боль.",
-    sub: "Замена. " + p + " выходит вместо " + who(e.other) + ".",
-    offside: "Атака прервана. Вне игры.",
-    half: "Перерыв. Первый тайм завершён.",
-    extra: "Ничья после 90 минут. Дополнительное время!",
-    end: "Финальный свисток!",
-    penalty: "Пенальти! К мячу подходит " + p + ".",
-    converted: "Серия пенальти. " + p + " забивает!",
-    missed: "Серия пенальти. " + p + " не забивает.",
-  };
   return (
     <div className={"moment " + e.kind}>
       <b>{e.minute}′</b>
       <div>
         {!["half", "end", "extra"].includes(e.kind) && <small>{name(t)}</small>}
-        {texts[e.kind]}
+        {describe(m, e, index)}
       </div>
       {e.kind === "goal" && <Goal />}
+      {e.kind === "var" && <MonitorPlay />}
+      {["coach", "bench"].includes(e.kind) && <MessageSquareWarning />}
     </div>
   );
 }
@@ -81,15 +56,33 @@ export function MatchView({
   autoplay: boolean;
 } & Controls) {
   const [running, run] = useState(autoplay);
-  const m = replay || g.live!;
+  // Delay only the broadcast. The saved match already contains the referee's decision.
+  const [review, setReview] = useState<Match>();
+  const m = review || replay || g.live!;
   useEffect(() => {
-    if (!running || replay || busy || settings) return;
+    if (!review || settings) return;
+    const timeout = setTimeout(() => setReview(undefined), 2200);
+    return () => clearTimeout(timeout);
+  }, [review, settings]);
+  useEffect(() => {
+    if (!running || replay || busy || settings || review) return;
     const timer = setTimeout(
       async () => {
         const v = await send("tick", { steps: speed === 8 ? 4 : 1 });
         if (!v) {
           run(false);
           return;
+        }
+        if (v.live) {
+          const index = v.live.events.findIndex(
+            (e, j) => j >= m.events.length && e.kind === "var",
+          );
+          if (index >= 0) {
+            const events = v.live.events.slice(0, index + 1);
+            const score = [0, 0];
+            for (const e of events) if (e.kind === "goal") score[e.side]++;
+            setReview({ ...m, minute: events[index].minute, events, score });
+          }
         }
         if (
           v.live?.events
@@ -105,7 +98,7 @@ export function MatchView({
       speed === 8 ? 440 : 900 / speed,
     );
     return () => clearTimeout(timer);
-  }, [running, replay, busy, speed, g.rev, settings]);
+  }, [running, replay, busy, speed, g.rev, settings, review]);
   const labels = {
     possession: "Владение",
     shots: "Удары",
@@ -173,7 +166,12 @@ export function MatchView({
           />
         </div>
         <div className="actions">
-          {replay ? (
+          {review ? (
+            <div className="review" role="status">
+              <MonitorPlay />
+              VAR · Проверка гола
+            </div>
+          ) : replay ? (
             <button className="primary" onClick={() => go("hub")}>
               {g.champion ? "Итоги турнира" : "К обзору"}
               <ArrowRight />
@@ -232,7 +230,9 @@ export function MatchView({
           <h3>Трансляция</h3>
           <div className="feed">
             {[...m.events].reverse().map((e, i) => (
-              <div key={m.events.length - i}>{commentary(m, e)}</div>
+              <div key={m.events.length - i}>
+                {commentary(m, e, m.events.length - 1 - i)}
+              </div>
             ))}
             <div className="moment">
               <b>0′</b>Стартовый свисток!
@@ -244,9 +244,9 @@ export function MatchView({
           {Object.entries(labels).map(([k, label]) => {
             const [a, b] = m.stats.map((s) => s[k]);
             const percent = Math.round((100 * a) / (a + b || 1));
-            const fmt = (n: number) =>
+            const fmt = (n: number, away = false) =>
               k === "possession"
-                ? (m.minute ? Math.round((n * 100) / m.minute) : 0) + "%"
+                ? (a + b ? (away ? 100 - percent : percent) : 0) + "%"
                 : k === "xg"
                   ? n.toFixed(2)
                   : n;
@@ -255,7 +255,7 @@ export function MatchView({
                 <div className="between">
                   <b>{fmt(a)}</b>
                   {label}
-                  <b>{fmt(b)}</b>
+                  <b>{fmt(b, true)}</b>
                 </div>
                 <div
                   className="meter"

@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 52"><path fill="#cdff46" d="M2 5 24 0l22 5v20q0 15-22 27Q2 40 2 25Z"/><path fill="#071817" d="M6 8 24 4l18 4v17q0 12-18 22Q6 37 6 25Z"/><path fill="#cdff46" d="M35 14H16l-6 18 10 5 3-7-5-2 2-7h13zm-6 10-5 16 9-5 4-11Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 108" role="img" aria-labelledby="title">
+  <title id="title">Cotletico — горячая котлета на футбольном щите</title>
+  <path fill="#cbff48" d="M48 1Q29 9 2 9v43q0 33 46 55 46-22 46-55V9Q67 9 48 1Z"/>
+  <path fill="#071919" d="M48 6Q30 13 7 14v38q0 30 41 49 41-19 41-49V14Q66 13 48 6Z"/>
+  <path fill="#f2faf1" d="M13 46h70v7q0 23-35 42Q13 76 13 53Z"/>
+  <path fill="#e54533" d="M18 53h12v29l-12-13zm24 0h12v38l-6 4-6-4zm24 0h12v16L66 82Z"/>
+  <path fill="none" stroke="#fff4cc" stroke-width="5" stroke-linecap="round" d="M30 33c3-4-5-6-1-11m16 8c5-6-6-8 0-15m15 13c4-5-4-6 0-9"/>
+  <g transform="rotate(-12 48 50)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M7 49C8 34 29 28 45 28c21-1 44 8 44 23 0 17-17 25-41 25C23 76 6 67 7 49Z" fill="#9c401e" stroke="#071919" stroke-width="6"/>
+    <path fill="#ef8537" stroke="#ffbf5b" stroke-width="3" d="M11 47q1-9 13-12 9-5 24-4 19 0 28 7 10 5 8 13-3 11-27 13-19 3-32-3-15-5-14-14Z"/>
+    <path d="m27 48 11-10m1 18 18-18m1 18 11-10" fill="none" stroke="#84351d" stroke-width="6"/>
+    <path d="m15 49 3-5m57 13 4-4" stroke="#ffe0a6" stroke-width="3"/>
+  </g>
+</svg>

@@ -74,3 +74,47 @@ test("mobile quick simulation and calendar", async ({ page }) => {
     390,
   );
 });
+
+test("player names follow the locale and can be changed without restarting", async ({
+  browser,
+}) => {
+  const page = await browser.newPage({ locale: "ru-RU" });
+  await career(page);
+  await button(page, "Состав").click();
+  await expect(page.locator(".pitch")).toContainText("Месси");
+  await button(page, "Роли").click();
+  await expect(page.getByLabel("Пенальти")).not.toContainText(
+    "Эмилиано Мартинес",
+  );
+  await button(page, "Настройки").click();
+  await page.getByLabel("Имена футболистов").selectOption("original");
+  await button(page, "Готово").click();
+  await expect(page.locator(".pitch")).toContainText("Messi");
+  await page.reload();
+  await button(page, "Настройки").click();
+  await expect(page.getByLabel("Имена футболистов")).toHaveValue("original");
+  await page.close();
+});
+test("VAR temporarily holds the score and displays the referee decision", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await button(page, "Настройки").click();
+  await page.getByPlaceholder("Случайный").fill("25");
+  await page.getByLabel("Скорость трансляции").selectOption("8");
+  await button(page, "Готово").click();
+  await button(page, "Новая игра").click();
+  await page.locator(".groups button").filter({ hasText: "Катар" }).click();
+  await button(page, "Возглавить сборную").click();
+  await button(page, "Играть матч").click();
+  await expect(page.getByRole("status")).toContainText("VAR");
+  await expect(page.locator(".scoreboard h1")).toHaveText("0 : 0");
+  const possession = await page
+    .locator(".stat")
+    .first()
+    .locator("b")
+    .allTextContents();
+  expect(possession.map((s) => parseInt(s)).reduce((a, b) => a + b)).toBe(100);
+  await expect(page.locator(".confirmed")).toBeVisible();
+  await expect(page.locator(".scoreboard h1")).toHaveText("0 : 1");
+});

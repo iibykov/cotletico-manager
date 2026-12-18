@@ -34,13 +34,31 @@ export function SquadView({ g, go, send, busy }: Controls) {
   const limit = (g.live?.minute || 0) >= 90 ? 6 : 5;
   const enabled = (p: number) => !s.ban[p] && !s.injury[p] && !out.includes(p);
   const counts = [1, ...s.formation.split("-").map(Number)];
+  function eligible(role: (typeof roles)[number], id: number, xi: Squad["xi"]) {
+    return role === "captain" || (xi[0] !== id && players[id].role !== "G");
+  }
+  function reassign(xi: Squad["xi"]) {
+    const next = { ...s, xi };
+    for (const k of roles) {
+      const ids = xi.filter(
+        (id): id is number => id !== null && eligible(k, id, xi),
+      );
+      const weight = (id: number) =>
+        players[id].rating +
+        ((k === "penalty" && players[id].role === "F") ||
+        (k === "setpiece" && players[id].role === "M")
+          ? 5
+          : 0);
+      if (!ids.includes(s[k]))
+        next[k] = ids.reduce((a, b) => (weight(a) >= weight(b) ? a : b));
+    }
+    set(next);
+    select(null);
+  }
   function swap(a: number, b: number) {
     if (!enabled(a) || !enabled(b)) return;
     const xi = s.xi.map((p) => (p === a ? b : p === b ? a : p));
-    const next = { ...s, xi };
-    for (const k of roles) if (!xi.includes(s[k])) next[k] = s[k] === a ? b : a;
-    set(next);
-    select(null);
+    reassign(xi);
   }
   function interact(i: number) {
     return {
@@ -132,14 +150,7 @@ export function SquadView({ g, go, send, busy }: Controls) {
                       return pool.shift()!;
                     }),
                   );
-                  const next = { ...s, xi };
-                  for (const k of roles)
-                    if (!xi.includes(s[k]))
-                      next[k] = xi.reduce((a, b) =>
-                        players[a].rating > players[b].rating ? a : b,
-                      );
-                  set(next);
-                  select(null);
+                  reassign(xi);
                 }}
               >
                 <WandSparkles />
@@ -205,7 +216,7 @@ export function SquadView({ g, go, send, busy }: Controls) {
           </div>
           {injured.some((i) => s.xi.includes(i)) && (
             <p className="warning mt-4">
-              Повреждение у{" "}
+              Повреждение ·{" "}
               {injured
                 .filter((i) => i !== null && s.xi.includes(i))
                 .map((i) => players[i!].short)
@@ -302,7 +313,8 @@ export function SquadView({ g, go, send, busy }: Controls) {
                 >
                   {s.xi.map(
                     (id) =>
-                      id !== null && (
+                      id !== null &&
+                      eligible(k, id, s.xi) && (
                         <option key={id} value={id}>
                           {players[id].name}
                         </option>

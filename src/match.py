@@ -1,6 +1,6 @@
 """One ledger of match events, including shoot-outs separate from regulation goals."""
 
-from src.squads import CATALOG, assign, available, choose, effective, slots
+from src.squads import CATALOG, assign, available, choose, effective, field_players, slots
 
 
 def kickoff(fixture, seed):
@@ -29,6 +29,7 @@ def kickoff(fixture, seed):
         pens=None,
         winner=None,
         seed=seed,
+        commentaryKey=seed,
         subs=[0, 0],
         out=[[], []],
         used=[[], []],
@@ -40,8 +41,10 @@ def kickoff(fixture, seed):
     )
 
 
-def record(m, side, kind, player=None, other=None):
-    m["events"].append(dict(minute=m["minute"], side=side, kind=kind, player=player, other=other))
+def record(m, side, kind, player=None, other=None, **details):
+    m["events"].append(
+        dict(minute=m["minute"], side=side, kind=kind, player=player, other=other, **details)
+    )
     if kind == "goal":
         m["score"][side] += 1
 
@@ -119,10 +122,11 @@ def shootout(m, squads, rng):
     orders = []
     for t, s in zip(m["teams"], squads):
         ps = CATALOG[t]["players"]
+        field = field_players(t, s["xi"])
         orders.append(
             sorted(
                 [i for i in s["xi"] if i is not None],
-                key=lambda i: (i == s["penalty"], ps[i]["rating"]),
+                key=lambda i: (i in field, i == s["penalty"], ps[i]["rating"]),
                 reverse=True,
             )
         )

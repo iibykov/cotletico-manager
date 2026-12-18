@@ -10,14 +10,47 @@ def clamp(x, a, b):
     return max(a, min(b, x))
 
 
-def shot(m, i, s, lines, rng, penalty, corner):
+def keeper_forward(m, i, rng):
+    """One goal down on the last corner, including the end of extra time."""
+    if m["minute"] not in (89, 90, 119, 120) or m["score"][1 - i] - m["score"][i] != 1:
+        return False
+    return rng.random() < (0.25 if m["group"] else 0.80)
+
+
+def check_goal(m, i, p, rng, corner):
+    # An attacking foul or offside wipes out the attempt as well as the provisional goal.
+    if rng.random() >= 0.055:
+        return True
+    reason = "foul" if corner else "offside"
+    record(m, i, "var", p, reason=reason)
+    if rng.random() < 0.28:
+        record(m, i, "disallowed", p, reason=reason)
+        return False
+    record(m, i, "confirmed", p, reason=reason)
+    return True
+
+
+def reaction(m, i, rng):
+    if (
+        m["group"]
+        or not (81 <= m["minute"] <= 90 or 111 <= m["minute"] <= 120)
+        or m["score"][i] - m["score"][1 - i] != 1
+    ):
+        return
+    if rng.random() < 0.30:
+        record(m, 1 - i, rng.choice(["coach", "bench"]))
+
+
+def shot(m, i, s, lines, rng, penalty, corner, joined=False):
     stat = m["stats"][i]
     players = CATALOG[m["teams"][i]]["players"]
     options = [
-        (p, {"G": 0, "D": 1, "M": 3, "F": 8}[r])
-        for p, r in zip(s["xi"], slots(s["formation"]))
-        if p is not None
+        (p, {"D": 1, "M": 3, "F": 8}[r])
+        for p, r in zip(s["xi"][1:], slots(s["formation"])[1:])
+        if p is not None and players[p]["role"] != "G" and not (corner and p == s["setpiece"])
     ]
+    if joined:
+        options.append((s["xi"][0], 5))
     p = (
         s["penalty"]
         if penalty
@@ -30,22 +63,32 @@ def shot(m, i, s, lines, rng, penalty, corner):
         if penalty
         else clamp(rng.uniform(0.028, 0.195) + quality - (0.02 if corner else 0), 0.02, 0.35)
     )
+    if p == s["xi"][0]:
+        xg = 0.10
+    draw = rng.random()
+    # Cosmetic and review draws use an independent stream, so a change of wording
+    # or the addition of a bench reaction cannot influence the next possession.
+    detail = Random(m["seed"] ^ 0xC071E7)
+    if draw < xg and not penalty and not check_goal(m, i, p, detail, corner):
+        return
     stat["shots"] += 1
     stat["xg"] = round(stat["xg"] + xg, 3)
-    draw = rng.random()
+    context = (
+        "penalty" if penalty else "keeper" if p == s["xi"][0] else "corner" if corner else "play"
+    )
     if draw < xg:
         stat["onTarget"] += 1
         assist = None
         if not penalty and rng.random() < 0.76:
-            assist = (
-                s["setpiece"] if corner else rng.choice([j for j, w in options if j != p and w])
-            )
-        record(m, i, "goal", p, assist if assist != p else None)
+            assist = s["setpiece"] if corner else rng.choice([j for j, w in options if j != p])
+        record(m, i, "goal", p, assist, context=context)
+        reaction(m, i, detail)
     elif draw < (0.92 if penalty else 0.35 + xg * 0.35):
         stat["onTarget"] += 1
-        record(m, i, "save", p)
+        kind = "clearance" if not penalty and detail.random() < 0.035 else "save"
+        record(m, i, kind, p, context=context)
     else:
-        record(m, i, "wide", p)
+        record(m, i, "woodwork" if detail.random() < 0.045 else "wide", p, context=context)
 
 
 def minute(m, squads, lines, rng):
@@ -59,9 +102,12 @@ def minute(m, squads, lines, rng):
     phase = m["phase"]
     if phase == "corner":
         m["stats"][i]["corners"] += 1
+        joined = keeper_forward(m, i, rng)
+        if joined:
+            record(m, i, "forward", s["xi"][0])
         record(m, i, "corner", s["setpiece"])
         if rng.random() < 0.39:
-            shot(m, i, s, lines, rng, False, True)
+            shot(m, i, s, lines, rng, False, True, joined)
     elif rng.random() < 0.215 + 0.04 * other["press"]:
         foul(m, 1 - i, squads[1 - i], rng)
         if phase == "attack" and rng.random() < 0.055:
