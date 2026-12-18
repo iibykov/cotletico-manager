@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import type { Moment } from "../model";
 import { home, away } from "./Ground";
-import { trajectory, mix, REPLAY_DURATION } from "./trajectory";
+import { planRuns } from "./movement";
+import { trajectory, mix, replayDuration } from "./trajectory";
 
 function Token({
   x,
@@ -31,6 +32,10 @@ function Token({
   );
 }
 export function Replay({ e, missing }: { e: Moment; missing: number[] }) {
+  const [homeOut, awayOut] = missing;
+  // The parent keys each replay by event and restart count.
+  const [runs] = useState(() => planRuns(e, [homeOut, awayOut]));
+  const duration = replayDuration(e);
   const [t, setTime] = useState(0);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -40,26 +45,25 @@ export function Replay({ e, missing }: { e: Moment; missing: number[] }) {
     let frame = 0;
     const start = performance.now();
     const step = (at: number) => {
-      const u = Math.min((at - start) / REPLAY_DURATION, 1);
+      const u = Math.max(0, Math.min((at - start) / duration, 1));
       setTime(u);
       if (u < 1) frame = requestAnimationFrame(step);
     };
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [duration]);
 
   const [attacker, defender] = e.side ? [away, home] : [home, away];
+  const f = trajectory(e, t);
   const {
     x,
     y,
+    rx,
+    ry,
     own,
     set,
-    dir,
-    shootout,
     firstX,
     firstY,
-    onLine,
-    saved,
     endX,
     endY,
     pass,
@@ -67,85 +71,30 @@ export function Replay({ e, missing }: { e: Moment; missing: number[] }) {
     bx,
     by,
     high,
-  } = trajectory(e, t);
+  } = f;
+  const { attack, defence } = runs(t);
   return (
     <>
-      {!shootout &&
-        [
-          [7, 34],
-          [28, 14],
-          [25, 32],
-          [30, 51],
-          [51, 19],
-          [54, 48],
-          [63, 32],
-          [76, 12],
-          [74, 55],
-          ...(set || own ? [[68, 22]] : []),
-        ]
-          .slice(0, 9 + Number(set || own) - missing[e.side])
-          .map(([a, b], i) => (
-            <Token
-              key={i}
-              x={i === 0 && e.context === "keeper" ? 46 : a + t * (i % 4)}
-              y={b + dir * t * 2}
-              color={attacker}
-            />
-          ))}
-      {!shootout &&
-        [
-          [36, 30],
-          [48, 44],
-          [44, 18],
-          [64, 9],
-          [58, 29],
-          [69, 43],
-          [85, 18],
-          [86, 49],
-          [89, 26],
-          [88, 39],
-        ]
-          .slice(Number(own) + missing[1 - e.side])
-          .map(([a, b], i) => (
-            <Token
-              key={i}
-              x={
-                e.context === "penalty"
-                  ? Math.min(83, a)
-                  : onLine && a === 88
-                    ? mix(99, 104, t * 1.35)
-                    : e.context === "free" && a >= 86
-                      ? x + 9
-                      : mix(a, a + (i % 3) * 2, t)
-              }
-              y={
-                onLine && a === 88
-                  ? mix(38, endY, t * 1.4)
-                  : e.context === "free" && a >= 86
-                    ? mix(y, 34, 0.5) + (a === 86 ? -3.2 : a === 88 ? 3.2 : 0)
-                    : b - dir * t * 2
-              }
-              color={defender}
-            />
-          ))}
-      {!set && <Token x={firstX} y={firstY} color={attacker} />}
+      {attack.map(([x, y], i) => (
+        <Token key={"a" + i} x={x} y={y} color={attacker} />
+      ))}
+      {defence.map(([x, y], i) => (
+        <Token key={"d" + i} x={x} y={y} color={defender} />
+      ))}
+      {!set && <Token x={f.passerX} y={f.passerY} color={attacker} />}
       <Token
-        x={mix(x - 6, x - 1, pass)}
-        y={mix(y + dir * 3, y, pass)}
+        x={f.runnerX}
+        y={f.runnerY}
         active
         color={own ? defender : e.context === "keeper" ? "#ffe59f" : attacker}
       />
-      <Token
-        x={mix(e.context === "penalty" ? 104.7 : 103, 102, shot)}
-        y={mix(34, 34 + dir * (saved ? 1.6 : -1.55), shot)}
-        color="#ffac46"
-      />
-      {!set && (
+      <Token x={f.keeperX} y={f.keeperY} color="#ffac46" />
+      {!set && pass < 1 && (
         <line
           x1={firstX}
           y1={firstY}
-          x2={mix(firstX, x, pass)}
-          y2={mix(firstY, y, pass)}
+          x2={mix(firstX, rx, pass)}
+          y2={mix(firstY, ry, pass)}
           stroke="#fff9"
           strokeWidth=".35"
           strokeDasharray="1 1"

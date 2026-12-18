@@ -152,3 +152,91 @@
   width: 100%;
   margin-top: 8px;
 }
+.valuation,
+.formStrip,
+.skillGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.marketTotal,
+.formStrip {
+  background: #091e1c;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.marketTotal small,
+.formStrip small,
+.scout small {
+  display: block;
+  color: var(--muted);
+}
+.marketTotal strong {
+  font-size: 18px;
+}
+.scout select {
+  width: 100%;
+  margin: 16px 0;
+}
+.scout .marketTotal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.scout .grade {
+  background: var(--lime);
+  padding: 4px 10px;
+  font-size: 23px;
+  border-radius: 9px;
+  color: #0c2920;
+}
+.skillGrid {
+  gap: 14px 22px;
+  margin: 22px 0;
+  font-size: 13px;
+}
+.skillGrid .energy {
+  margin-top: 5px;
+  height: 4px;
+  background: #ffffff14;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.formStrip {
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 10px;
+  text-align: center;
+  padding: 10px;
+  gap: 4px;
+}
+.formStrip small {
+  font-size: 11px;
+}
+.credits {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 14px 0;
+}
+.credits summary,
+.credits a {
+  color: var(--lime);
+  cursor: pointer;
+}
+.credits p {
+  margin-top: 10px;
+}
+@media (max-width: 500px) {
+  .skillGrid {
+    gap: 12px;
+    font-size: 12px;
+  }
+  .marketTotal {
+    padding: 10px;
+  }
+  .marketTotal strong {
+    font-size: 16px;
+  }
+}

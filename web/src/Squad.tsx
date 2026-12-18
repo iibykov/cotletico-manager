@@ -1,3 +1,4 @@
+import { MarketTotal, PlayerProfile } from "./PlayerProfile";
 import { useState } from "react";
 import { Check, WandSparkles, Shirt, Undo2 } from "lucide-react";
 import { type Controls, db, name, type Squad } from "./model";
@@ -22,6 +23,8 @@ export function SquadView({ g, go, send, busy }: Controls) {
   const [pick, select] = useState<number | null>(null);
   const [tab, change] = useState(0);
   const players = db.teams[g.team].players;
+  const modern = !!players[0].skills;
+  const [detail, inspect] = useState(s.captain);
   const side = g.live?.teams.indexOf(g.team) ?? 0;
   const out = g.live?.out[side] || [];
   const injured =
@@ -44,11 +47,13 @@ export function SquadView({ g, go, send, busy }: Controls) {
         (id): id is number => id !== null && eligible(k, id, xi),
       );
       const weight = (id: number) =>
-        players[id].rating +
-        ((k === "penalty" && players[id].role === "F") ||
-        (k === "setpiece" && players[id].role === "M")
-          ? 5
-          : 0);
+        players[id].skills && k !== "captain"
+          ? players[id].skills![k === "penalty" ? "finish" : "pass"]
+          : players[id].rating +
+            ((k === "penalty" && players[id].role === "F") ||
+            (k === "setpiece" && players[id].role === "M")
+              ? 5
+              : 0);
       if (!ids.includes(s[k]))
         next[k] = ids.reduce((a, b) => (weight(a) >= weight(b) ? a : b));
     }
@@ -63,7 +68,12 @@ export function SquadView({ g, go, send, busy }: Controls) {
   function interact(i: number) {
     return {
       draggable: enabled(i),
-      onClick: () => (pick === null ? select(i) : swap(pick, i)),
+      onClick: () => {
+        inspect(i);
+        if (tab === 3) return;
+        if (pick === null) select(i);
+        else swap(pick, i);
+      },
       onDragStart: (e: React.DragEvent) => {
         e.dataTransfer.setData("text/plain", String(i));
         select(i);
@@ -158,6 +168,15 @@ export function SquadView({ g, go, send, busy }: Controls) {
               </button>
             )}
           </div>
+          {modern && (
+            <div className="valuation">
+              <MarketTotal players={players} label="Заявка" />
+              <MarketTotal
+                players={s.xi.flatMap((i) => (i === null ? [] : [players[i]]))}
+                label="На поле"
+              />
+            </div>
+          )}
           <div className="pitch">
             <div className="markings">
               <i />
@@ -225,28 +244,49 @@ export function SquadView({ g, go, send, busy }: Controls) {
             </p>
           )}
           <p className="muted mt-4">
-            Выберите двух игроков или перетащите одного на другого. Оранжевый
-            цвет означает игру вне позиции.
+            {tab === 3
+              ? "Нажмите на футболиста, чтобы открыть его профиль."
+              : "Выберите двух игроков или перетащите одного на другого."}{" "}
+            Оранжевый цвет означает игру вне позиции.
           </p>
           {pick !== null && (
             <div className="goal">
               {players[pick].name} · {players[pick].pos} · Форма{" "}
               {Math.round(s.energy[pick])}%
+              {modern && (
+                <button
+                  className="link ml-auto"
+                  onClick={() => {
+                    select(null);
+                    change(3);
+                  }}
+                >
+                  Профиль
+                </button>
+              )}
             </div>
           )}
         </section>
         <div className="panel pad">
           <div className="tabs">
-            {["Запас", "Тактика", "Роли"].map((t, i) => (
-              <button
-                key={i}
-                className={tab === i ? "active" : ""}
-                onClick={() => change(i)}
-              >
-                {t}
-              </button>
-            ))}
+            {["Запас", "Тактика", "Роли", ...(modern ? ["Игроки"] : [])].map(
+              (t, i) => (
+                <button
+                  key={i}
+                  className={tab === i ? "active" : ""}
+                  onClick={() => {
+                    select(null);
+                    change(i);
+                  }}
+                >
+                  {t}
+                </button>
+              ),
+            )}
           </div>
+          {tab === 3 && (
+            <PlayerProfile players={players} index={detail} inspect={inspect} />
+          )}
           {tab === 0 && (
             <div className="bench">
               {ids.map((i) => {

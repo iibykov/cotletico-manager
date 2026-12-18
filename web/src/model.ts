@@ -1,5 +1,22 @@
 type PlayerName = { name: string; short: string; genitive: string };
 export type Player = {
+  number?: number;
+  birth?: string;
+  adjusted?: boolean;
+  skills?: Record<string, number>;
+  market?: {
+    value?: number;
+    date?: string;
+    height?: number;
+    foot?: "left" | "right" | "both";
+    season?: {
+      minutes_played: number;
+      goals: number;
+      assists: number;
+      yellow_cards: number;
+      red_cards: number;
+    };
+  };
   ru: PlayerName;
   genitive?: string;
   name: string;
@@ -45,6 +62,8 @@ export type Moment = {
   player: number | null;
   other: number | null;
   reason?: "foul" | "offside";
+  receive?: [number, number];
+  shape?: { line: number; press: number; backs: number };
   context?: "free" | "keeper" | "play" | "penalty" | "corner";
 };
 export type Match = Fixture & {
@@ -101,6 +120,7 @@ export type Row = {
   points: number;
 };
 export type Game = TournamentState & {
+  edition: number;
   id: number;
   rev: number;
   seed: number;
@@ -165,7 +185,17 @@ export async function api<T>(url: string, body?: object): Promise<T> {
     );
   return data;
 }
+let current: Catalog;
+let legacy: Catalog | undefined;
 let original: Catalog;
+export async function selectEdition(edition: number, language: Language) {
+  if (edition !== 2022) legacy ??= await api<Catalog>("catalog?legacy=true");
+  const next = edition === 2022 ? current : legacy!;
+  if (next !== original) {
+    original = next;
+    selectLanguage(language);
+  }
+}
 export type Language = "auto" | "ru" | "original";
 export const initialLanguage = (localStorage.getItem("playerNames") ||
   "auto") as Language;
@@ -185,7 +215,7 @@ export function selectLanguage(lang: Language) {
     : original;
 }
 export async function init() {
-  original = await api<Catalog>("catalog");
+  original = current = await api<Catalog>("catalog");
   selectLanguage(initialLanguage);
 }
 export const name = (t: string) => db.teams[t].name;

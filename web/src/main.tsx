@@ -31,6 +31,7 @@ import {
   db,
   init,
   initialLanguage,
+  selectEdition,
   selectLanguage,
   type Language,
   name,
@@ -71,6 +72,7 @@ function App() {
   }, [speed, seed]);
   function go(p: Screen) {
     if (p === "home" || p === "history") refresh();
+    if (p === "home") void selectEdition(2022, language);
     setPage(p);
     review(undefined);
     if (p !== "match") autostart(false);
@@ -83,6 +85,7 @@ function App() {
     warn("");
     try {
       const res = await api<Game>(url, body);
+      await selectEdition(res.edition, language);
       const next = { ...g, ...res } as Game;
       update(next);
       return next;
@@ -384,6 +387,45 @@ function App() {
               Одинаковое число позволяет переиграть турнир с теми же начальными
               условиями. Оставьте поле пустым для случайного старта.
             </p>
+            <details className="credits">
+              <summary>Об игре и источниках данных</summary>
+              <p>
+                Бесплатный футбольный менеджер. Рыночные оценки и клубная
+                статистика взяты из архива Transfermarkt на{" "}
+                <a
+                  href="https://www.kaggle.com/datasets/davidcariboo/player-scores"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Kaggle · David Cariboo
+                </a>
+                . Учтены оценки и матчи до 20 ноября 2022 года. Навыки
+                рассчитаны авторами игры.
+              </p>
+              <p>
+                Заявки ЧМ-2022 взяты из{" "}
+                <a
+                  href="https://github.com/jfjelstul/worldcup"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  The Fjelstul World Cup Database
+                </a>
+                , © 2023 Joshua C. Fjelstul, Ph.D. Выборка с переводами имён
+                доступна по{" "}
+                <a
+                  href="https://creativecommons.org/licenses/by-sa/4.0/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  CC BY-SA 4.0
+                </a>
+                .
+              </p>
+              <p>
+                Старые карьеры продолжаются с исходными составами и рейтингами.
+              </p>
+            </details>
             <button className="primary full mt-5" onClick={() => show(false)}>
               Готово <ArrowRight />
             </button>

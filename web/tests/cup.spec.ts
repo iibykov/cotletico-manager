@@ -199,3 +199,21 @@ test("team talk, sound and interactive shot replay", async ({ page }) => {
   await button(page, "Тепловая карта").click();
   await expect(page.locator('circle[fill="url(#warm)"]').first()).toBeVisible();
 });
+
+test("historic price, attributes and source credits", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await career(page);
+  await button(page, "Состав").click();
+  await button(page, "Игроки").click();
+  await page.getByLabel("Профиль игрока").selectOption("9");
+  await expect(page.locator(".scout")).toContainText("02.11.2022");
+  await expect(page.locator(".scout")).toContainText("€50 млн");
+  await expect(page.locator(".skillGrid b")).toHaveCount(12);
+  await expect(page.locator(".valuation")).toContainText("11/11");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    390,
+  );
+  await button(page, "Настройки").click();
+  await page.locator(".credits summary").click();
+  await expect(page.locator(".credits")).toContainText("Kaggle");
+});

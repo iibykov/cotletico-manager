@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Controls, Match } from "../model";
-import { REPLAY_DURATION } from "../pitch/trajectory";
+import { replayDuration } from "../pitch/trajectory";
 import { finalWhistle, type AudioHandle } from "./StadiumSound";
 
 export type SoloProps = Controls & {
@@ -78,7 +78,7 @@ export function useBroadcast({
           ["own", "goal", "woodwork", "clearance"].includes(
             m.events.at(-1)?.kind || "",
           )
-          ? REPLAY_DURATION
+          ? replayDuration(m.events.at(-1)!)
           : 0,
       ),
     );

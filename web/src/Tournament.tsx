@@ -1,3 +1,4 @@
+import { MarketTotal } from "./PlayerProfile";
 import { Conditions, Talks, Mood } from "./Coaching";
 import { useState } from "react";
 import {
@@ -66,6 +67,7 @@ export function Choose({
             </span>
           </div>
           <div className="pad">
+            <MarketTotal players={t.players} label="Вся заявка" />
             <h4>Лидеры команды</h4>
             {stars.map((p) => (
               <div key={p.name} className="row">

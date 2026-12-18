@@ -88,7 +88,7 @@ export function Pitch({ m }: { m: Match }) {
         {tab === 0 &&
           (e ? (
             <Replay
-              key={index + "-" + version}
+              key={m.number + "-" + index + "-" + version}
               e={e}
               missing={[0, 1].map(
                 (side) =>
