@@ -1224,3 +1224,202 @@ td .row {
   max-height: 92svh;
   overflow: auto;
 }
+.weather,
+.stadiumsound,
+.teamselect,
+.playname,
+.mental {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.weather {
+  color: #def0da;
+}
+.stadiumsound {
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+.stadiumsound input {
+  width: 80px;
+  padding: 0;
+  accent-color: var(--lime);
+}
+.briefing {
+  margin-top: 16px;
+}
+.talks p,
+.pitchinfo,
+.mental {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+.mood {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 12px 0 20px;
+  font-size: 13px;
+}
+.mood b,
+.mental b {
+  color: var(--lime);
+}
+.mood .meter {
+  height: 5px;
+}
+.talks button {
+  font-size: 13px;
+}
+.interval {
+  width: min(100%, 560px);
+}
+.interval h3 {
+  margin-bottom: 12px;
+  justify-content: center;
+}
+.interval .actions {
+  margin-top: 15px;
+}
+.matchcols:has(.pitchview) > section:last-child {
+  grid-column: 1/-1;
+}
+.matchcols:has(.pitchview) > section:last-child {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 28px;
+}
+.matchcols:has(.pitchview) > section:last-child h3 {
+  grid-column: 1/-1;
+}
+.playname,
+.teamselect {
+  margin: 12px 0;
+  justify-content: center;
+  min-height: 41px;
+}
+.playname select {
+  font-size: 13px;
+  max-width: 70%;
+  padding: 8px;
+}
+.teamselect button {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  padding: 7px;
+  border-radius: 6px;
+}
+.teamselect button.active {
+  background: #cbff4912;
+}
+.grass {
+  display: block;
+  width: 100%;
+  background:
+    repeating-linear-gradient(45deg, #ffffff02 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse, #237259, #104431);
+  border-radius: 8px;
+}
+.shotdot {
+  cursor: pointer;
+}
+.shotdot:hover,
+.shotdot:focus {
+  stroke: white;
+  stroke-width: 0.7;
+}
+.pitchinfo {
+  min-height: 24px;
+}
+.moment.own {
+  color: #fba688;
+}
+.moment.plan,
+.moment.free,
+.moment.added {
+  color: #94dbff;
+}
+.moment b {
+  min-width: 42px;
+}
+.matchcols:has(.pitchview) .feed {
+  max-height: 490px;
+}
+@media (min-width: 950px) {
+  .scorebox .scoreboard {
+    margin: 12px auto;
+  }
+  .scorebox .progress {
+    margin: 16px auto;
+  }
+  .scorebox {
+    padding: 15px;
+  }
+  .scorebox .scoreboard .flag {
+    height: 36px;
+    width: 51px;
+  }
+  .scorebox .scoreboard h1 {
+    font-size: 52px;
+  }
+}
+@media (max-width: 760px) {
+  .matchcols:has(.pitchview) > section:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pitchview {
+    padding: 10px;
+  }
+  .talks button,
+  .playname select,
+  .pitchview .tabs button {
+    font-size: 11px;
+  }
+  .talks button {
+    overflow-wrap: anywhere;
+  }
+  .meta {
+    font-size: 11px;
+  }
+  .teamselect button {
+    font-size: 11px;
+  }
+  .playname {
+    gap: 4px;
+  }
+  .playname select {
+    padding-inline: 3px;
+  }
+}
+.lobby {
+  max-width: 540px;
+  margin: 4vh auto;
+}
+.lobby input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--lime);
+}
+.lobby .between {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.interval p {
+  margin-block: 8px;
+}
+@media (max-height: 820px) {
+  .hero {
+    padding-block: 26px;
+  }
+  .hero h1 {
+    margin-block: 16px 30px;
+  }
+  .menu button {
+    height: 52px;
+  }
+}

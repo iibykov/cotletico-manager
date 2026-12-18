@@ -50,15 +50,15 @@ def test_keeper_may_only_join_when_one_behind_in_last_two_minutes():
 
 
 def test_keeper_equaliser_and_emotions():
-    game = new(None, 296)
+    game = new(None, 101)
     finish(game)
-    equaliser = next(m for m in game["results"] if m["number"] == 49)
+    equaliser = next(m for m in game["results"] if m["number"] == 11)
     events = equaliser["events"]
     index = next(
         i for i, e in enumerate(events) if e.get("context") == "keeper" and e["kind"] == "goal"
     )
     goal = events[index]
-    assert goal["minute"] == 89
+    assert (goal["minute"], goal["added"]) == (90, 5)
     assert [e["kind"] for e in events[index - 2 : index]] == ["forward", "corner"]
     assert CATALOG[equaliser["teams"][goal["side"]]]["players"][goal["player"]]["role"] == "G"
     for m in game["results"]:
@@ -98,7 +98,7 @@ def test_review_does_not_create_phantom_goals():
             )
     assert decisions == {"confirmed", "disallowed"}
     assert sum(r["goals"] for r in awards(g)["ranking"]) == sum(
-        sum(m["score"]) for m in g["results"]
+        e["kind"] == "goal" for m in g["results"] for e in m["events"]
     )
 
 

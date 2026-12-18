@@ -95,6 +95,9 @@ def slots(formation):
 def fresh(team):
     n = len(CATALOG[team]["players"])
     s = dict(
+        morale=65,
+        previous=[],
+        talk="trust",
         formation="4-4-2",
         tactic=dict.fromkeys(TACTICS, 0),
         xi=[],
@@ -180,14 +183,21 @@ def choose(team, s, form, xi, tactic, roles, live=None):
         incoming = set(ids) - set(s["xi"])
         outgoing = set(s["xi"]) - set(ids) - {None}
         if incoming.intersection(left) or live["subs"][side] + len(incoming) > 5 + (
-            live["minute"] >= 90
+            live.get("period", 0) >= 2
         ):
             raise ValueError("Замена невозможна")
         for old, new in zip(sorted(outgoing), sorted(incoming), strict=True):
             left.append(old)
             live["subs"][side] += 1
             live["events"].append(
-                dict(minute=live["minute"], side=side, kind="sub", player=new, other=old)
+                dict(
+                    minute=live["minute"],
+                    added=live.get("added", 0),
+                    side=side,
+                    kind="sub",
+                    player=new,
+                    other=old,
+                )
             )
             live["used"][side].append(new)
     s.update(formation=form, xi=xi, tactic=tactic, **roles)

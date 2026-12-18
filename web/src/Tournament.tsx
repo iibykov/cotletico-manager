@@ -1,3 +1,4 @@
+import { Conditions, Talks, Mood } from "./Coaching";
 import { useState } from "react";
 import {
   ArrowRight,
@@ -212,7 +213,7 @@ export function Hub({ g, go, send, open, busy }: Controls) {
             <div className="meta">
               <CalendarDays />
               {date(m)} <MapPin />
-              {stadium.name}
+              {stadium.name} <Conditions w={m.weather} />
             </div>
             <Versus m={m} />
             <div className="actions">
@@ -249,6 +250,17 @@ export function Hub({ g, go, send, open, busy }: Controls) {
               </button>
             </div>
           </section>
+          {own && !g.live && (
+            <div className="panel pad briefing">
+              <h3>Перед матчем</h3>
+              <Mood s={g.squad} />
+              <Talks
+                choice={g.squad.talk}
+                onChoose={(talk) => send("talk", { talk })}
+                busy={busy}
+              />
+            </div>
+          )}
           <div className="between mt-5">
             <span className="muted">
               {g.results.length} из 64 матчей сыграно

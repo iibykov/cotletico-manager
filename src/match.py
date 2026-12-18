@@ -43,9 +43,17 @@ def kickoff(fixture, seed):
 
 def record(m, side, kind, player=None, other=None, **details):
     m["events"].append(
-        dict(minute=m["minute"], side=side, kind=kind, player=player, other=other, **details)
+        dict(
+            minute=m["minute"],
+            added=m.get("added", 0),
+            side=side,
+            kind=kind,
+            player=player,
+            other=other,
+            **details,
+        )
     )
-    if kind == "goal":
+    if kind in ("goal", "own"):
         m["score"][side] += 1
 
 
@@ -74,7 +82,7 @@ def automatic_sub(m, side, s):
         and i not in m["out"][side]
         and players[i]["role"] != "G"
     ]
-    if not bench or m["subs"][side] >= 5 + (m["minute"] >= 90):
+    if not bench or m["subs"][side] >= 5 + (m.get("period", 0) >= 2):
         return
     xi = s["xi"][:]
     index = min([j for j in range(1, 11) if xi[j] is not None], key=lambda j: s["energy"][xi[j]])
@@ -138,7 +146,7 @@ def shootout(m, squads, rng):
             rating = CATALOG[m["teams"][i]]["players"][p]["rating"]
             keeper = CATALOG[m["teams"][1 - i]]["players"][squads[1 - i]["xi"][0]]["rating"]
             goal = rng.random() < 0.76 + (rating - keeper) * 0.004
-            record(m, i, "converted" if goal else "missed", p)
+            record(m, i, "converted" if goal else "missed", p, context="penalty", x=94, y=34)
             m["pens"][i] += int(goal)
             kicks[i] += 1
             if max(kicks) <= 5 and any(

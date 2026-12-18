@@ -8,6 +8,7 @@ import {
   FastForward,
   History,
   House,
+  Users,
   Medal,
   Play,
   Settings2,
@@ -33,9 +34,11 @@ import {
   selectLanguage,
   type Language,
   name,
+  clock,
 } from "./model";
 import { Team, Table } from "./ui";
 import { Choose, Hub, Leaders, Calendar, Bracket } from "./Tournament";
+import { Rooms } from "./Room";
 import { MatchView } from "./Match";
 import { SquadView } from "./Squad";
 
@@ -169,7 +172,7 @@ function App() {
             )}
             {playing && g.live && page !== "match" && (
               <button className="link" onClick={() => go("match")}>
-                {g.live.minute}′ В матч
+                {clock(g.live)} В матч
               </button>
             )}
             {home && (
@@ -223,6 +226,14 @@ function App() {
             >
               <FastForward />
               Быстрая симуляция
+              <ChevronRight />
+            </button>
+            <button
+              className="secondary"
+              onClick={() => (location.hash = "friends")}
+            >
+              <Users />
+              Играть с друзьями
               <ChevronRight />
             </button>
           </div>
@@ -393,8 +404,19 @@ function App() {
   );
 }
 const root = createRoot(document.getElementById("root")!);
+window.addEventListener("hashchange", () => location.reload());
 init()
-  .then(() => root.render(<App />))
+  .then(() =>
+    root.render(
+      location.hash === "#friends" ||
+        location.hash.startsWith("#room=") ||
+        !["localhost", "127.0.0.1"].includes(location.hostname) ? (
+        <Rooms />
+      ) : (
+        <App />
+      ),
+    ),
+  )
   .catch(() =>
     root.render(
       <div className="pad">

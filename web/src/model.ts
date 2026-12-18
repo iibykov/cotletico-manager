@@ -20,7 +20,10 @@ export type Catalog = {
   formations: string[];
   stadiums: { name: string; city: string; image_path: string }[];
 };
+export type Talk = "trust" | "focus" | "push";
+export type Weather = { kind: "wind" | "hot" | "rain" | "clear"; temp: number };
 export type Fixture = {
+  weather?: Weather;
   teams: string[];
   number: number;
   stage: string;
@@ -30,16 +33,29 @@ export type Fixture = {
   stadium: number;
 };
 export type Moment = {
+  added?: number;
+  minutes?: number;
+  plan?: string;
+  x?: number;
+  y?: number;
+  xg?: number;
   minute: number;
   side: number;
   kind: string;
   player: number | null;
   other: number | null;
   reason?: "foul" | "offside";
-  context?: "keeper" | "play" | "penalty" | "corner";
+  context?: "free" | "keeper" | "play" | "penalty" | "corner";
 };
 export type Match = Fixture & {
   commentaryKey?: number;
+  added?: number;
+  halftime?: boolean;
+  period?: number;
+  chemistry?: number[];
+  spirit?: number[];
+  talks?: Talk[];
+  touches?: [number, number, number][];
   minute: number;
   score: number[];
   pens: number[] | null;
@@ -50,6 +66,9 @@ export type Match = Fixture & {
   winner: string | null;
 };
 export type Squad = {
+  morale: number;
+  previous: number[];
+  talk: Talk;
   formation: string;
   xi: (number | null)[];
   energy: number[];
@@ -186,4 +205,14 @@ export function expectation(t: string) {
       : n < 16
         ? "Выйти в четвертьфинал"
         : "Выйти из группы";
+}
+
+export const clock = (e: { minute: number; added?: number }) =>
+  e.minute + (e.added ? "+" + e.added : "") + "′";
+export function playerName(m: Match, e: Moment) {
+  return e.player === null
+    ? ""
+    : db.teams[m.teams[e.kind === "own" ? 1 - e.side : e.side]].players[
+        e.player
+      ].short;
 }

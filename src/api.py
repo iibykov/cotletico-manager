@@ -15,6 +15,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from src.coaching import TALKS, init_match, prepare, speech
+from src.rooms import Lineup, mount
 from src.schedule import STADIUMS, tables
 from src.squads import CATALOG, DATA, FORMATIONS, GROUPS, assign, auto, choose
 from src.tournament import awards, finish, new, play, seek, start
@@ -41,6 +43,9 @@ def load(db, id):
     game = json.loads(zlib.decompress(row["state"]))
     # Repair legacy selections in memory only. Completed match records stay intact.
     if not game["champion"]:
+        prepare(game)
+        if game["live"]:
+            init_match(game["live"], [game["states"][t] for t in game["live"]["teams"]])
         for team, squad in game["states"].items():
             assign(team, squad)
     return row["rev"], game
@@ -85,18 +90,10 @@ class Create(BaseModel):
     seed: int | None = Field(None, ge=0, le=2**31 - 1)
 
 
-class Lineup(BaseModel):
-    formation: str
-    xi: list[int | None]
-    tactic: dict[str, int]
-    captain: int
-    penalty: int
-    setpiece: int
-
-
 class Decision(BaseModel):
     rev: int
-    action: Literal["start", "tick", "skip", "finish", "lineup", "auto"]
+    talk: str = "trust"
+    action: Literal["talk", "start", "tick", "skip", "finish", "lineup", "auto"]
     steps: int = Field(1, ge=1, le=15)
     lineup: Lineup | None = None
 
@@ -145,14 +142,28 @@ def decide(id: int, d: Decision):
         team = g["team"]
         s = g["states"][team]
         try:
-            if d.action == "start":
+            if d.action == "talk":
+                if d.talk not in TALKS or team not in (g["live"] or g["pending"][0])["teams"]:
+                    raise ValueError("Установка недоступна")
+                if g["live"]:
+                    speech(g["live"], g["live"]["teams"].index(team), d.talk)
+                    g["live"]["halftime"] = False
+                else:
+                    s["talk"] = d.talk
+            elif d.action == "start":
                 start(g)
             elif d.action == "finish":
                 finish(g)
             elif d.action in ("tick", "skip"):
                 if d.action == "tick" and not g["live"]:
                     raise ValueError("Матч не начался")
-                if play(g, d.steps if d.action == "tick" else 120):
+                if d.action == "tick" and g["live"]["halftime"]:
+                    raise ValueError("Дайте установку на второй тайм")
+                if play(
+                    g,
+                    d.steps if d.action == "tick" else 160,
+                    stop_at_half=d.action == "tick" and team in g["live"]["teams"],
+                ):
                     seek(g)
             elif d.action == "auto" and not g["live"] and team in g["pending"][0]["teams"]:
                 auto(team, s)
@@ -183,6 +194,7 @@ def decide(id: int, d: Decision):
 
 for folder in ("flags", "stadiums"):
     app.mount("/" + folder, StaticFiles(directory=DATA / folder))
-dist = DATA.parent / "web" / "dist"
+dist = Path(os.environ.get("COTLETICO_UI", DATA.parent / "web" / "dist"))
+mount(app, catalog, dist)
 if dist.exists():
     app.mount("/", StaticFiles(directory=dist, html=True))

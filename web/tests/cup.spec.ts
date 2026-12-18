@@ -6,7 +6,7 @@ function button(page: Page, name: string) {
 async function career(page: Page) {
   await page.goto("/");
   await button(page, "Настройки").click();
-  await page.getByPlaceholder("Случайный").fill("25");
+  await page.getByPlaceholder("Случайный").fill("11");
   await button(page, "Готово").click();
   await button(page, "Новая игра").click();
   await button(page, "Возглавить сборную").click();
@@ -100,7 +100,7 @@ test("VAR temporarily holds the score and displays the referee decision", async 
 }) => {
   await page.goto("/");
   await button(page, "Настройки").click();
-  await page.getByPlaceholder("Случайный").fill("25");
+  await page.getByPlaceholder("Случайный").fill("37");
   await page.getByLabel("Скорость трансляции").selectOption("8");
   await button(page, "Готово").click();
   await button(page, "Новая игра").click();
@@ -116,5 +116,86 @@ test("VAR temporarily holds the score and displays the referee decision", async 
     .allTextContents();
   expect(possession.map((s) => parseInt(s)).reduce((a, b) => a + b)).toBe(100);
   await expect(page.locator(".confirmed")).toBeVisible();
-  await expect(page.locator(".scoreboard h1")).toHaveText("0 : 1");
+  await expect(page.locator(".scoreboard h1")).toHaveText("1 : 0");
+});
+
+test("friends share the same broadcast, pause and report", async ({
+  page,
+  browser,
+}) => {
+  const friend = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    locale: "ru-RU",
+  });
+  try {
+    await page.goto("/");
+    await button(page, "Играть с друзьями").click();
+    await button(page, "Создать комнату").click();
+    const link = await page.getByLabel("Ссылка для друзей").inputValue();
+    await friend.goto(link);
+    await button(friend, "Присоединиться").click();
+    await button(page, "Начать турнир").click();
+    await button(page, "Состав и тактика").click();
+    await button(page, "Применить").click();
+    await button(page, "Зажечь команду").click();
+    await button(page, "Готов к матчу").click();
+    await button(friend, "Готов к матчу").click();
+    await expect(page.locator(".scoreboard")).toContainText("В игре");
+    await button(friend, "Пауза").click();
+    await expect(page.locator(".scoreboard")).toContainText("Пауза");
+    await friend.reload();
+    await expect(friend.locator(".scoreboard")).toHaveText(
+      (await page.locator(".scoreboard").textContent()) || "",
+    );
+    await button(friend, "Продолжить").click();
+    await button(page, "Продолжить").click();
+    await expect(page.getByText("Разговор в раздевалке")).toBeVisible({
+      timeout: 17000,
+    });
+    await button(page, "До свистка").click();
+    await expect(friend.getByText("За симуляцию · Катар")).toBeVisible();
+    await button(friend, "До свистка").click();
+    await page.locator(".fixture").first().click();
+    await friend.locator(".fixture").first().click();
+    await expect(page.locator(".scoreboard")).toContainText("Матч завершён");
+    await expect(friend.locator(".scoreboard h1")).toHaveText(
+      await page.locator(".scoreboard h1").innerText(),
+    );
+    expect(
+      await friend.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(390);
+    page.once("dialog", (dialog) => dialog.accept());
+    await button(page, "Закрыть комнату").click();
+    await expect(friend.locator("h1")).toHaveText("Комната закрыта");
+  } finally {
+    await friend.close();
+  }
+});
+
+test("team talk, sound and interactive shot replay", async ({ page }) => {
+  await career(page);
+  await button(page, "Сосредоточиться").click();
+  await expect(button(page, "Сосредоточиться")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await button(page, "Настройки").click();
+  await page.getByLabel("Скорость трансляции").selectOption("8");
+  await button(page, "Готово").click();
+  await button(page, "Играть матч").click();
+  await button(page, "Звук стадиона").click();
+  await expect(page.getByLabel("Громкость")).toBeVisible();
+  await expect(button(page, "Начать второй тайм")).toBeVisible({
+    timeout: 18000,
+  });
+  await expect(page.locator(".feed")).toContainText("45+");
+  await button(page, "Зажечь команду").click();
+  await button(page, "Начать второй тайм").click();
+  await button(page, "До свистка").click();
+  await button(page, "Удары").click();
+  await page.locator(".shotdot").first().click();
+  await expect(page.getByLabel("Выбрать момент")).toBeVisible();
+  await button(page, "Повторить").click();
+  await button(page, "Тепловая карта").click();
+  await expect(page.locator('circle[fill="url(#warm)"]').first()).toBeVisible();
 });

@@ -2,6 +2,7 @@
 
 from collections import Counter
 
+from src.coaching import adjust_mood, init_match, prepare, recover_mood
 from src.match import kickoff
 from src.match_event_generator import advance
 from src.schedule import fixtures, playoff
@@ -20,9 +21,14 @@ def new(team, seed):
         pending=fixtures(),
         champion=None,
     )
+    prepare(g)
     if team:
         seek(g)
     return g
+
+
+def managers(g):
+    return g.get("managers") or ([g["team"]] if g["team"] else [])
 
 
 def start(g):
@@ -32,9 +38,12 @@ def start(g):
     m = kickoff(f, g["seed"] * 100 + f["number"])
     for i, t in enumerate(m["teams"]):
         s = g["states"][t]
-        if t != g["team"]:
+        if t not in managers(g):
             auto(t, s)
+            s["tactic"] = dict.fromkeys(s["tactic"], 0)
         m["used"][i] = s["xi"][:]
+    init_match(m, [g["states"][t] for t in m["teams"]])
+    adjust_mood(m)
     g["live"] = m
 
 
@@ -65,20 +74,22 @@ def recover(s, m, i, team):
         auto(team, s)
 
 
-def play(g, steps=120):
+def play(g, steps=160, stop_at_half=False):
     if not g["live"]:
         start(g)
     m = g["live"]
-    if not advance(m, g["states"], g["team"], steps):
+    if not advance(m, g["states"], managers(g), steps, stop_at_half):
         return False
     for i, t in enumerate(m["teams"]):
         recover(g["states"][t], m, i, t)
+        recover_mood(g["states"][t], m, i)
     for k in ("seed", "lines", "phase", "owner", "booked", "hurt", "sent", "out"):
         m.pop(k, None)
     g["results"].append(m)
     g["live"] = None
     if not g["pending"]:
         g["pending"] = playoff(g)
+        prepare(g)
         if not g["pending"]:
             g["champion"] = m["winner"]
     return True
@@ -88,7 +99,7 @@ def seek(g):
     """Stop before the manager's next game, or before the final for spectators."""
     while (
         g["pending"]
-        and g["team"] not in g["pending"][0]["teams"]
+        and not set(managers(g)).intersection(g["pending"][0]["teams"])
         and g["pending"][0]["number"] != 64
     ):
         play(g)

@@ -2,7 +2,8 @@ import { db, type Match, type Moment } from "./model";
 
 // Cycle through each type of call without changing a replay on every render.
 export function describe(m: Match, e: Moment, index: number) {
-  const roster = db.teams[m.teams[e.side]].players;
+  const roster =
+    db.teams[m.teams[e.kind === "own" ? 1 - e.side : e.side]].players;
   const p = e.player === null ? undefined : roster[e.player];
   const other = e.other === null ? undefined : roster[e.other];
   const who = p?.short ?? "";
@@ -17,7 +18,34 @@ export function describe(m: Match, e: Moment, index: number) {
     e.context === "penalty" ||
     (!e.context && index > 0 && m.events[index - 1].kind === "penalty");
   switch (e.kind) {
+    case "added":
+      return "Компенсированное время · +" + e.minutes + " мин.";
+    case "switch":
+      return "Команды меняются воротами. Ещё 15 минут до возможной серии пенальти.";
+    case "own":
+      return pick(
+        `Автогол! ${subject} прерывает прострел и срезает мяч в свои ворота.`,
+        `Рикошет! Последним мяча коснулся ${who}. Судья фиксирует автогол.`,
+      );
+    case "free":
+      return `Опасный штрафной! ${subject} ставит мяч, вратарь выстраивает стенку.`;
+    case "plan":
+      return (
+        {
+          chase: "Тренер поднимает линию обороны и требует играть быстрее.",
+          protect: "Тренер просит беречь мяч и отойти ближе к своим воротам.",
+          compact:
+            "Команда перестраивается после удаления. Линии становятся плотнее.",
+          counter:
+            "Соперник прессингует. Тренер просит выходить из обороны длинным пасом.",
+          rest: "Тренер снижает темп и даёт игрокам перевести дух.",
+          balance: "Тренер возвращает команду к сбалансированной игре.",
+        } as Record<string, string>
+      )[e.plan!];
     case "goal": {
+      if (e.context === "free")
+        return `Гол со штрафного! ${subject} обводит стенку и попадает в угол.`;
+
       if (penalty)
         return pick(
           `Гол с пенальти! ${subject} развёл мяч и вратаря по разным углам.`,
@@ -96,6 +124,8 @@ export function describe(m: Match, e: Moment, index: number) {
         `${subject} перебрасывает вратаря. Защитник успевает подстраховать на самой ленточке!`,
       );
     case "save":
+      if (e.context === "free")
+        return `Вратарь достаёт мяч из угла! Со штрафного бил ${who}.`;
       if (penalty)
         return `Вратарь угадал угол! ${subject} не реализует пенальти.`;
       if (e.context === "keeper")
@@ -113,6 +143,8 @@ export function describe(m: Match, e: Moment, index: number) {
         `Удар в створ сквозь ноги защитников! Бил ${who}, вратарь выручил.`,
       );
     case "wide":
+      if (e.context === "free")
+        return `${subject} обвёл стенку, но мяч прошёл рядом со штангой.`;
       if (penalty)
         return `Не забил! ${subject} с пенальти отправил мяч мимо ворот.`;
       if (e.context === "keeper")

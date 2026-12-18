@@ -1,0 +1,189 @@
+import pytest
+from fastapi.testclient import TestClient
+
+from src import api, rooms
+from src.coaching import coach, cohesion
+from src.tournament import finish, new, play, start
+
+
+def test_coaching():
+    g = new("Qatar", 2)
+    start(g)
+    m = g["live"]
+    sides = [g["states"][t] for t in m["teams"]]
+    home, away = sides
+    assert cohesion(home) == 60
+    home["previous"] = home["xi"][:]
+    assert cohesion(home) == 95
+    home["previous"].pop()
+    assert cohesion(home) == 90
+    m["minute"] = 80
+    m["score"] = [1, 0]
+    assert coach(m, 1, sides) == "chase"
+    assert away["tactic"]["style"] == 1
+    m["score"] = [1, 2]
+    assert coach(m, 1, sides) == "protect"
+    assert away["tactic"]["style"] == -1
+    m["score"] = [1, 1]
+    home["tactic"]["press"] = 1
+    assert coach(m, 1, sides) == "counter"
+    assert away["tactic"]["passing"] == 1
+
+
+def test_fatigue_and_morale():
+    def energy(weather, talk):
+        g = new("Qatar", 2)
+        g["pending"][0]["weather"]["kind"] = weather
+        s = g["states"]["Qatar"]
+        s["talk"] = talk
+        play(g, 10)
+        value = s["energy"][s["xi"][0]]
+        play(g)
+        m = g["results"][0]
+        assert s["previous"] == m["starting"][0]
+        assert s["morale"] == (72 if m["winner"] == "Qatar" else 59 if m["winner"] else 65)
+        return value
+
+    normal = energy("clear", "trust")
+    assert energy("hot", "trust") < normal
+    assert energy("clear", "push") < normal
+
+
+def test_pitch_matches_ledger():
+    g = new(None, 1)
+    finish(g)
+    kinds = set()
+    for m in g["results"]:
+        for side, x, y in m["touches"]:
+            assert side in (0, 1) and 0 <= x <= 105 and 0 <= y <= 68
+        for side in (0, 1):
+            shots = [e for e in m["events"] if e["side"] == side and "xg" in e]
+            assert len(shots) == m["stats"][side]["shots"]
+            assert sum(e["xg"] for e in shots) == pytest.approx(m["stats"][side]["xg"])
+            assert all([side, e["x"], e["y"]] in m["touches"] for e in shots)
+        for i, e in enumerate(m["events"]):
+            kinds.add(e["kind"])
+            if e["kind"] == "own":
+                assert e["player"] in m["used"][1 - e["side"]] and "xg" not in e
+            if e["kind"] == "free":
+                shot = m["events"][i + 1]
+                assert shot["context"] == "free" and e["player"] == shot["player"]
+            if e["kind"] == "added":
+                assert any(
+                    f["minute"] == e["minute"] and f["added"] == e["minutes"] for f in m["events"]
+                )
+    assert {"own", "free", "plan", "added"} <= kinds
+
+
+def test_halftime_survives_reload(tmp_path, monkeypatch):
+    monkeypatch.setattr(api, "DB", tmp_path / "solo.sqlite")
+    c = TestClient(api.app)
+    c.post("/api/games", json={"team": "Qatar", "seed": 1})
+    path = "/api/games/1"
+
+    def move(action, status=200, **extra):
+        rev = c.get(path).json()["rev"]
+        r = c.post(path, json=dict(action=action, rev=rev, **extra))
+        assert r.status_code == status
+        return r.json()
+
+    move("talk", talk="focus")
+    assert move("start")["live"]["talks"][0] == "focus"
+    move("talk", 422, talk="push")
+    for _ in range(4):
+        move("tick", steps=15)
+    half = c.get(path).json()["live"]
+    assert half["halftime"] and half["minute"] == 45 and half["added"] > 0
+    move("tick", 422)
+    move("talk", talk="push")
+    after = move("tick")["live"]
+    assert after["minute"] == 46 and after["talks"][0] == "push" and not after["added"]
+    assert move("skip")["results"][0]["events"][-1]["kind"] == "end"
+
+
+@pytest.fixture
+def client(monkeypatch, tmp_path):
+    monkeypatch.setattr(api, "DB", tmp_path / "isolated.sqlite")
+    monkeypatch.setattr(rooms, "rooms", {})
+    yield TestClient(api.app)
+    rooms.rooms.clear()
+    rooms.cleanup()
+    assert not api.DB.exists()
+
+
+def test_shared_tournament(client):
+    host = client.post("/api/host", json={"team": "Qatar"}).json()
+    code, owner = host["code"], host["token"]
+    room = rooms.rooms[code]
+
+    def move(token, action, status=200, **args):
+        data = dict(action=action, token=token, epoch=room.epoch, code=code)
+        r = client.post("/api/room", json={**data, **args})
+        assert r.status_code == status, r.text[:200]
+        return r.json()
+
+    move("", "poll", 403)
+    move(owner, "begin", 409)
+    move("", "join", 409, team="Qatar")
+    guest = move("", "join", team="Ecuador")["token"]
+    move(guest, "begin", 409)
+    move(guest, "close", 409)
+    prepare = move(owner, "begin")
+    assert "seed" not in prepare["game"]
+    move("", "join", 409, team="Brazil")
+    move(guest, "ready", 409, epoch=1)
+    move(owner, "lineup", lineup=prepare["game"]["squad"])
+    assert move(owner, "ready", talk="push")["mode"] == "prepare"
+    assert move(guest, "ready", talk="focus")["mode"] == "live"
+    assert room.game["live"]["talks"] == ["push", "focus"]
+    assert move(owner, "pause")["mode"] == "paused"
+    move(owner, "ready")
+    move(guest, "ready")
+    room.clock -= 30
+    half = move(guest, "poll")
+    assert half["mode"] == "interval" and "seed" not in half["game"]["live"]
+    assert move(owner, "poll", seen=half["rev"]) == {"same": True}
+    assert move(owner, "ready", talk="focus")["mode"] == "interval"
+    assert move(guest, "ready", talk="push")["mode"] == "live"
+    assert room.game["live"]["talks"] == ["focus", "push"]
+    assert move(owner, "skip")["mode"] == "live"
+    move(guest, "skip")
+    tokens = {"Qatar": owner, "Ecuador": guest}
+    for _ in range(17):
+        if room.mode == "done":
+            break
+        for t in room.actors():
+            move(tokens[t], "skip")
+    assert room.mode == "done"
+    final = move(owner, "poll")["game"]
+    assert len(final["results"]) == 64
+    assert final["results"] == move(guest, "poll")["game"]["results"]
+    move(owner, "close")
+    move(guest, "poll", 404)
+
+
+def test_lan_routes_are_separate(client, monkeypatch):
+    def share(guest):
+        nonlocal other
+        other = TestClient(guest)
+        return "http://testserver"
+
+    other = None
+    monkeypatch.setattr(rooms, "share", share)
+    local = client.post("/api/host", json={"team": "Brazil"}).json()
+    shared = client.post("/api/host", json={"team": "Qatar", "lan": True}).json()
+    assert other.get("/api/catalog").is_success
+    assert other.get("/api/games").status_code == 404
+    assert not other.post("/api/host", json={"team": "England"}).is_success
+    join = dict(action="join", team="Ecuador")
+    assert other.post("/api/room", json=dict(join, code=local["code"])).status_code == 404
+    code = shared["code"]
+    player = other.post("/api/room", json=dict(join, code=code)).json()
+    assert player["team"] == "Ecuador"
+    request = dict(code=code, token=shared["token"], epoch=1, action="remove", team="Ecuador")
+    assert client.post("/api/room", json=request).is_success
+    poll = dict(code=code, token=player["token"], action="poll")
+    assert other.post("/api/room", json=poll).status_code == 403
+    rooms.rooms[code].last -= 7300
+    rooms.cleanup()
+    assert code not in rooms.rooms

@@ -37,14 +37,22 @@ def test_full_cup(seed):
     }
     for m in games:
         for i in [0, 1]:
-            assert m["score"][i] == sum(e["kind"] == "goal" and e["side"] == i for e in m["events"])
-            assert m["score"][i] <= m["stats"][i]["onTarget"] <= m["stats"][i]["shots"]
+            assert m["score"][i] == sum(
+                e["kind"] in ("goal", "own") and e["side"] == i for e in m["events"]
+            )
+            assert (
+                sum(e["kind"] == "goal" and e["side"] == i for e in m["events"])
+                <= m["stats"][i]["onTarget"]
+                <= m["stats"][i]["shots"]
+            )
         if m["pens"]:
             assert m["minute"] == 120 and m["score"][0] == m["score"][1]
             assert m["pens"][0] != m["pens"][1]
     result = awards(g)
     assert len(result["best"]) == 11
-    assert sum(r["goals"] for r in result["ranking"]) == sum(sum(m["score"]) for m in games)
+    assert sum(r["goals"] for r in result["ranking"]) == sum(
+        e["kind"] == "goal" for m in games for e in m["events"]
+    )
 
 
 def test_playback_reproducible_after_reload():

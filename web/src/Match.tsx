@@ -1,4 +1,8 @@
-import { useEffect, useState } from "react";
+import { Pitch } from "./Pitch";
+import { Conditions, Talks } from "./Coaching";
+import { StadiumAudio } from "./sound";
+import { Volume2, VolumeX } from "lucide-react";
+import { useEffect, useState, useRef } from "react";
 import {
   ArrowRight,
   Pause,
@@ -13,6 +17,9 @@ import {
 import {
   type Controls,
   type Moment,
+  type Talk,
+  clock,
+  playerName,
   type Match,
   db,
   name,
@@ -22,15 +29,17 @@ import { Flag } from "./ui";
 import { describe } from "./commentary";
 
 function commentary(m: Match, e: Moment, index: number) {
-  const t = m.teams[e.side];
+  const t = m.teams[e.kind === "own" ? 1 - e.side : e.side];
   return (
     <div className={"moment " + e.kind}>
-      <b>{e.minute}′</b>
+      <b>{clock(e)}</b>
       <div>
-        {!["half", "end", "extra"].includes(e.kind) && <small>{name(t)}</small>}
+        {!["half", "end", "extra", "switch", "added"].includes(e.kind) && (
+          <small>{name(t)}</small>
+        )}
         {describe(m, e, index)}
       </div>
-      {e.kind === "goal" && <Goal />}
+      {["goal", "own"].includes(e.kind) && <Goal />}
       {e.kind === "var" && <MonitorPlay />}
       {["coach", "bench"].includes(e.kind) && <MessageSquareWarning />}
     </div>
@@ -48,7 +57,11 @@ export function MatchView({
   setSpeed,
   autoplay,
   settings,
+  room,
+  paused,
 }: {
+  paused?: boolean;
+  room?: React.ReactNode;
   settings: boolean;
   replay?: Match;
   speed: number;
@@ -59,13 +72,39 @@ export function MatchView({
   // Delay only the broadcast. The saved match already contains the referee's decision.
   const [review, setReview] = useState<Match>();
   const m = review || replay || g.live!;
+  const [talk, setTalk] = useState<Talk>("trust");
+  const [sound, setSound] = useState(false);
+  const [volume, setVolume] = useState(48);
+  const audio = useRef<StadiumAudio | null>(null);
+  const before = useRef(m.events.length);
+  useEffect(() => {
+    if (audio.current && m.events.length > before.current)
+      audio.current.react(m.events.slice(before.current).map((e) => e.kind));
+    before.current = m.events.length;
+  }, [m.events.length]);
+  useEffect(() => () => audio.current?.close(), []);
+  const switchSound = () => {
+    if (audio.current) {
+      audio.current.close();
+      audio.current = null;
+      setSound(false);
+    } else {
+      audio.current = new StadiumAudio();
+      audio.current.volume(volume);
+      audio.current.whistle(0);
+      setSound(true);
+    }
+  };
+  const own = m.teams.includes(g.team);
+
   useEffect(() => {
     if (!review || settings) return;
     const timeout = setTimeout(() => setReview(undefined), 2200);
     return () => clearTimeout(timeout);
   }, [review, settings]);
   useEffect(() => {
-    if (!running || replay || busy || settings || review) return;
+    if (room || m.halftime || !running || replay || busy || settings || review)
+      return;
     const timer = setTimeout(
       async () => {
         const v = await send("tick", { steps: speed === 8 ? 4 : 1 });
@@ -80,8 +119,15 @@ export function MatchView({
           if (index >= 0) {
             const events = v.live.events.slice(0, index + 1);
             const score = [0, 0];
-            for (const e of events) if (e.kind === "goal") score[e.side]++;
-            setReview({ ...m, minute: events[index].minute, events, score });
+            for (const e of events)
+              if (["goal", "own"].includes(e.kind)) score[e.side]++;
+            setReview({
+              ...m,
+              minute: events[index].minute,
+              added: events[index].added,
+              events,
+              score,
+            });
           }
         }
         if (
@@ -92,13 +138,31 @@ export function MatchView({
           run(false);
         if (!v.live) {
           run(false);
-          open(v.results.find((x) => x.number === m.number)!);
+          const report = v.results.find((x) => x.number === m.number)!;
+          if (audio.current) {
+            const finalAudio = audio.current;
+            audio.current = null;
+            finalAudio.react(
+              report.events.slice(m.events.length).map((e) => e.kind),
+            );
+            window.setTimeout(() => finalAudio.close(), 1300);
+          }
+          open(report);
         }
       },
-      speed === 8 ? 440 : 900 / speed,
+      Math.max(
+        speed === 8 ? 440 : 900 / speed,
+        m.events.at(-1)?.minute === m.minute &&
+          m.events.at(-1)?.added === m.added &&
+          ["own", "goal", "woodwork", "clearance"].includes(
+            m.events.at(-1)?.kind || "",
+          )
+          ? 3100
+          : 0,
+      ),
     );
     return () => clearTimeout(timer);
-  }, [running, replay, busy, speed, g.rev, settings, review]);
+  }, [running, replay, busy, speed, g.rev, settings, review, room, m.halftime]);
   const labels = {
     possession: "Владение",
     shots: "Удары",
@@ -121,7 +185,33 @@ export function MatchView({
         }}
       >
         <div className="meta">
-          {m.stage} · {date(m)} · {db.stadiums[m.stadium].name}
+          {m.stage} · {date(m)} · {db.stadiums[m.stadium].name}{" "}
+          <Conditions w={m.weather} />
+          {!replay && (
+            <div className="stadiumsound">
+              <button
+                className="link"
+                onClick={switchSound}
+                aria-label="Звук стадиона"
+                aria-pressed={sound}
+              >
+                {sound ? <Volume2 /> : <VolumeX />}Трибуны
+              </button>
+              {sound && (
+                <input
+                  aria-label="Громкость"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value={volume}
+                  onChange={(ev) => {
+                    setVolume(+ev.target.value);
+                    audio.current?.volume(+ev.target.value);
+                  }}
+                />
+              )}
+            </div>
+          )}
         </div>
         <div className="scoreboard">
           {m.teams.map((t) => (
@@ -134,7 +224,11 @@ export function MatchView({
             <div className="eyebrow">
               {replay
                 ? "Матч завершён"
-                : (running ? "В игре" : "Пауза") + " · " + m.minute + "′"}
+                : m.halftime
+                  ? "Перерыв"
+                  : (running || (room && !paused) ? "В игре" : "Пауза") +
+                    " · " +
+                    clock(m)}
             </div>
             <h1>{m.score.join(" : ")}</h1>
             {m.pens && <strong>пен. {m.pens.join(" : ")}</strong>}
@@ -144,10 +238,12 @@ export function MatchView({
           {m.teams.map((t, i) => (
             <div key={t}>
               {m.events
-                .filter((e) => e.side === i && e.kind === "goal")
+                .filter((e) => e.side === i && ["goal", "own"].includes(e.kind))
                 .map(
                   (e) =>
-                    db.teams[t].players[e.player!].short + " " + e.minute + "′",
+                    playerName(m, e) +
+                    (e.kind === "own" ? " (авт.) " : " ") +
+                    clock(e),
                 )
                 .join(" · ")}
             </div>
@@ -176,6 +272,27 @@ export function MatchView({
               {g.champion ? "Итоги турнира" : "К обзору"}
               <ArrowRight />
             </button>
+          ) : room ? (
+            room
+          ) : m.halftime && own ? (
+            <div className="interval">
+              <h3>Разговор в раздевалке</h3>
+              <Talks choice={talk} onChoose={setTalk} busy={busy} />
+              <div className="actions">
+                <button className="secondary" onClick={() => go("squad")}>
+                  Замены и тактика
+                </button>
+                <button
+                  className="primary"
+                  disabled={busy}
+                  onClick={async () => {
+                    if (await send("talk", { talk })) run(true);
+                  }}
+                >
+                  Начать второй тайм <Play />
+                </button>
+              </div>
+            </div>
           ) : (
             <>
               <button className="primary" onClick={() => run(!running)}>
@@ -226,6 +343,8 @@ export function MatchView({
         </div>
       </div>
       <div className="cols matchcols">
+        <Pitch m={m} />
+
         <section className="panel pad">
           <h3>Трансляция</h3>
           <div className="feed">
@@ -241,6 +360,16 @@ export function MatchView({
         </section>
         <section className="panel pad">
           <h3>Статистика</h3>
+          {m.spirit && (
+            <div className="between mental">
+              <b>{m.spirit[0]}</b>Уверенность<b>{m.spirit[1]}</b>
+            </div>
+          )}
+          {m.chemistry && (
+            <div className="between mental">
+              <b>{m.chemistry[0]}</b>Сыгранность<b>{m.chemistry[1]}</b>
+            </div>
+          )}
           {Object.entries(labels).map(([k, label]) => {
             const [a, b] = m.stats.map((s) => s[k]);
             const percent = Math.round((100 * a) / (a + b || 1));

@@ -31,7 +31,7 @@ export function SquadView({ g, go, send, busy }: Controls) {
   const subs =
     (g.live?.subs[side] || 0) +
     s.xi.filter((id) => !g.squad.xi.includes(id)).length;
-  const limit = (g.live?.minute || 0) >= 90 ? 6 : 5;
+  const limit = (g.live?.period || 0) >= 2 ? 6 : 5;
   const enabled = (p: number) => !s.ban[p] && !s.injury[p] && !out.includes(p);
   const counts = [1, ...s.formation.split("-").map(Number)];
   function eligible(role: (typeof roles)[number], id: number, xi: Squad["xi"]) {
@@ -306,7 +306,7 @@ export function SquadView({ g, go, send, busy }: Controls) {
           {tab === 2 &&
             roles.map((k, i) => (
               <label className="slider block" key={k}>
-                <h4>{["Капитан", "Пенальти", "Угловые"][i]}</h4>
+                <h4>{["Капитан", "Пенальти", "Угловые и штрафные"][i]}</h4>
                 <select
                   value={s[k]}
                   onChange={(e) => set({ ...s, [k]: Number(e.target.value) })}
