@@ -1,0 +1,9414 @@
+{
+  "P-00052": {
+    "date": "2022-11-10",
+    "foot": "right",
+    "height": 180,
+    "position": "Centre-Back",
+    "value": 325000
+  },
+  "P-00232": {
+    "date": "2022-11-12",
+    "foot": "right",
+    "height": 189,
+    "position": "Goalkeeper",
+    "value": 4000000
+  },
+  "P-00244": {
+    "date": "2022-11-10",
+    "foot": "right",
+    "height": 183,
+    "position": "Defensive Midfield",
+    "value": 500000
+  },
+  "P-00465": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 177,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 9,
+      "goals": 1,
+      "minutes_played": 2894,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 14000000
+  },
+  "P-00549": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 186,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 9,
+      "goals": 44,
+      "minutes_played": 3988,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 45000000
+  },
+  "P-00652": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 187,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 3,
+      "goals": 1,
+      "minutes_played": 2264,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 25000000
+  },
+  "P-00809": {
+    "date": "2022-11-10",
+    "foot": "right",
+    "height": 181,
+    "position": "Left Winger",
+    "value": 2300000
+  },
+  "P-01077": {
+    "date": "2022-11-10",
+    "foot": "right",
+    "height": 168,
+    "position": "Right Winger",
+    "value": 225000
+  },
+  "P-01196": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 192,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 2,
+      "minutes_played": 3109,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 5500000
+  },
+  "P-01258": {
+    "date": "2022-11-10",
+    "foot": "left",
+    "height": 186,
+    "position": "Left-Back",
+    "value": 750000
+  },
+  "P-01416": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 170,
+    "position": "Left-Back",
+    "season": {
+      "assists": 9,
+      "goals": 3,
+      "minutes_played": 3747,
+      "red_cards": 0,
+      "yellow_cards": 14
+    },
+    "value": 5000000
+  },
+  "P-01792": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 195,
+    "position": "Goalkeeper",
+    "value": 1000000
+  },
+  "P-01925": {
+    "date": "2022-11-04",
+    "foot": "right",
+    "height": 188,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 0,
+      "goals": 4,
+      "minutes_played": 1573,
+      "red_cards": 1,
+      "yellow_cards": 5
+    },
+    "value": 6000000
+  },
+  "P-01930": {
+    "date": "2022-11-10",
+    "foot": "right",
+    "height": 180,
+    "position": "Centre-Forward",
+    "value": 2000000
+  },
+  "P-01945": {
+    "date": "2022-11-10",
+    "foot": "left",
+    "height": 175,
+    "position": "Centre-Forward",
+    "value": 2200000
+  },
+  "P-02030": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 186,
+    "position": "Centre-Back",
+    "value": 8000000
+  },
+  "P-02071": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 172,
+    "position": "Left Winger",
+    "value": 3500000
+  },
+  "P-02305": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 185,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 5,
+      "goals": 2,
+      "minutes_played": 3943,
+      "red_cards": 0,
+      "yellow_cards": 14
+    },
+    "value": 50000000
+  },
+  "P-02465": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 194,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 1,
+      "minutes_played": 2445,
+      "red_cards": 0,
+      "yellow_cards": 10
+    },
+    "value": 30000000
+  },
+  "P-02556": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 180,
+    "position": "Centre-Forward",
+    "value": 375000
+  },
+  "P-02759": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 185,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 2558,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 4500000
+  },
+  "P-02839": {
+    "date": "2022-11-15",
+    "foot": "right",
+    "height": 190,
+    "position": "Centre-Forward",
+    "value": 300000
+  },
+  "P-03265": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 185,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 3,
+      "minutes_played": 4113,
+      "red_cards": 0,
+      "yellow_cards": 10
+    },
+    "value": 28000000
+  },
+  "P-03367": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 187,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 4920,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 30000000
+  },
+  "P-03472": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 187,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 2,
+      "goals": 0,
+      "minutes_played": 793,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 200000
+  },
+  "P-03484": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 177,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 2,
+      "goals": 1,
+      "minutes_played": 1196,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 30000000
+  },
+  "P-03616": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 193,
+    "position": "Goalkeeper",
+    "value": 225000
+  },
+  "P-03945": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 186,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 2,
+      "goals": 1,
+      "minutes_played": 3497,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 50000000
+  },
+  "P-04137": {
+    "date": "2022-11-09",
+    "foot": "left",
+    "height": 179,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 7,
+      "goals": 8,
+      "minutes_played": 1368,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 30000000
+  },
+  "P-04157": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 189,
+    "position": "Goalkeeper",
+    "value": 1300000
+  },
+  "P-04237": {
+    "date": "2022-11-08",
+    "foot": "left",
+    "height": 169,
+    "position": "Left-Back",
+    "value": 4000000
+  },
+  "P-04541": {
+    "foot": "right",
+    "height": 185,
+    "position": "Left Winger"
+  },
+  "P-05164": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 183,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 6,
+      "goals": 5,
+      "minutes_played": 2889,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 45000000
+  },
+  "P-05174": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 182,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 5,
+      "goals": 9,
+      "minutes_played": 3566,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 100000000
+  },
+  "P-05216": {
+    "date": "2022-09-27",
+    "foot": "right",
+    "height": 187,
+    "position": "Centre-Forward",
+    "value": 2500000
+  },
+  "P-05265": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 186,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 3,
+      "goals": 5,
+      "minutes_played": 1890,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 3000000
+  },
+  "P-05289": {
+    "date": "2022-11-01",
+    "foot": "right",
+    "height": 187,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 3,
+      "minutes_played": 1437,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 15000000
+  },
+  "P-05304": {
+    "date": "2022-11-01",
+    "foot": "right",
+    "height": 173,
+    "position": "Left Winger",
+    "season": {
+      "assists": 10,
+      "goals": 22,
+      "minutes_played": 4491,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 20000000
+  },
+  "P-05318": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 180,
+    "position": "Right-Back",
+    "season": {
+      "assists": 10,
+      "goals": 4,
+      "minutes_played": 4414,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 70000000
+  },
+  "P-05559": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 172,
+    "position": "Left Winger",
+    "season": {
+      "assists": 3,
+      "goals": 7,
+      "minutes_played": 1146,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 10000000
+  },
+  "P-05864": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 175,
+    "position": "Left Winger",
+    "value": 800000
+  },
+  "P-05901": {
+    "date": "2022-11-09",
+    "foot": "left",
+    "height": 180,
+    "position": "Right Winger",
+    "season": {
+      "assists": 1,
+      "goals": 2,
+      "minutes_played": 883,
+      "red_cards": 1,
+      "yellow_cards": 3
+    },
+    "value": 35000000
+  },
+  "P-05917": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 186,
+    "position": "Centre-Back",
+    "value": 700000
+  },
+  "P-06076": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 196,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 3465,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 25000000
+  },
+  "P-06117": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 191,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 5,
+      "goals": 12,
+      "minutes_played": 1106,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 6000000
+  },
+  "P-06338": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 181,
+    "position": "Left Winger",
+    "season": {
+      "assists": 7,
+      "goals": 6,
+      "minutes_played": 3156,
+      "red_cards": 1,
+      "yellow_cards": 3
+    },
+    "value": 30000000
+  },
+  "P-06446": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 174,
+    "position": "Right Winger",
+    "season": {
+      "assists": 14,
+      "goals": 14,
+      "minutes_played": 3290,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 80000000
+  },
+  "P-06545": {
+    "foot": null,
+    "height": 184,
+    "position": "Centre-Back"
+  },
+  "P-06614": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 181,
+    "position": "Left Winger",
+    "season": {
+      "assists": 10,
+      "goals": 7,
+      "minutes_played": 2399,
+      "red_cards": 1,
+      "yellow_cards": 4
+    },
+    "value": 60000000
+  },
+  "P-06659": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 190,
+    "position": "Goalkeeper",
+    "value": 600000
+  },
+  "P-06750": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 185,
+    "position": "Defensive Midfield",
+    "value": 400000
+  },
+  "P-06789": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 173,
+    "position": "Right-Back",
+    "value": 2500000
+  },
+  "P-07089": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 192,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 2,
+      "minutes_played": 3766,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 50000000
+  },
+  "P-07137": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 189,
+    "position": "Attacking Midfield",
+    "value": 1500000
+  },
+  "P-07180": {
+    "date": "2022-10-27",
+    "foot": "left",
+    "height": 189,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 2,
+      "goals": 4,
+      "minutes_played": 759,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 6000000
+  },
+  "P-07233": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 173,
+    "position": "Right-Back",
+    "value": 950000
+  },
+  "P-07259": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 186,
+    "position": "Centre-Back",
+    "value": 600000
+  },
+  "P-07304": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 190,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1470,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 4500000
+  },
+  "P-07670": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 178,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 2,
+      "goals": 2,
+      "minutes_played": 2563,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 40000000
+  },
+  "P-07875": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 185,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 3,
+      "minutes_played": 2539,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 38000000
+  },
+  "P-08125": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 172,
+    "position": "Right-Back",
+    "value": 1700000
+  },
+  "P-08169": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 182,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 6,
+      "goals": 1,
+      "minutes_played": 3341,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 15000000
+  },
+  "P-08359": {
+    "date": "2022-11-04",
+    "foot": "right",
+    "height": 178,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 2328,
+      "red_cards": 0,
+      "yellow_cards": 11
+    },
+    "value": 600000
+  },
+  "P-08442": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 192,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 0,
+      "goals": 5,
+      "minutes_played": 1003,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 10000000
+  },
+  "P-08896": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 180,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 6,
+      "goals": 10,
+      "minutes_played": 3443,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 25000000
+  },
+  "P-09058": {
+    "date": "2022-10-31",
+    "foot": "right",
+    "height": 178,
+    "position": "Right-Back",
+    "value": 6000000
+  },
+  "P-09062": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 181,
+    "position": "Right-Back",
+    "season": {
+      "assists": 4,
+      "goals": 2,
+      "minutes_played": 1646,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 1000000
+  },
+  "P-09113": {
+    "date": "2022-11-09",
+    "foot": "both",
+    "height": 186,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 3,
+      "goals": 2,
+      "minutes_played": 909,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 12000000
+  },
+  "P-09292": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 173,
+    "position": "Right Midfield",
+    "season": {
+      "assists": 2,
+      "goals": 1,
+      "minutes_played": 1320,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 13000000
+  },
+  "P-09400": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 182,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 4,
+      "goals": 12,
+      "minutes_played": 2076,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 25000000
+  },
+  "P-09441": {
+    "date": "2022-10-31",
+    "foot": "right",
+    "height": 172,
+    "position": "Right-Back",
+    "season": {
+      "assists": 4,
+      "goals": 1,
+      "minutes_played": 1392,
+      "red_cards": 1,
+      "yellow_cards": 3
+    },
+    "value": 1000000
+  },
+  "P-09530": {
+    "date": "2022-11-01",
+    "foot": "both",
+    "height": 193,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 1605,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 6500000
+  },
+  "P-09569": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 179,
+    "position": "Central Midfield",
+    "value": 1200000
+  },
+  "P-09614": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 183,
+    "position": "Right-Back",
+    "season": {
+      "assists": 4,
+      "goals": 1,
+      "minutes_played": 2500,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 25000000
+  },
+  "P-09658": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 199,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 4680,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 60000000
+  },
+  "P-09867": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 184,
+    "position": "Left-Back",
+    "season": {
+      "assists": 10,
+      "goals": 6,
+      "minutes_played": 4175,
+      "red_cards": 1,
+      "yellow_cards": 11
+    },
+    "value": 55000000
+  },
+  "P-09877": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 182,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1945,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 3600000
+  },
+  "P-09889": {
+    "date": "2022-10-27",
+    "foot": "left",
+    "height": 173,
+    "position": "Left Winger",
+    "value": 1000000
+  },
+  "P-09991": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 181,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 1,
+      "minutes_played": 3474,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 7000000
+  },
+  "P-10014": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 190,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 2513,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 1700000
+  },
+  "P-10172": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 189,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 4,
+      "minutes_played": 2326,
+      "red_cards": 0,
+      "yellow_cards": 9
+    },
+    "value": 18000000
+  },
+  "P-10231": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 167,
+    "position": "Left Winger",
+    "season": {
+      "assists": 5,
+      "goals": 5,
+      "minutes_played": 2932,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 4000000
+  },
+  "P-10244": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 184,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1650,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 5000000
+  },
+  "P-10313": {
+    "date": "2022-11-04",
+    "foot": "right",
+    "height": 193,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 4050,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 5000000
+  },
+  "P-10326": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 182,
+    "position": "Right Winger",
+    "season": {
+      "assists": 13,
+      "goals": 14,
+      "minutes_played": 3733,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 14000000
+  },
+  "P-10357": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 173,
+    "position": "Left Winger",
+    "value": 900000
+  },
+  "P-10501": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 171,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 10,
+      "goals": 17,
+      "minutes_played": 3563,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 110000000
+  },
+  "P-10657": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 196,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 0,
+      "goals": 4,
+      "minutes_played": 748,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 4000000
+  },
+  "P-10712": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 187,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 3,
+      "goals": 3,
+      "minutes_played": 3392,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 75000000
+  },
+  "P-10739": {
+    "date": "2022-11-01",
+    "foot": "right",
+    "height": 178,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 5,
+      "goals": 3,
+      "minutes_played": 1819,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 35000000
+  },
+  "P-10740": {
+    "date": "2022-11-08",
+    "foot": "left",
+    "height": 172,
+    "position": "Left-Back",
+    "value": 200000
+  },
+  "P-10907": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 178,
+    "position": "Central Midfield",
+    "value": 700000
+  },
+  "P-11013": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 183,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 1,
+      "goals": 9,
+      "minutes_played": 1725,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 11000000
+  },
+  "P-11346": {
+    "date": "2022-11-14",
+    "foot": "both",
+    "height": 186,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 6,
+      "goals": 8,
+      "minutes_played": 2021,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 500000
+  },
+  "P-11495": {
+    "foot": "left",
+    "height": 168,
+    "position": "Right Winger"
+  },
+  "P-11588": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 182,
+    "position": "Right-Back",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1649,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 2000000
+  },
+  "P-11675": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 187,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 270,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 150000
+  },
+  "P-11718": {
+    "date": "2022-10-28",
+    "foot": "right",
+    "height": 191,
+    "position": "Centre-Back",
+    "value": 2500000
+  },
+  "P-11737": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 177,
+    "position": "Right Winger",
+    "season": {
+      "assists": 6,
+      "goals": 8,
+      "minutes_played": 2418,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 38000000
+  },
+  "P-11767": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 183,
+    "position": "Central Midfield",
+    "value": 200000
+  },
+  "P-11878": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 183,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 3,
+      "goals": 5,
+      "minutes_played": 4195,
+      "red_cards": 0,
+      "yellow_cards": 9
+    },
+    "value": 22000000
+  },
+  "P-11879": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 186,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 2,
+      "goals": 0,
+      "minutes_played": 2532,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 3000000
+  },
+  "P-11933": {
+    "date": "2022-11-03",
+    "foot": "both",
+    "height": 186,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 2,
+      "minutes_played": 2111,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 22000000
+  },
+  "P-12335": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 185,
+    "position": "Centre-Back",
+    "value": 1200000
+  },
+  "P-12381": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 186,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 2,
+      "goals": 15,
+      "minutes_played": 2337,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 10000000
+  },
+  "P-12635": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 180,
+    "position": "Right-Back",
+    "value": 6000000
+  },
+  "P-12810": {
+    "date": "2022-11-10",
+    "foot": "right",
+    "height": 185,
+    "position": "Centre-Back",
+    "value": 400000
+  },
+  "P-12913": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 163,
+    "position": "Right-Back",
+    "season": {
+      "assists": 2,
+      "goals": 0,
+      "minutes_played": 1642,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 15000000
+  },
+  "P-13162": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 195,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 3725,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 25000000
+  },
+  "P-13321": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 176,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1714,
+      "red_cards": 0,
+      "yellow_cards": 9
+    },
+    "value": 4000000
+  },
+  "P-13613": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 192,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 5,
+      "goals": 16,
+      "minutes_played": 2401,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 30000000
+  },
+  "P-13639": {
+    "foot": "right",
+    "height": 176,
+    "position": "Centre-Forward"
+  },
+  "P-13973": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 178,
+    "position": "Right Winger",
+    "season": {
+      "assists": 2,
+      "goals": 0,
+      "minutes_played": 594,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 5000000
+  },
+  "P-13975": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 185,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 5,
+      "goals": 18,
+      "minutes_played": 2457,
+      "red_cards": 0,
+      "yellow_cards": 9
+    },
+    "value": 10000000
+  },
+  "P-14026": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 193,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 433,
+      "red_cards": 1,
+      "yellow_cards": 0
+    },
+    "value": 1200000
+  },
+  "P-14060": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 188,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 3,
+      "minutes_played": 3315,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 40000000
+  },
+  "P-14151": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 175,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 2352,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 17000000
+  },
+  "P-14179": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 185,
+    "position": "Right Winger",
+    "value": 3000000
+  },
+  "P-14360": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 190,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 3,
+      "minutes_played": 3847,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 35000000
+  },
+  "P-14593": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 189,
+    "position": "Defensive Midfield",
+    "value": 3000000
+  },
+  "P-14758": {
+    "date": "2022-11-02",
+    "foot": "left",
+    "height": 170,
+    "position": "Right Winger",
+    "season": {
+      "assists": 29,
+      "goals": 20,
+      "minutes_played": 3844,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 50000000
+  },
+  "P-14872": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 179,
+    "position": "Right Winger",
+    "value": 250000
+  },
+  "P-14988": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 191,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 897,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 5000000
+  },
+  "P-15161": {
+    "date": "2022-11-10",
+    "foot": "right",
+    "height": 175,
+    "position": "Right-Back",
+    "value": 500000
+  },
+  "P-15197": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 185,
+    "position": "Centre-Forward",
+    "value": 20000000
+  },
+  "P-15282": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 188,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 2910,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 13000000
+  },
+  "P-15566": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 190,
+    "position": "Goalkeeper",
+    "value": 1200000
+  },
+  "P-15674": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 186,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 11,
+      "goals": 12,
+      "minutes_played": 4191,
+      "red_cards": 0,
+      "yellow_cards": 11
+    },
+    "value": 100000000
+  },
+  "P-15905": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 187,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 2,
+      "goals": 1,
+      "minutes_played": 2849,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 3000000
+  },
+  "P-16333": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 192,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 5,
+      "minutes_played": 4065,
+      "red_cards": 0,
+      "yellow_cards": 10
+    },
+    "value": 50000000
+  },
+  "P-16484": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 173,
+    "position": "Right-Back",
+    "season": {
+      "assists": 2,
+      "goals": 4,
+      "minutes_played": 2905,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 6500000
+  },
+  "P-16576": {
+    "foot": "right",
+    "height": 181,
+    "position": "Left Winger"
+  },
+  "P-16736": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 182,
+    "position": "Right-Back",
+    "season": {
+      "assists": 10,
+      "goals": 3,
+      "minutes_played": 4738,
+      "red_cards": 1,
+      "yellow_cards": 10
+    },
+    "value": 70000000
+  },
+  "P-17048": {
+    "date": "2022-11-10",
+    "foot": "right",
+    "height": 192,
+    "position": "Centre-Forward",
+    "value": 300000
+  },
+  "P-17099": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 185,
+    "position": "Right-Back",
+    "season": {
+      "assists": 3,
+      "goals": 3,
+      "minutes_played": 3527,
+      "red_cards": 0,
+      "yellow_cards": 9
+    },
+    "value": 22000000
+  },
+  "P-17496": {
+    "date": "2022-11-10",
+    "foot": "left",
+    "height": 181,
+    "position": "Defensive Midfield",
+    "value": 2500000
+  },
+  "P-17688": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 181,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 4,
+      "goals": 6,
+      "minutes_played": 3550,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 50000000
+  },
+  "P-17784": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 193,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 180,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 500000
+  },
+  "P-17931": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 179,
+    "position": "Second Striker",
+    "season": {
+      "assists": 7,
+      "goals": 13,
+      "minutes_played": 2300,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 50000000
+  },
+  "P-17943": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 188,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 3600,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 3000000
+  },
+  "P-18188": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 176,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 12,
+      "goals": 15,
+      "minutes_played": 2573,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 13000000
+  },
+  "P-18564": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 180,
+    "position": "Left-Back",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1251,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 6000000
+  },
+  "P-18885": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 185,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 4,
+      "goals": 35,
+      "minutes_played": 2731,
+      "red_cards": 1,
+      "yellow_cards": 7
+    },
+    "value": 70000000
+  },
+  "P-18921": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 188,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 3060,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 250000
+  },
+  "P-18923": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 189,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 1937,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 30000000
+  },
+  "P-19069": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 189,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 3052,
+      "red_cards": 1,
+      "yellow_cards": 10
+    },
+    "value": 2000000
+  },
+  "P-19075": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 184,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 7,
+      "goals": 16,
+      "minutes_played": 3056,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 20000000
+  },
+  "P-19193": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 189,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 3,
+      "minutes_played": 2899,
+      "red_cards": 1,
+      "yellow_cards": 2
+    },
+    "value": 20000000
+  },
+  "P-19408": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 193,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 3321,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 12000000
+  },
+  "P-19618": {
+    "date": "2022-10-31",
+    "foot": "right",
+    "height": 171,
+    "position": "Defensive Midfield",
+    "value": 8000000
+  },
+  "P-19776": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 170,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 2,
+      "goals": 6,
+      "minutes_played": 801,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 32000000
+  },
+  "P-20051": {
+    "date": "2022-11-01",
+    "foot": "right",
+    "height": 196,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 3346,
+      "red_cards": 0,
+      "yellow_cards": 14
+    },
+    "value": 6000000
+  },
+  "P-20087": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 179,
+    "position": "Centre-Forward",
+    "value": 1800000
+  },
+  "P-20216": {
+    "foot": "right",
+    "height": 170,
+    "position": "Defensive Midfield"
+  },
+  "P-20259": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 182,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 4,
+      "goals": 12,
+      "minutes_played": 2670,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 12000000
+  },
+  "P-20388": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 186,
+    "position": "Centre-Back",
+    "value": 900000
+  },
+  "P-20467": {
+    "date": "2022-11-04",
+    "foot": "left",
+    "height": 179,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 5,
+      "goals": 2,
+      "minutes_played": 1627,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 6000000
+  },
+  "P-20482": {
+    "date": "2022-11-10",
+    "foot": "left",
+    "height": 170,
+    "position": "Right Winger",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 519,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 1000000
+  },
+  "P-20564": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 185,
+    "position": "Left Winger",
+    "value": 5000000
+  },
+  "P-20804": {
+    "date": "2022-11-09",
+    "foot": "left",
+    "height": 181,
+    "position": "Left-Back",
+    "season": {
+      "assists": 12,
+      "goals": 3,
+      "minutes_played": 3682,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 26000000
+  },
+  "P-20998": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 195,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 225,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 1000000
+  },
+  "P-21052": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 177,
+    "position": "Left Winger",
+    "season": {
+      "assists": 2,
+      "goals": 1,
+      "minutes_played": 984,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 8000000
+  },
+  "P-21099": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 186,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 2,
+      "goals": 2,
+      "minutes_played": 2683,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 800000
+  },
+  "P-21153": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 180,
+    "position": "Left Winger",
+    "season": {
+      "assists": 1,
+      "goals": 5,
+      "minutes_played": 2598,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 70000000
+  },
+  "P-21208": {
+    "date": "2022-10-31",
+    "foot": "left",
+    "height": 186,
+    "position": "Centre-Back",
+    "value": 1500000
+  },
+  "P-21531": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 193,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 2,
+      "goals": 0,
+      "minutes_played": 5340,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 50000000
+  },
+  "P-21553": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 170,
+    "position": "Right Winger",
+    "season": {
+      "assists": 9,
+      "goals": 20,
+      "minutes_played": 3811,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 70000000
+  },
+  "P-21652": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 195,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 2243,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 35000000
+  },
+  "P-21820": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 179,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 2,
+      "minutes_played": 2823,
+      "red_cards": 1,
+      "yellow_cards": 11
+    },
+    "value": 10000000
+  },
+  "P-22110": {
+    "date": "2022-11-10",
+    "foot": "right",
+    "height": 181,
+    "position": "Defensive Midfield",
+    "value": 175000
+  },
+  "P-22160": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 179,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 4,
+      "goals": 5,
+      "minutes_played": 2222,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 20000000
+  },
+  "P-22286": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 189,
+    "position": "Centre-Back",
+    "value": 2000000
+  },
+  "P-22631": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 180,
+    "position": "Left Winger",
+    "value": 200000
+  },
+  "P-22633": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 178,
+    "position": "Left Winger",
+    "season": {
+      "assists": 3,
+      "goals": 3,
+      "minutes_played": 1147,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 6000000
+  },
+  "P-22844": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 180,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 2,
+      "goals": 10,
+      "minutes_played": 1592,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 18000000
+  },
+  "P-22927": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 186,
+    "position": "Goalkeeper",
+    "value": 400000
+  },
+  "P-22930": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 190,
+    "position": "Right-Back",
+    "season": {
+      "assists": 2,
+      "goals": 2,
+      "minutes_played": 2056,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 6500000
+  },
+  "P-22983": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 183,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 2,
+      "goals": 7,
+      "minutes_played": 3284,
+      "red_cards": 0,
+      "yellow_cards": 13
+    },
+    "value": 40000000
+  },
+  "P-23070": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 175,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 3348,
+      "red_cards": 0,
+      "yellow_cards": 9
+    },
+    "value": 50000000
+  },
+  "P-23304": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 185,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 2,
+      "minutes_played": 3436,
+      "red_cards": 2,
+      "yellow_cards": 4
+    },
+    "value": 25000000
+  },
+  "P-23330": {
+    "date": "2022-11-04",
+    "foot": "right",
+    "height": 185,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 5,
+      "minutes_played": 1426,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 4500000
+  },
+  "P-23437": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 175,
+    "position": "Right-Back",
+    "season": {
+      "assists": 4,
+      "goals": 2,
+      "minutes_played": 2517,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 7000000
+  },
+  "P-23821": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 177,
+    "position": "Right Winger",
+    "season": {
+      "assists": 3,
+      "goals": 10,
+      "minutes_played": 1216,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 15000000
+  },
+  "P-23925": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 188,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 2511,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 30000000
+  },
+  "P-23993": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 184,
+    "position": "Central Midfield",
+    "value": 250000
+  },
+  "P-24062": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 176,
+    "position": "Right-Back",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 652,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 6000000
+  },
+  "P-24134": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 185,
+    "position": "Right-Back",
+    "value": 1200000
+  },
+  "P-24245": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 202,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 2880,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 2500000
+  },
+  "P-24531": {
+    "date": "2022-11-09",
+    "foot": "left",
+    "height": 179,
+    "position": "Left Winger",
+    "value": 350000
+  },
+  "P-24610": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 187,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 2,
+      "minutes_played": 3048,
+      "red_cards": 0,
+      "yellow_cards": 12
+    },
+    "value": 4000000
+  },
+  "P-24667": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 176,
+    "position": "Right Winger",
+    "value": 4000000
+  },
+  "P-24705": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 175,
+    "position": "Left Winger",
+    "season": {
+      "assists": 7,
+      "goals": 7,
+      "minutes_played": 2245,
+      "red_cards": 1,
+      "yellow_cards": 3
+    },
+    "value": 28000000
+  },
+  "P-24897": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 174,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 8,
+      "minutes_played": 2831,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 100000000
+  },
+  "P-24978": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 179,
+    "position": "Defensive Midfield",
+    "value": 275000
+  },
+  "P-24982": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 180,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 3,
+      "minutes_played": 1300,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 850000
+  },
+  "P-25131": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 186,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 2,
+      "goals": 3,
+      "minutes_played": 3317,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 10000000
+  },
+  "P-25593": {
+    "date": "2022-11-10",
+    "foot": "left",
+    "height": 181,
+    "position": "Attacking Midfield",
+    "value": 10000000
+  },
+  "P-25741": {
+    "date": "2022-11-10",
+    "foot": "right",
+    "height": 179,
+    "position": "Left Winger",
+    "value": 1200000
+  },
+  "P-25925": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 183,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 2,
+      "minutes_played": 3614,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 9500000
+  },
+  "P-25937": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 173,
+    "position": "Right-Back",
+    "season": {
+      "assists": 3,
+      "goals": 3,
+      "minutes_played": 2117,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 13000000
+  },
+  "P-26068": {
+    "date": "2022-10-27",
+    "foot": "left",
+    "height": 188,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 2683,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 6500000
+  },
+  "P-26303": {
+    "date": "2022-11-14",
+    "foot": "both",
+    "height": 170,
+    "position": "Left-Back",
+    "value": 400000
+  },
+  "P-26367": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 186,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1348,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 1000000
+  },
+  "P-26412": {
+    "date": "2022-10-31",
+    "foot": "right",
+    "height": 183,
+    "position": "Centre-Back",
+    "value": 6500000
+  },
+  "P-26546": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 190,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 3,
+      "goals": 4,
+      "minutes_played": 3415,
+      "red_cards": 0,
+      "yellow_cards": 12
+    },
+    "value": 35000000
+  },
+  "P-26593": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 180,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 3,
+      "goals": 1,
+      "minutes_played": 2397,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 14000000
+  },
+  "P-26637": {
+    "date": "2022-11-10",
+    "foot": "left",
+    "height": 180,
+    "position": "Central Midfield",
+    "value": 150000
+  },
+  "P-26942": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 179,
+    "position": "Left Winger",
+    "season": {
+      "assists": 1,
+      "goals": 5,
+      "minutes_played": 923,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 10000000
+  },
+  "P-26953": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 181,
+    "position": "Left-Back",
+    "season": {
+      "assists": 7,
+      "goals": 0,
+      "minutes_played": 2990,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 14000000
+  },
+  "P-27035": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 178,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 2,
+      "minutes_played": 1116,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 650000
+  },
+  "P-27079": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 177,
+    "position": "Right-Back",
+    "season": {
+      "assists": 2,
+      "goals": 1,
+      "minutes_played": 1475,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 800000
+  },
+  "P-27280": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 189,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 0,
+      "goals": 8,
+      "minutes_played": 852,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 3000000
+  },
+  "P-27349": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 188,
+    "position": "Left Winger",
+    "season": {
+      "assists": 18,
+      "goals": 16,
+      "minutes_played": 3508,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 85000000
+  },
+  "P-27540": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 178,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 0,
+      "goals": 8,
+      "minutes_played": 1201,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 20000000
+  },
+  "P-27541": {
+    "date": "2022-11-08",
+    "foot": "both",
+    "height": 175,
+    "position": "Central Midfield",
+    "value": 3500000
+  },
+  "P-27582": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 182,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 4,
+      "goals": 1,
+      "minutes_played": 1762,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 15000000
+  },
+  "P-27744": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 192,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 15,
+      "goals": 13,
+      "minutes_played": 4185,
+      "red_cards": 0,
+      "yellow_cards": 11
+    },
+    "value": 60000000
+  },
+  "P-27913": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 181,
+    "position": "Left Winger",
+    "season": {
+      "assists": 1,
+      "goals": 2,
+      "minutes_played": 1042,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 4000000
+  },
+  "P-28010": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 189,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 2,
+      "goals": 2,
+      "minutes_played": 4259,
+      "red_cards": 0,
+      "yellow_cards": 19
+    },
+    "value": 5000000
+  },
+  "P-28151": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 177,
+    "position": "Second Striker",
+    "season": {
+      "assists": 4,
+      "goals": 16,
+      "minutes_played": 2599,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 30000000
+  },
+  "P-28154": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 185,
+    "position": "Second Striker",
+    "season": {
+      "assists": 18,
+      "goals": 10,
+      "minutes_played": 3095,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 18000000
+  },
+  "P-28364": {
+    "date": "2022-10-26",
+    "foot": "right",
+    "height": 175,
+    "position": "Central Midfield",
+    "value": 2500000
+  },
+  "P-28492": {
+    "foot": "right",
+    "height": 189,
+    "position": "Goalkeeper"
+  },
+  "P-28517": {
+    "date": "2022-11-02",
+    "foot": "left",
+    "height": 178,
+    "position": "Left-Back",
+    "season": {
+      "assists": 2,
+      "goals": 0,
+      "minutes_played": 1542,
+      "red_cards": 1,
+      "yellow_cards": 2
+    },
+    "value": 2000000
+  },
+  "P-28794": {
+    "date": "2022-11-01",
+    "foot": "right",
+    "height": 175,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 5,
+      "goals": 4,
+      "minutes_played": 1995,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 8000000
+  },
+  "P-28811": {
+    "date": "2022-11-10",
+    "foot": "right",
+    "height": 180,
+    "position": "Goalkeeper",
+    "value": 450000
+  },
+  "P-28911": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 193,
+    "position": "Left Winger",
+    "season": {
+      "assists": 23,
+      "goals": 24,
+      "minutes_played": 3536,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 45000000
+  },
+  "P-29046": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 190,
+    "position": "Centre-Back",
+    "value": 800000
+  },
+  "P-29053": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 193,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 5,
+      "goals": 14,
+      "minutes_played": 2951,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 6000000
+  },
+  "P-29063": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 184,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 2,
+      "minutes_played": 1050,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 4000000
+  },
+  "P-29115": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 180,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1001,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 2000000
+  },
+  "P-29274": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 189,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 9,
+      "goals": 13,
+      "minutes_played": 3406,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 25000000
+  },
+  "P-29298": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 187,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 3390,
+      "red_cards": 2,
+      "yellow_cards": 11
+    },
+    "value": 5000000
+  },
+  "P-29491": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 172,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 11,
+      "goals": 8,
+      "minutes_played": 3881,
+      "red_cards": 0,
+      "yellow_cards": 10
+    },
+    "value": 10000000
+  },
+  "P-29578": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 173,
+    "position": "Left Winger",
+    "season": {
+      "assists": 2,
+      "goals": 1,
+      "minutes_played": 524,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 18000000
+  },
+  "P-29713": {
+    "date": "2022-11-09",
+    "foot": "left",
+    "height": 183,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 2,
+      "minutes_played": 3091,
+      "red_cards": 0,
+      "yellow_cards": 14
+    },
+    "value": 22000000
+  },
+  "P-29864": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 185,
+    "position": "Centre-Back",
+    "value": 700000
+  },
+  "P-29932": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 187,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 909,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 3000000
+  },
+  "P-30206": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 173,
+    "position": "Left Winger",
+    "season": {
+      "assists": 5,
+      "goals": 9,
+      "minutes_played": 2094,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 4000000
+  },
+  "P-30252": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 183,
+    "position": "Right Midfield",
+    "season": {
+      "assists": 4,
+      "goals": 3,
+      "minutes_played": 1401,
+      "red_cards": 1,
+      "yellow_cards": 1
+    },
+    "value": 12000000
+  },
+  "P-30283": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 188,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 1,
+      "minutes_played": 1245,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 5000000
+  },
+  "P-30316": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 177,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 14,
+      "goals": 3,
+      "minutes_played": 3841,
+      "red_cards": 0,
+      "yellow_cards": 10
+    },
+    "value": 80000000
+  },
+  "P-30405": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 180,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 5,
+      "goals": 12,
+      "minutes_played": 2953,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 35000000
+  },
+  "P-30486": {
+    "date": "2022-11-12",
+    "foot": "right",
+    "height": 182,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 1,
+      "goals": 5,
+      "minutes_played": 1256,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 4000000
+  },
+  "P-30596": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 194,
+    "position": "Goalkeeper",
+    "value": 500000
+  },
+  "P-30711": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 188,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 4530,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 7000000
+  },
+  "P-31085": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 185,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 3,
+      "goals": 4,
+      "minutes_played": 1931,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 5800000
+  },
+  "P-31133": {
+    "date": "2022-11-01",
+    "foot": "right",
+    "height": 179,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 11,
+      "goals": 12,
+      "minutes_played": 3141,
+      "red_cards": 0,
+      "yellow_cards": 9
+    },
+    "value": 12000000
+  },
+  "P-31219": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 191,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 2,
+      "minutes_played": 4092,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 30000000
+  },
+  "P-31301": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 183,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 7,
+      "goals": 12,
+      "minutes_played": 2812,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 35000000
+  },
+  "P-31606": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 195,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 3553,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 13000000
+  },
+  "P-31643": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 184,
+    "position": "Centre-Forward",
+    "value": 8000000
+  },
+  "P-31718": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 191,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1620,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 8000000
+  },
+  "P-31765": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 182,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 3,
+      "goals": 3,
+      "minutes_played": 2377,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 6000000
+  },
+  "P-31806": {
+    "date": "2022-11-08",
+    "foot": "left",
+    "height": 183,
+    "position": "Centre-Back",
+    "value": 4000000
+  },
+  "P-32165": {
+    "date": "2022-11-11",
+    "foot": "both",
+    "height": 180,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 10,
+      "goals": 11,
+      "minutes_played": 3069,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 40000000
+  },
+  "P-32222": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 183,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 3,
+      "goals": 1,
+      "minutes_played": 1231,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 3500000
+  },
+  "P-32431": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 185,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 6,
+      "goals": 5,
+      "minutes_played": 3744,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 25000000
+  },
+  "P-32599": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 182,
+    "position": "Central Midfield",
+    "value": 1000000
+  },
+  "P-32622": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 173,
+    "position": "Right-Back",
+    "value": 250000
+  },
+  "P-32798": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 181,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 3,
+      "goals": 2,
+      "minutes_played": 4371,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 2500000
+  },
+  "P-32803": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 188,
+    "position": "Goalkeeper",
+    "value": 950000
+  },
+  "P-32870": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 195,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1286,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 3500000
+  },
+  "P-33280": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 186,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 11,
+      "goals": 21,
+      "minutes_played": 3731,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 24000000
+  },
+  "P-33325": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 174,
+    "position": "Left Winger",
+    "season": {
+      "assists": 2,
+      "goals": 1,
+      "minutes_played": 692,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 18000000
+  },
+  "P-33390": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 181,
+    "position": "Right Winger",
+    "season": {
+      "assists": 22,
+      "goals": 13,
+      "minutes_played": 4187,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 7000000
+  },
+  "P-33433": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 186,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 2790,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 22000000
+  },
+  "P-33622": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 180,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 5,
+      "goals": 12,
+      "minutes_played": 1927,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 12000000
+  },
+  "P-33804": {
+    "date": "2022-11-06",
+    "foot": "left",
+    "height": 188,
+    "position": "Left-Back",
+    "value": 500000
+  },
+  "P-33854": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 178,
+    "position": "Left Winger",
+    "season": {
+      "assists": 3,
+      "goals": 5,
+      "minutes_played": 907,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 50000000
+  },
+  "P-33958": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 180,
+    "position": "Right Winger",
+    "value": 3500000
+  },
+  "P-34132": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 175,
+    "position": "Centre-Forward",
+    "value": 8000000
+  },
+  "P-34205": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 173,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 12,
+      "goals": 12,
+      "minutes_played": 4238,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 80000000
+  },
+  "P-34458": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 179,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 4,
+      "goals": 10,
+      "minutes_played": 1696,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 18000000
+  },
+  "P-34567": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 185,
+    "position": "Centre-Back",
+    "value": 2000000
+  },
+  "P-34633": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 182,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 1,
+      "minutes_played": 1035,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 3500000
+  },
+  "P-34822": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 189,
+    "position": "Central Midfield",
+    "value": 2000000
+  },
+  "P-34915": {
+    "date": "2022-05-06",
+    "foot": "left",
+    "height": 163,
+    "position": "Right Winger",
+    "value": 900000
+  },
+  "P-35173": {
+    "date": "2022-11-02",
+    "foot": "left",
+    "height": 172,
+    "position": "Left-Back",
+    "season": {
+      "assists": 6,
+      "goals": 3,
+      "minutes_played": 2442,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 9000000
+  },
+  "P-35225": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 188,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 505,
+      "red_cards": 1,
+      "yellow_cards": 0
+    },
+    "value": 7500000
+  },
+  "P-35320": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 173,
+    "position": "Central Midfield",
+    "value": 6000000
+  },
+  "P-35408": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 185,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 8,
+      "goals": 36,
+      "minutes_played": 3552,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 35000000
+  },
+  "P-35705": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 185,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 3,
+      "goals": 8,
+      "minutes_played": 3513,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 30000000
+  },
+  "P-35706": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 174,
+    "position": "Left Winger",
+    "value": 800000
+  },
+  "P-35773": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 191,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 3510,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 10000000
+  },
+  "P-35837": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 181,
+    "position": "Left Winger",
+    "value": 800000
+  },
+  "P-35930": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 188,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 2415,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 3500000
+  },
+  "P-36105": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 173,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 2605,
+      "red_cards": 1,
+      "yellow_cards": 11
+    },
+    "value": 4500000
+  },
+  "P-36126": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 189,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 4,
+      "goals": 4,
+      "minutes_played": 3702,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 20000000
+  },
+  "P-36188": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 189,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 4108,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 10000000
+  },
+  "P-36212": {
+    "date": "2022-10-31",
+    "foot": "right",
+    "height": 195,
+    "position": "Centre-Back",
+    "value": 7000000
+  },
+  "P-36400": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 178,
+    "position": "Left-Back",
+    "season": {
+      "assists": 5,
+      "goals": 0,
+      "minutes_played": 2020,
+      "red_cards": 0,
+      "yellow_cards": 10
+    },
+    "value": 28000000
+  },
+  "P-36638": {
+    "date": "2022-11-04",
+    "foot": "right",
+    "height": 189,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1395,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 400000
+  },
+  "P-36707": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 187,
+    "position": "Defensive Midfield",
+    "value": 800000
+  },
+  "P-37001": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 188,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 1,
+      "minutes_played": 1538,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 3500000
+  },
+  "P-37173": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 182,
+    "position": "Centre-Forward",
+    "value": 1000000
+  },
+  "P-37189": {
+    "date": "2022-11-08",
+    "foot": "left",
+    "height": 175,
+    "position": "Left-Back",
+    "value": 1500000
+  },
+  "P-37294": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 176,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 4,
+      "goals": 1,
+      "minutes_played": 3461,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 18000000
+  },
+  "P-37308": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 184,
+    "position": "Centre-Forward",
+    "value": 700000
+  },
+  "P-37314": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 178,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 2,
+      "goals": 6,
+      "minutes_played": 3026,
+      "red_cards": 0,
+      "yellow_cards": 10
+    },
+    "value": 35000000
+  },
+  "P-37420": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 183,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 2641,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 18000000
+  },
+  "P-37860": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 172,
+    "position": "Right Winger",
+    "season": {
+      "assists": 8,
+      "goals": 13,
+      "minutes_played": 2753,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 75000000
+  },
+  "P-37935": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 185,
+    "position": "Right Winger",
+    "season": {
+      "assists": 2,
+      "goals": 1,
+      "minutes_played": 901,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 22000000
+  },
+  "P-37984": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 196,
+    "position": "Centre-Back",
+    "value": 175000
+  },
+  "P-38105": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 193,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 1,
+      "minutes_played": 1370,
+      "red_cards": 1,
+      "yellow_cards": 2
+    },
+    "value": 9000000
+  },
+  "P-38355": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 184,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 8,
+      "goals": 3,
+      "minutes_played": 2635,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 38000000
+  },
+  "P-38529": {
+    "date": "2022-10-31",
+    "foot": "right",
+    "height": 188,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1857,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 3000000
+  },
+  "P-38732": {
+    "date": "2022-11-10",
+    "foot": "right",
+    "height": 174,
+    "position": "Attacking Midfield",
+    "value": 900000
+  },
+  "P-38800": {
+    "date": "2022-11-10",
+    "foot": "right",
+    "height": 190,
+    "position": "Goalkeeper",
+    "value": 4000000
+  },
+  "P-38927": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 183,
+    "position": "Right-Back",
+    "season": {
+      "assists": 3,
+      "goals": 4,
+      "minutes_played": 3049,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 5000000
+  },
+  "P-38940": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 190,
+    "position": "Goalkeeper",
+    "value": 1500000
+  },
+  "P-38981": {
+    "foot": "left",
+    "height": 175,
+    "position": "Left-Back"
+  },
+  "P-39239": {
+    "date": "2022-11-10",
+    "foot": "right",
+    "height": 188,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 235,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 4000000
+  },
+  "P-39281": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 175,
+    "position": "Right-Back",
+    "value": 275000
+  },
+  "P-39347": {
+    "date": "2022-11-15",
+    "foot": "right",
+    "height": 185,
+    "position": "Goalkeeper",
+    "value": 1000000
+  },
+  "P-39394": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 171,
+    "position": "Right Winger",
+    "season": {
+      "assists": 8,
+      "goals": 8,
+      "minutes_played": 3244,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 28000000
+  },
+  "P-39460": {
+    "date": "2022-11-08",
+    "foot": "left",
+    "height": 169,
+    "position": "Attacking Midfield",
+    "value": 4000000
+  },
+  "P-39464": {
+    "date": "2022-11-09",
+    "foot": "left",
+    "height": 183,
+    "position": "Right Winger",
+    "season": {
+      "assists": 11,
+      "goals": 16,
+      "minutes_played": 2864,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 70000000
+  },
+  "P-39584": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 183,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 8,
+      "goals": 8,
+      "minutes_played": 4198,
+      "red_cards": 0,
+      "yellow_cards": 12
+    },
+    "value": 75000000
+  },
+  "P-39788": {
+    "date": "2022-10-26",
+    "foot": "right",
+    "height": 189,
+    "position": "Goalkeeper",
+    "value": 3200000
+  },
+  "P-39861": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 180,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 3,
+      "goals": 1,
+      "minutes_played": 3814,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 6000000
+  },
+  "P-39942": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 173,
+    "position": "Right Winger",
+    "season": {
+      "assists": 7,
+      "goals": 4,
+      "minutes_played": 2473,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 12000000
+  },
+  "P-39995": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 185,
+    "position": "Left-Back",
+    "season": {
+      "assists": 3,
+      "goals": 3,
+      "minutes_played": 1874,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 14000000
+  },
+  "P-40007": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 179,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 8,
+      "goals": 7,
+      "minutes_played": 1939,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 40000000
+  },
+  "P-40137": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 184,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 4,
+      "goals": 2,
+      "minutes_played": 3167,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 12000000
+  },
+  "P-40147": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 177,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 3,
+      "goals": 3,
+      "minutes_played": 1712,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 15000000
+  },
+  "P-40312": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 167,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 1647,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 1500000
+  },
+  "P-40487": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 173,
+    "position": "Right Winger",
+    "value": 400000
+  },
+  "P-40498": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 175,
+    "position": "Left Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1769,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 15000000
+  },
+  "P-40619": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 182,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 2318,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 3500000
+  },
+  "P-40621": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 174,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 1895,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 8000000
+  },
+  "P-41198": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 181,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 2,
+      "goals": 3,
+      "minutes_played": 3909,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 20000000
+  },
+  "P-41603": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 184,
+    "position": "Right-Back",
+    "season": {
+      "assists": 2,
+      "goals": 1,
+      "minutes_played": 3627,
+      "red_cards": 0,
+      "yellow_cards": 11
+    },
+    "value": 32000000
+  },
+  "P-41647": {
+    "date": "2022-11-01",
+    "foot": "right",
+    "height": 185,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 8,
+      "goals": 22,
+      "minutes_played": 3110,
+      "red_cards": 0,
+      "yellow_cards": 11
+    },
+    "value": 24000000
+  },
+  "P-41902": {
+    "date": "2022-11-09",
+    "foot": "left",
+    "height": 188,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 2,
+      "goals": 1,
+      "minutes_played": 3158,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 5500000
+  },
+  "P-42078": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 179,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 5,
+      "goals": 12,
+      "minutes_played": 2669,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 12000000
+  },
+  "P-42113": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 178,
+    "position": "Right Winger",
+    "season": {
+      "assists": 10,
+      "goals": 4,
+      "minutes_played": 1695,
+      "red_cards": 1,
+      "yellow_cards": 2
+    },
+    "value": 10000000
+  },
+  "P-42160": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 183,
+    "position": "Right-Back",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 3306,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 3000000
+  },
+  "P-42168": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 182,
+    "position": "Right-Back",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 2126,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 3500000
+  },
+  "P-42223": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 176,
+    "position": "Left Winger",
+    "season": {
+      "assists": 1,
+      "goals": 5,
+      "minutes_played": 1888,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 3000000
+  },
+  "P-42326": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 191,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 1,
+      "minutes_played": 2425,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 40000000
+  },
+  "P-42390": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 175,
+    "position": "Right-Back",
+    "value": 2500000
+  },
+  "P-42517": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 188,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 1,
+      "goals": 4,
+      "minutes_played": 1704,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 12000000
+  },
+  "P-42523": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 189,
+    "position": "Goalkeeper",
+    "value": 900000
+  },
+  "P-42575": {
+    "foot": "right",
+    "height": 185,
+    "position": "Central Midfield"
+  },
+  "P-42663": {
+    "date": "2022-11-10",
+    "foot": "right",
+    "height": 179,
+    "position": "Centre-Back",
+    "value": 400000
+  },
+  "P-42740": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 174,
+    "position": "Attacking Midfield",
+    "value": 4500000
+  },
+  "P-42911": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 183,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 894,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 2800000
+  },
+  "P-43367": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 182,
+    "position": "Left-Back",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 2721,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 3500000
+  },
+  "P-43567": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 179,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 889,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 45000000
+  },
+  "P-43705": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 192,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 3,
+      "goals": 1,
+      "minutes_played": 3512,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 32000000
+  },
+  "P-44328": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 185,
+    "position": "Centre-Forward",
+    "value": 1200000
+  },
+  "P-44689": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 189,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 5,
+      "goals": 6,
+      "minutes_played": 3247,
+      "red_cards": 0,
+      "yellow_cards": 9
+    },
+    "value": 16000000
+  },
+  "P-44699": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 185,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 2,
+      "minutes_played": 2157,
+      "red_cards": 0,
+      "yellow_cards": 9
+    },
+    "value": 2000000
+  },
+  "P-44780": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 189,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 3479,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 6000000
+  },
+  "P-44799": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 171,
+    "position": "Left Winger",
+    "season": {
+      "assists": 3,
+      "goals": 14,
+      "minutes_played": 2026,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 27000000
+  },
+  "P-44957": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 179,
+    "position": "Central Midfield",
+    "value": 275000
+  },
+  "P-45280": {
+    "date": "2022-11-02",
+    "foot": "left",
+    "height": 189,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 1,
+      "minutes_played": 1537,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 10000000
+  },
+  "P-45288": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 180,
+    "position": "Right-Back",
+    "season": {
+      "assists": 7,
+      "goals": 4,
+      "minutes_played": 3560,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 65000000
+  },
+  "P-45399": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 194,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 3915,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 25000000
+  },
+  "P-45413": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 176,
+    "position": "Defensive Midfield",
+    "value": 500000
+  },
+  "P-45449": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 187,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 1,
+      "minutes_played": 267,
+      "red_cards": 1,
+      "yellow_cards": 0
+    },
+    "value": 6000000
+  },
+  "P-45457": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 170,
+    "position": "Left-Back",
+    "value": 1500000
+  },
+  "P-45581": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 174,
+    "position": "Right Winger",
+    "value": 1500000
+  },
+  "P-45653": {
+    "date": "2022-11-04",
+    "foot": "left",
+    "height": 175,
+    "position": "Right Winger",
+    "season": {
+      "assists": 3,
+      "goals": 3,
+      "minutes_played": 1907,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 2000000
+  },
+  "P-45680": {
+    "date": "2022-11-14",
+    "foot": "both",
+    "height": 188,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 3,
+      "goals": 4,
+      "minutes_played": 2093,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 3500000
+  },
+  "P-45981": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 178,
+    "position": "Right-Back",
+    "value": 1700000
+  },
+  "P-46246": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 189,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 3,
+      "goals": 10,
+      "minutes_played": 1429,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 5000000
+  },
+  "P-46263": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 196,
+    "position": "Goalkeeper",
+    "value": 1200000
+  },
+  "P-46358": {
+    "date": "2022-11-09",
+    "foot": "left",
+    "height": 183,
+    "position": "Left-Back",
+    "season": {
+      "assists": 5,
+      "goals": 1,
+      "minutes_played": 2700,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 70000000
+  },
+  "P-46457": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 198,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 180,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 500000
+  },
+  "P-46461": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 193,
+    "position": "Centre-Forward",
+    "value": 6000000
+  },
+  "P-46540": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 182,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 692,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 32000000
+  },
+  "P-46583": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 190,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 3,
+      "minutes_played": 2506,
+      "red_cards": 1,
+      "yellow_cards": 9
+    },
+    "value": 28000000
+  },
+  "P-46785": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 187,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 3,
+      "minutes_played": 1324,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 4500000
+  },
+  "P-46898": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 174,
+    "position": "Right Winger",
+    "season": {
+      "assists": 1,
+      "goals": 6,
+      "minutes_played": 1820,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 38000000
+  },
+  "P-46913": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 173,
+    "position": "Right Winger",
+    "season": {
+      "assists": 3,
+      "goals": 4,
+      "minutes_played": 1727,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 3000000
+  },
+  "P-47137": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 184,
+    "position": "Right-Back",
+    "value": 450000
+  },
+  "P-47182": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 184,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 12,
+      "goals": 16,
+      "minutes_played": 2802,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 100000000
+  },
+  "P-47319": {
+    "date": "2022-11-10",
+    "foot": "right",
+    "height": 176,
+    "position": "Left Winger",
+    "value": 4000000
+  },
+  "P-47321": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 186,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 2,
+      "goals": 2,
+      "minutes_played": 2779,
+      "red_cards": 0,
+      "yellow_cards": 11
+    },
+    "value": 35000000
+  },
+  "P-47386": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 166,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 3,
+      "goals": 5,
+      "minutes_played": 2940,
+      "red_cards": 0,
+      "yellow_cards": 14
+    },
+    "value": 15000000
+  },
+  "P-47490": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 190,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 3,
+      "goals": 0,
+      "minutes_played": 1643,
+      "red_cards": 1,
+      "yellow_cards": 2
+    },
+    "value": 25000000
+  },
+  "P-47677": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 165,
+    "position": "Right-Back",
+    "value": 1000000
+  },
+  "P-47815": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 185,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 2,
+      "minutes_played": 2804,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 13000000
+  },
+  "P-47906": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 176,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 3,
+      "goals": 7,
+      "minutes_played": 3061,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 40000000
+  },
+  "P-48265": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 180,
+    "position": "Right-Back",
+    "value": 1000000
+  },
+  "P-48295": {
+    "date": "2022-11-02",
+    "foot": "both",
+    "height": 179,
+    "position": "Right Winger",
+    "season": {
+      "assists": 4,
+      "goals": 7,
+      "minutes_played": 1719,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 3500000
+  },
+  "P-48340": {
+    "date": "2022-11-02",
+    "foot": "both",
+    "height": 178,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 3,
+      "goals": 16,
+      "minutes_played": 3502,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 45000000
+  },
+  "P-48737": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 195,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 3,
+      "goals": 2,
+      "minutes_played": 2671,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 35000000
+  },
+  "P-48887": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 177,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 68,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 6000000
+  },
+  "P-48903": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 190,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 360,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 5000000
+  },
+  "P-48955": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 181,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 26,
+      "goals": 19,
+      "minutes_played": 3945,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 80000000
+  },
+  "P-49008": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 177,
+    "position": "Left-Back",
+    "season": {
+      "assists": 3,
+      "goals": 0,
+      "minutes_played": 1231,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 15000000
+  },
+  "P-49090": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 196,
+    "position": "Goalkeeper",
+    "value": 1100000
+  },
+  "P-49094": {
+    "date": "2022-11-10",
+    "foot": "right",
+    "height": 181,
+    "position": "Right-Back",
+    "value": 1300000
+  },
+  "P-49114": {
+    "date": "2022-11-01",
+    "foot": "right",
+    "height": 182,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 4182,
+      "red_cards": 0,
+      "yellow_cards": 13
+    },
+    "value": 3000000
+  },
+  "P-49454": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 185,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 1,
+      "minutes_played": 3780,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 14000000
+  },
+  "P-49482": {
+    "date": "2022-10-31",
+    "foot": "right",
+    "height": 177,
+    "position": "Centre-Forward",
+    "value": 6000000
+  },
+  "P-49806": {
+    "date": "2022-10-31",
+    "foot": "left",
+    "height": 178,
+    "position": "Defensive Midfield",
+    "value": 6500000
+  },
+  "P-49915": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 172,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 210,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 600000
+  },
+  "P-49934": {
+    "date": "2022-11-04",
+    "foot": "left",
+    "height": 188,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 1819,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 3500000
+  },
+  "P-50034": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 186,
+    "position": "Right-Back",
+    "season": {
+      "assists": 2,
+      "goals": 0,
+      "minutes_played": 3510,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 45000000
+  },
+  "P-50104": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 182,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 10,
+      "goals": 2,
+      "minutes_played": 2404,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 25000000
+  },
+  "P-50142": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 188,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 3369,
+      "red_cards": 0,
+      "yellow_cards": 10
+    },
+    "value": 18000000
+  },
+  "P-50398": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 182,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 2,
+      "goals": 0,
+      "minutes_played": 2930,
+      "red_cards": 0,
+      "yellow_cards": 13
+    },
+    "value": 9000000
+  },
+  "P-50679": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 185,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 10,
+      "goals": 12,
+      "minutes_played": 3331,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 28000000
+  },
+  "P-50688": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 192,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 3855,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 15000000
+  },
+  "P-51118": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 170,
+    "position": "Left-Back",
+    "season": {
+      "assists": 4,
+      "goals": 2,
+      "minutes_played": 3228,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 700000
+  },
+  "P-51201": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 190,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 3,
+      "goals": 5,
+      "minutes_played": 4339,
+      "red_cards": 0,
+      "yellow_cards": 9
+    },
+    "value": 40000000
+  },
+  "P-51406": {
+    "date": "2022-10-27",
+    "foot": "left",
+    "height": 178,
+    "position": "Central Midfield",
+    "value": 2000000
+  },
+  "P-51549": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 173,
+    "position": "Right Winger",
+    "value": 4500000
+  },
+  "P-51689": {
+    "date": "2022-10-31",
+    "foot": "right",
+    "height": 184,
+    "position": "Centre-Forward",
+    "value": 3500000
+  },
+  "P-51990": {
+    "date": "2022-11-10",
+    "foot": "right",
+    "height": 188,
+    "position": "Goalkeeper",
+    "value": 2500000
+  },
+  "P-52013": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 188,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 719,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 2500000
+  },
+  "P-52697": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 175,
+    "position": "Left-Back",
+    "season": {
+      "assists": 3,
+      "goals": 0,
+      "minutes_played": 2294,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 20000000
+  },
+  "P-53048": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 186,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 2,
+      "minutes_played": 3107,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 5000000
+  },
+  "P-53272": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 185,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 90,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 200000
+  },
+  "P-53282": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 178,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 6,
+      "minutes_played": 3305,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 6500000
+  },
+  "P-53409": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 179,
+    "position": "Left-Back",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 835,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 500000
+  },
+  "P-53452": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 184,
+    "position": "Centre-Forward",
+    "value": 5000000
+  },
+  "P-53694": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 196,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1170,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 3000000
+  },
+  "P-53957": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 186,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 1,
+      "goals": 3,
+      "minutes_played": 849,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 1000000
+  },
+  "P-53967": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 186,
+    "position": "Right Winger",
+    "season": {
+      "assists": 6,
+      "goals": 10,
+      "minutes_played": 3437,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 25000000
+  },
+  "P-54211": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 181,
+    "position": "Left Midfield",
+    "season": {
+      "assists": 6,
+      "goals": 1,
+      "minutes_played": 2859,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 2500000
+  },
+  "P-54506": {
+    "date": "2022-11-02",
+    "foot": "left",
+    "height": 184,
+    "position": "Left-Back",
+    "season": {
+      "assists": 2,
+      "goals": 0,
+      "minutes_played": 1463,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 7000000
+  },
+  "P-54517": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 188,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 4,
+      "goals": 2,
+      "minutes_played": 3383,
+      "red_cards": 0,
+      "yellow_cards": 9
+    },
+    "value": 80000000
+  },
+  "P-54827": {
+    "date": "2022-11-01",
+    "foot": "right",
+    "height": 188,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 4230,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 35000000
+  },
+  "P-55140": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 189,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 2,
+      "minutes_played": 2297,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 3000000
+  },
+  "P-55298": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 173,
+    "position": "Right-Back",
+    "season": {
+      "assists": 2,
+      "goals": 0,
+      "minutes_played": 2085,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 4000000
+  },
+  "P-55367": {
+    "date": "2022-11-08",
+    "foot": "left",
+    "height": 178,
+    "position": "Left-Back",
+    "value": 3000000
+  },
+  "P-55590": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 186,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 3,
+      "goals": 5,
+      "minutes_played": 4360,
+      "red_cards": 1,
+      "yellow_cards": 9
+    },
+    "value": 60000000
+  },
+  "P-55597": {
+    "date": "2022-11-12",
+    "foot": "right",
+    "height": 183,
+    "position": "Right-Back",
+    "value": 2000000
+  },
+  "P-55665": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 186,
+    "position": "Centre-Back",
+    "value": 7000000
+  },
+  "P-55821": {
+    "date": "2022-10-27",
+    "foot": "left",
+    "height": 176,
+    "position": "Left-Back",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 2775,
+      "red_cards": 0,
+      "yellow_cards": 9
+    },
+    "value": 2000000
+  },
+  "P-55965": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 186,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 2,
+      "goals": 2,
+      "minutes_played": 3637,
+      "red_cards": 0,
+      "yellow_cards": 10
+    },
+    "value": 12000000
+  },
+  "P-56029": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 195,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 3,
+      "goals": 4,
+      "minutes_played": 4951,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 50000000
+  },
+  "P-56069": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 185,
+    "position": "Right-Back",
+    "season": {
+      "assists": 2,
+      "goals": 2,
+      "minutes_played": 2812,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 28000000
+  },
+  "P-56182": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 187,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 3,
+      "goals": 3,
+      "minutes_played": 2510,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 14000000
+  },
+  "P-56297": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 188,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 1763,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 3500000
+  },
+  "P-56347": {
+    "date": "2022-11-15",
+    "foot": "right",
+    "height": 189,
+    "position": "Goalkeeper",
+    "value": 600000
+  },
+  "P-56398": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 185,
+    "position": "Right-Back",
+    "value": 1700000
+  },
+  "P-56503": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 175,
+    "position": "Right-Back",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 1690,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 6000000
+  },
+  "P-56659": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 171,
+    "position": "Left Winger",
+    "value": 15000000
+  },
+  "P-56664": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 168,
+    "position": "Attacking Midfield",
+    "value": 400000
+  },
+  "P-56669": {
+    "date": "2022-11-04",
+    "foot": "right",
+    "height": 191,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 2170,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 8000000
+  },
+  "P-56839": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 175,
+    "position": "Defensive Midfield",
+    "value": 1500000
+  },
+  "P-56868": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 183,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 1,
+      "minutes_played": 1284,
+      "red_cards": 1,
+      "yellow_cards": 6
+    },
+    "value": 4000000
+  },
+  "P-57029": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 190,
+    "position": "Centre-Back",
+    "value": 3500000
+  },
+  "P-57087": {
+    "date": "2022-11-04",
+    "foot": "left",
+    "height": 185,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 5,
+      "goals": 9,
+      "minutes_played": 1464,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 6000000
+  },
+  "P-57098": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 186,
+    "position": "Right Winger",
+    "season": {
+      "assists": 0,
+      "goals": 2,
+      "minutes_played": 1189,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 20000000
+  },
+  "P-57100": {
+    "date": "2022-11-06",
+    "foot": "right",
+    "height": 179,
+    "position": "Centre-Forward",
+    "value": 600000
+  },
+  "P-57303": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 186,
+    "position": "Goalkeeper",
+    "value": 450000
+  },
+  "P-57401": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 191,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 3,
+      "goals": 5,
+      "minutes_played": 3991,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 18000000
+  },
+  "P-57417": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 185,
+    "position": "Centre-Back",
+    "value": 18000000
+  },
+  "P-57511": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 189,
+    "position": "Centre-Back",
+    "value": 800000
+  },
+  "P-57535": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 195,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 4,
+      "minutes_played": 3282,
+      "red_cards": 0,
+      "yellow_cards": 9
+    },
+    "value": 20000000
+  },
+  "P-57586": {
+    "date": "2022-11-04",
+    "foot": "right",
+    "height": 182,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 0,
+      "goals": 7,
+      "minutes_played": 1248,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 2000000
+  },
+  "P-57615": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 182,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 2,
+      "minutes_played": 1980,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 3000000
+  },
+  "P-57759": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 183,
+    "position": "Right-Back",
+    "season": {
+      "assists": 4,
+      "goals": 3,
+      "minutes_played": 3067,
+      "red_cards": 0,
+      "yellow_cards": 9
+    },
+    "value": 45000000
+  },
+  "P-57782": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 180,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 321,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 15000000
+  },
+  "P-57865": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 188,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 3,
+      "goals": 4,
+      "minutes_played": 1995,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 12000000
+  },
+  "P-57903": {
+    "date": "2022-11-04",
+    "foot": "right",
+    "height": 176,
+    "position": "Left Winger",
+    "season": {
+      "assists": 10,
+      "goals": 6,
+      "minutes_played": 2085,
+      "red_cards": 1,
+      "yellow_cards": 6
+    },
+    "value": 15000000
+  },
+  "P-58061": {
+    "foot": "left",
+    "height": 181,
+    "position": "Centre-Forward"
+  },
+  "P-58363": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 169,
+    "position": "Right Winger",
+    "season": {
+      "assists": 7,
+      "goals": 1,
+      "minutes_played": 2652,
+      "red_cards": 1,
+      "yellow_cards": 9
+    },
+    "value": 6000000
+  },
+  "P-58420": {
+    "date": "2022-11-09",
+    "foot": "left",
+    "height": 185,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 3,
+      "minutes_played": 3773,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 60000000
+  },
+  "P-58692": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 177,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 2,
+      "goals": 1,
+      "minutes_played": 1535,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 12000000
+  },
+  "P-58755": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 189,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 3900,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 2500000
+  },
+  "P-58791": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 187,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 6,
+      "goals": 5,
+      "minutes_played": 3828,
+      "red_cards": 0,
+      "yellow_cards": 13
+    },
+    "value": 40000000
+  },
+  "P-58907": {
+    "date": "2022-11-09",
+    "foot": "left",
+    "height": 172,
+    "position": "Right Winger",
+    "season": {
+      "assists": 6,
+      "goals": 12,
+      "minutes_played": 3214,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 12000000
+  },
+  "P-58924": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 188,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 11,
+      "goals": 32,
+      "minutes_played": 4513,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 90000000
+  },
+  "P-59033": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 175,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 5,
+      "goals": 8,
+      "minutes_played": 2150,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 8000000
+  },
+  "P-59138": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 184,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 2,
+      "goals": 5,
+      "minutes_played": 1073,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 5000000
+  },
+  "P-59303": {
+    "date": "2022-11-02",
+    "foot": "both",
+    "height": 186,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 2906,
+      "red_cards": 1,
+      "yellow_cards": 6
+    },
+    "value": 4000000
+  },
+  "P-59571": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 178,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 3,
+      "goals": 3,
+      "minutes_played": 2111,
+      "red_cards": 0,
+      "yellow_cards": 10
+    },
+    "value": 20000000
+  },
+  "P-59609": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 190,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 1,
+      "goals": 6,
+      "minutes_played": 1588,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 14000000
+  },
+  "P-59727": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 187,
+    "position": "Centre-Back",
+    "value": 2000000
+  },
+  "P-59808": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 182,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 2,
+      "minutes_played": 2929,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 8000000
+  },
+  "P-59837": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 185,
+    "position": "Left Winger",
+    "season": {
+      "assists": 5,
+      "goals": 9,
+      "minutes_played": 2736,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 55000000
+  },
+  "P-60652": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 186,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 4,
+      "minutes_played": 3801,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 35000000
+  },
+  "P-60716": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 178,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 3,
+      "minutes_played": 3268,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 8000000
+  },
+  "P-61413": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 187,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 3,
+      "minutes_played": 3240,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 20000000
+  },
+  "P-61416": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 186,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 3,
+      "minutes_played": 1508,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 4000000
+  },
+  "P-61810": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 192,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 5,
+      "goals": 9,
+      "minutes_played": 2419,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 30000000
+  },
+  "P-61813": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 189,
+    "position": "Centre-Back",
+    "value": 300000
+  },
+  "P-61949": {
+    "date": "2022-11-08",
+    "foot": null,
+    "height": 191,
+    "position": "Goalkeeper",
+    "value": 400000
+  },
+  "P-61979": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 178,
+    "position": "Left Winger",
+    "season": {
+      "assists": 1,
+      "goals": 2,
+      "minutes_played": 628,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 1500000
+  },
+  "P-62033": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 182,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 2,
+      "goals": 4,
+      "minutes_played": 1243,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 14000000
+  },
+  "P-62341": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 190,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 5,
+      "goals": 6,
+      "minutes_played": 4391,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 80000000
+  },
+  "P-62368": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 190,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 3780,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 30000000
+  },
+  "P-62543": {
+    "date": "2022-11-04",
+    "foot": "right",
+    "height": 174,
+    "position": "Right-Back",
+    "season": {
+      "assists": 3,
+      "goals": 0,
+      "minutes_played": 1338,
+      "red_cards": 1,
+      "yellow_cards": 5
+    },
+    "value": 3200000
+  },
+  "P-62594": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 177,
+    "position": "Attacking Midfield",
+    "value": 19000000
+  },
+  "P-62618": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 180,
+    "position": "Central Midfield",
+    "value": 2800000
+  },
+  "P-62854": {
+    "date": "2022-11-01",
+    "foot": "left",
+    "height": 177,
+    "position": "Right Winger",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 109,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 3000000
+  },
+  "P-62952": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 180,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 7,
+      "goals": 19,
+      "minutes_played": 3961,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 30000000
+  },
+  "P-63293": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 190,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 7,
+      "goals": 26,
+      "minutes_played": 3786,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 80000000
+  },
+  "P-63312": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 183,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 2962,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 5000000
+  },
+  "P-63385": {
+    "date": "2022-11-09",
+    "foot": "left",
+    "height": 184,
+    "position": "Left-Back",
+    "season": {
+      "assists": 9,
+      "goals": 2,
+      "minutes_played": 4541,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 10000000
+  },
+  "P-63532": {
+    "date": "2022-11-10",
+    "foot": "right",
+    "height": 168,
+    "position": "Defensive Midfield",
+    "value": 300000
+  },
+  "P-63673": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 176,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 7,
+      "goals": 8,
+      "minutes_played": 3898,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 13000000
+  },
+  "P-63923": {
+    "date": "2022-11-04",
+    "foot": "right",
+    "height": 185,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 955,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 1300000
+  },
+  "P-63927": {
+    "date": "2022-11-08",
+    "foot": "left",
+    "height": 186,
+    "position": "Right Winger",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 97,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 2000000
+  },
+  "P-64049": {
+    "date": "2022-11-04",
+    "foot": "left",
+    "height": 189,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 2,
+      "goals": 1,
+      "minutes_played": 2898,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 1800000
+  },
+  "P-64056": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 166,
+    "position": "Left Winger",
+    "value": 1200000
+  },
+  "P-64077": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 180,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 19,
+      "goals": 46,
+      "minutes_played": 4006,
+      "red_cards": 0,
+      "yellow_cards": 10
+    },
+    "value": 160000000
+  },
+  "P-64182": {
+    "date": "2022-10-31",
+    "foot": "right",
+    "height": 175,
+    "position": "Left Winger",
+    "value": 8000000
+  },
+  "P-64249": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 170,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 4,
+      "goals": 1,
+      "minutes_played": 2321,
+      "red_cards": 1,
+      "yellow_cards": 9
+    },
+    "value": 700000
+  },
+  "P-64261": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 180,
+    "position": "Left Winger",
+    "value": 700000
+  },
+  "P-64292": {
+    "foot": "right",
+    "height": 186,
+    "position": "Defensive Midfield"
+  },
+  "P-64299": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 181,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 4,
+      "goals": 5,
+      "minutes_played": 3449,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 7000000
+  },
+  "P-64353": {
+    "date": "2022-11-02",
+    "foot": "left",
+    "height": 178,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 10,
+      "goals": 8,
+      "minutes_played": 2693,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 22000000
+  },
+  "P-64438": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 180,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 2,
+      "minutes_played": 2009,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 30000000
+  },
+  "P-64551": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 188,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 6,
+      "goals": 11,
+      "minutes_played": 1476,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 4000000
+  },
+  "P-64924": {
+    "date": "2022-10-28",
+    "foot": "left",
+    "height": 177,
+    "position": "Left-Back",
+    "value": 1500000
+  },
+  "P-65182": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 177,
+    "position": "Second Striker",
+    "season": {
+      "assists": 7,
+      "goals": 7,
+      "minutes_played": 2866,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 9000000
+  },
+  "P-65386": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 171,
+    "position": "Defensive Midfield",
+    "value": 2500000
+  },
+  "P-65512": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 174,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 9,
+      "goals": 10,
+      "minutes_played": 2660,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 14000000
+  },
+  "P-65659": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 186,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 2824,
+      "red_cards": 1,
+      "yellow_cards": 11
+    },
+    "value": 40000000
+  },
+  "P-65777": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 193,
+    "position": "Centre-Back",
+    "value": 1700000
+  },
+  "P-66020": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 189,
+    "position": "Goalkeeper",
+    "value": 3500000
+  },
+  "P-66635": {
+    "date": "2022-11-04",
+    "foot": "left",
+    "height": 181,
+    "position": "Left-Back",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 352,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 1500000
+  },
+  "P-66906": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 187,
+    "position": "Goalkeeper",
+    "value": 500000
+  },
+  "P-66969": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 177,
+    "position": "Right-Back",
+    "value": 900000
+  },
+  "P-67035": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 186,
+    "position": "Goalkeeper",
+    "value": 200000
+  },
+  "P-67089": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 178,
+    "position": "Centre-Forward",
+    "value": 900000
+  },
+  "P-67127": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 190,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 2070,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 14000000
+  },
+  "P-67516": {
+    "date": "2022-11-07",
+    "foot": "both",
+    "height": 177,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 2,
+      "goals": 1,
+      "minutes_played": 1235,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 3500000
+  },
+  "P-67578": {
+    "date": "2022-11-09",
+    "foot": "left",
+    "height": 170,
+    "position": "Left-Back",
+    "season": {
+      "assists": 7,
+      "goals": 5,
+      "minutes_played": 3029,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 20000000
+  },
+  "P-67641": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 186,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 2,
+      "goals": 1,
+      "minutes_played": 2567,
+      "red_cards": 1,
+      "yellow_cards": 5
+    },
+    "value": 13000000
+  },
+  "P-67668": {
+    "date": "2022-11-10",
+    "foot": "left",
+    "height": 185,
+    "position": "Central Midfield",
+    "value": 20000000
+  },
+  "P-68016": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 184,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 7,
+      "goals": 11,
+      "minutes_played": 2954,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 50000000
+  },
+  "P-68058": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 172,
+    "position": "Left Winger",
+    "season": {
+      "assists": 0,
+      "goals": 6,
+      "minutes_played": 1193,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 5500000
+  },
+  "P-68060": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 181,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 6,
+      "goals": 1,
+      "minutes_played": 3143,
+      "red_cards": 0,
+      "yellow_cards": 9
+    },
+    "value": 13000000
+  },
+  "P-68131": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 191,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 3,
+      "goals": 19,
+      "minutes_played": 2154,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 3400000
+  },
+  "P-68161": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 197,
+    "position": "Centre-Back",
+    "value": 650000
+  },
+  "P-68218": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 181,
+    "position": "Left Winger",
+    "season": {
+      "assists": 5,
+      "goals": 7,
+      "minutes_played": 2389,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 25000000
+  },
+  "P-68429": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 187,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 2,
+      "goals": 0,
+      "minutes_played": 1762,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 25000000
+  },
+  "P-68430": {
+    "date": "2022-11-08",
+    "foot": "left",
+    "height": 177,
+    "position": "Right Winger",
+    "value": 8000000
+  },
+  "P-68599": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 182,
+    "position": "Centre-Back",
+    "value": 600000
+  },
+  "P-68842": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 185,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 295,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 100000
+  },
+  "P-68952": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 180,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 5,
+      "minutes_played": 2230,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 21000000
+  },
+  "P-69200": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 190,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 2331,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 18000000
+  },
+  "P-69594": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 187,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 2077,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 1500000
+  },
+  "P-69793": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 173,
+    "position": "Left Winger",
+    "value": 6000000
+  },
+  "P-70145": {
+    "date": "2022-11-04",
+    "foot": "right",
+    "height": 182,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1110,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 2500000
+  },
+  "P-70227": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 172,
+    "position": "Right-Back",
+    "season": {
+      "assists": 6,
+      "goals": 6,
+      "minutes_played": 2923,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 25000000
+  },
+  "P-70280": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 189,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 3308,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 15000000
+  },
+  "P-70357": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 189,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 810,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 700000
+  },
+  "P-70442": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 185,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 4,
+      "goals": 18,
+      "minutes_played": 3256,
+      "red_cards": 0,
+      "yellow_cards": 9
+    },
+    "value": 20000000
+  },
+  "P-70483": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 178,
+    "position": "Left Winger",
+    "season": {
+      "assists": 8,
+      "goals": 11,
+      "minutes_played": 3265,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 60000000
+  },
+  "P-70515": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 194,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 1,
+      "minutes_played": 1125,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 3000000
+  },
+  "P-70516": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 182,
+    "position": "Right Winger",
+    "season": {
+      "assists": 9,
+      "goals": 13,
+      "minutes_played": 3533,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 28000000
+  },
+  "P-70547": {
+    "date": "2022-11-04",
+    "foot": "right",
+    "height": 187,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 2,
+      "goals": 2,
+      "minutes_played": 1980,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 4000000
+  },
+  "P-70583": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 173,
+    "position": "Left Winger",
+    "value": 1800000
+  },
+  "P-70618": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 185,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 3690,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 28000000
+  },
+  "P-70671": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 186,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 6,
+      "goals": 6,
+      "minutes_played": 2143,
+      "red_cards": 1,
+      "yellow_cards": 5
+    },
+    "value": 7500000
+  },
+  "P-70691": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 177,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 3,
+      "goals": 21,
+      "minutes_played": 2816,
+      "red_cards": 1,
+      "yellow_cards": 2
+    },
+    "value": 12000000
+  },
+  "P-70715": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 180,
+    "position": "Right Winger",
+    "season": {
+      "assists": 5,
+      "goals": 6,
+      "minutes_played": 2023,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 17000000
+  },
+  "P-70812": {
+    "date": "2022-10-31",
+    "foot": "left",
+    "height": 178,
+    "position": "Second Striker",
+    "value": 2500000
+  },
+  "P-70867": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 183,
+    "position": "Left-Back",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1109,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 10000000
+  },
+  "P-71023": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 185,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 1,
+      "minutes_played": 1858,
+      "red_cards": 0,
+      "yellow_cards": 12
+    },
+    "value": 10000000
+  },
+  "P-71071": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 173,
+    "position": "Right-Back",
+    "season": {
+      "assists": 7,
+      "goals": 0,
+      "minutes_played": 3345,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 18000000
+  },
+  "P-71100": {
+    "date": "2022-10-27",
+    "foot": "left",
+    "height": 184,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 3,
+      "minutes_played": 1492,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 1700000
+  },
+  "P-71343": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 176,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 8,
+      "minutes_played": 3178,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 32000000
+  },
+  "P-71727": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 185,
+    "position": "Centre-Back",
+    "value": 2000000
+  },
+  "P-71859": {
+    "date": "2022-11-09",
+    "foot": "left",
+    "height": 191,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 4,
+      "goals": 5,
+      "minutes_played": 4063,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 33000000
+  },
+  "P-71875": {
+    "date": "2022-11-10",
+    "foot": "right",
+    "height": 185,
+    "position": "Right Midfield",
+    "value": 3000000
+  },
+  "P-72011": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 175,
+    "position": "Left Winger",
+    "season": {
+      "assists": 2,
+      "goals": 2,
+      "minutes_played": 718,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 7500000
+  },
+  "P-72028": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 190,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 4320,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 5000000
+  },
+  "P-72363": {
+    "date": "2022-11-14",
+    "foot": "both",
+    "height": 170,
+    "position": "Right Winger",
+    "season": {
+      "assists": 4,
+      "goals": 2,
+      "minutes_played": 641,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 5000000
+  },
+  "P-72399": {
+    "foot": "left",
+    "height": 185,
+    "position": "Central Midfield"
+  },
+  "P-72592": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 187,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 3,
+      "goals": 3,
+      "minutes_played": 1416,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 12000000
+  },
+  "P-72637": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 190,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 2,
+      "goals": 13,
+      "minutes_played": 1945,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 55000000
+  },
+  "P-72770": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 189,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1185,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 5000000
+  },
+  "P-73455": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 190,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 2970,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 4000000
+  },
+  "P-73491": {
+    "date": "2022-10-31",
+    "foot": "left",
+    "height": 176,
+    "position": "Right Winger",
+    "value": 5000000
+  },
+  "P-73572": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 189,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 3,
+      "minutes_played": 3885,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 70000000
+  },
+  "P-73694": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 192,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 2,
+      "minutes_played": 2656,
+      "red_cards": 1,
+      "yellow_cards": 9
+    },
+    "value": 3000000
+  },
+  "P-73712": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 172,
+    "position": "Left-Back",
+    "season": {
+      "assists": 4,
+      "goals": 0,
+      "minutes_played": 2690,
+      "red_cards": 1,
+      "yellow_cards": 15
+    },
+    "value": 14000000
+  },
+  "P-73834": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 188,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 2,
+      "minutes_played": 2306,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 22000000
+  },
+  "P-74007": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 177,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 1988,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 2000000
+  },
+  "P-74058": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 180,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1084,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 500000
+  },
+  "P-74071": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 183,
+    "position": "Right-Back",
+    "season": {
+      "assists": 2,
+      "goals": 0,
+      "minutes_played": 2231,
+      "red_cards": 1,
+      "yellow_cards": 2
+    },
+    "value": 15000000
+  },
+  "P-74098": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 175,
+    "position": "Left-Back",
+    "season": {
+      "assists": 2,
+      "goals": 0,
+      "minutes_played": 1703,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 2000000
+  },
+  "P-74111": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 179,
+    "position": "Right-Back",
+    "season": {
+      "assists": 4,
+      "goals": 2,
+      "minutes_played": 3936,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 45000000
+  },
+  "P-74337": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 175,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 3,
+      "minutes_played": 1787,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 9000000
+  },
+  "P-74612": {
+    "foot": "right",
+    "height": 188,
+    "position": "Centre-Back"
+  },
+  "P-74688": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 182,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 4,
+      "goals": 8,
+      "minutes_played": 2722,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 60000000
+  },
+  "P-74707": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 171,
+    "position": "Right Winger",
+    "season": {
+      "assists": 4,
+      "goals": 5,
+      "minutes_played": 2399,
+      "red_cards": 1,
+      "yellow_cards": 7
+    },
+    "value": 16000000
+  },
+  "P-74888": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 190,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1252,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 6000000
+  },
+  "P-74894": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 191,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 3,
+      "goals": 1,
+      "minutes_played": 1207,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 6000000
+  },
+  "P-74941": {
+    "date": "2022-11-03",
+    "foot": "both",
+    "height": 170,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 6,
+      "goals": 4,
+      "minutes_played": 2230,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 20000000
+  },
+  "P-75522": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 186,
+    "position": "Centre-Back",
+    "value": 3000000
+  },
+  "P-75628": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 178,
+    "position": "Central Midfield",
+    "value": 12000000
+  },
+  "P-75751": {
+    "date": "2022-11-01",
+    "foot": "right",
+    "height": 177,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 2,
+      "goals": 4,
+      "minutes_played": 2620,
+      "red_cards": 0,
+      "yellow_cards": 11
+    },
+    "value": 7000000
+  },
+  "P-75785": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 178,
+    "position": "Left-Back",
+    "season": {
+      "assists": 0,
+      "goals": 1,
+      "minutes_played": 1411,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 800000
+  },
+  "P-75820": {
+    "date": "2022-11-02",
+    "foot": "left",
+    "height": 185,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 2,
+      "minutes_played": 3648,
+      "red_cards": 0,
+      "yellow_cards": 10
+    },
+    "value": 20000000
+  },
+  "P-75912": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 177,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 7,
+      "goals": 20,
+      "minutes_played": 1896,
+      "red_cards": 1,
+      "yellow_cards": 2
+    },
+    "value": 3000000
+  },
+  "P-75926": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 190,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 2677,
+      "red_cards": 2,
+      "yellow_cards": 0
+    },
+    "value": 7000000
+  },
+  "P-75989": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 176,
+    "position": "Second Striker",
+    "season": {
+      "assists": 16,
+      "goals": 19,
+      "minutes_played": 2984,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 65000000
+  },
+  "P-76060": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 183,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 5,
+      "minutes_played": 4135,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 70000000
+  },
+  "P-76287": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 185,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 4,
+      "minutes_played": 3807,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 18000000
+  },
+  "P-76468": {
+    "date": "2022-11-09",
+    "foot": "left",
+    "height": 185,
+    "position": "Left Midfield",
+    "season": {
+      "assists": 4,
+      "goals": 3,
+      "minutes_played": 1231,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 9000000
+  },
+  "P-76835": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 185,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 2,
+      "goals": 1,
+      "minutes_played": 1209,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 15000000
+  },
+  "P-76842": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 178,
+    "position": "Right Winger",
+    "season": {
+      "assists": 11,
+      "goals": 15,
+      "minutes_played": 3715,
+      "red_cards": 0,
+      "yellow_cards": 9
+    },
+    "value": 90000000
+  },
+  "P-76864": {
+    "foot": "left",
+    "height": 170,
+    "position": "Attacking Midfield"
+  },
+  "P-76995": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 187,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 1350,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 3000000
+  },
+  "P-77071": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 188,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 7,
+      "minutes_played": 4104,
+      "red_cards": 0,
+      "yellow_cards": 9
+    },
+    "value": 55000000
+  },
+  "P-77224": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 183,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 5,
+      "goals": 5,
+      "minutes_played": 3563,
+      "red_cards": 0,
+      "yellow_cards": 15
+    },
+    "value": 28000000
+  },
+  "P-77335": {
+    "date": "2022-11-03",
+    "foot": "both",
+    "height": 183,
+    "position": "Left Winger",
+    "season": {
+      "assists": 10,
+      "goals": 24,
+      "minutes_played": 3823,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 70000000
+  },
+  "P-77382": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 185,
+    "position": "Centre-Back",
+    "value": 1800000
+  },
+  "P-77402": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 181,
+    "position": "Centre-Forward",
+    "value": 4500000
+  },
+  "P-77743": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 193,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 4,
+      "goals": 13,
+      "minutes_played": 3250,
+      "red_cards": 0,
+      "yellow_cards": 10
+    },
+    "value": 70000000
+  },
+  "P-77769": {
+    "date": "2022-11-09",
+    "foot": "left",
+    "height": 186,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 1,
+      "minutes_played": 1130,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 15000000
+  },
+  "P-77827": {
+    "date": "2022-11-04",
+    "foot": "right",
+    "height": 197,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 2790,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 1500000
+  },
+  "P-78056": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 182,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 4,
+      "goals": 7,
+      "minutes_played": 3132,
+      "red_cards": 0,
+      "yellow_cards": 11
+    },
+    "value": 13000000
+  },
+  "P-78091": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 178,
+    "position": "Left Winger",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 51,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 3000000
+  },
+  "P-78440": {
+    "date": "2022-10-26",
+    "foot": "right",
+    "height": 187,
+    "position": "Centre-Back",
+    "value": 700000
+  },
+  "P-78484": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 181,
+    "position": "Right-Back",
+    "season": {
+      "assists": 4,
+      "goals": 3,
+      "minutes_played": 3399,
+      "red_cards": 2,
+      "yellow_cards": 3
+    },
+    "value": 60000000
+  },
+  "P-78630": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 169,
+    "position": "Left-Back",
+    "season": {
+      "assists": 3,
+      "goals": 0,
+      "minutes_played": 2900,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 22000000
+  },
+  "P-78787": {
+    "date": "2022-11-01",
+    "foot": "right",
+    "height": 172,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 12,
+      "goals": 4,
+      "minutes_played": 3556,
+      "red_cards": 0,
+      "yellow_cards": 9
+    },
+    "value": 30000000
+  },
+  "P-78932": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 174,
+    "position": "Right-Back",
+    "season": {
+      "assists": 2,
+      "goals": 0,
+      "minutes_played": 1241,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 2000000
+  },
+  "P-79215": {
+    "date": "2022-11-11",
+    "foot": "both",
+    "height": 181,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 2,
+      "goals": 4,
+      "minutes_played": 3584,
+      "red_cards": 0,
+      "yellow_cards": 11
+    },
+    "value": 35000000
+  },
+  "P-79409": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 189,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 5,
+      "goals": 7,
+      "minutes_played": 1900,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 65000000
+  },
+  "P-79650": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 185,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 1,
+      "minutes_played": 2600,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 55000000
+  },
+  "P-79754": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 181,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 2,
+      "minutes_played": 1136,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 2500000
+  },
+  "P-79900": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 182,
+    "position": "Left Winger",
+    "season": {
+      "assists": 2,
+      "goals": 4,
+      "minutes_played": 916,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 4000000
+  },
+  "P-80088": {
+    "date": "2022-10-31",
+    "foot": "left",
+    "height": 174,
+    "position": "Left-Back",
+    "value": 3000000
+  },
+  "P-80505": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 186,
+    "position": "Goalkeeper",
+    "value": 1500000
+  },
+  "P-80656": {
+    "date": "2022-11-04",
+    "foot": "right",
+    "height": 180,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 1040,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 4500000
+  },
+  "P-80738": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 184,
+    "position": "Left Midfield",
+    "season": {
+      "assists": 17,
+      "goals": 6,
+      "minutes_played": 4241,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 24000000
+  },
+  "P-80826": {
+    "date": "2022-10-31",
+    "foot": "right",
+    "height": 185,
+    "position": "Goalkeeper",
+    "value": 1200000
+  },
+  "P-80838": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 184,
+    "position": "Right-Back",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 2456,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 12000000
+  },
+  "P-80930": {
+    "date": "2022-11-08",
+    "foot": null,
+    "height": 178,
+    "position": "Right-Back",
+    "value": 1500000
+  },
+  "P-80996": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 182,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 1979,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 50000000
+  },
+  "P-81142": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 190,
+    "position": "Goalkeeper",
+    "value": 200000
+  },
+  "P-81392": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 185,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1228,
+      "red_cards": 1,
+      "yellow_cards": 0
+    },
+    "value": 5000000
+  },
+  "P-81427": {
+    "date": "2022-11-02",
+    "foot": "left",
+    "height": 174,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 6,
+      "goals": 17,
+      "minutes_played": 2546,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 20000000
+  },
+  "P-81433": {
+    "date": "2022-10-31",
+    "foot": "right",
+    "height": 174,
+    "position": "Right Winger",
+    "value": 4000000
+  },
+  "P-81466": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 195,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1426,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 8000000
+  },
+  "P-81505": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 174,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 9,
+      "goals": 28,
+      "minutes_played": 3915,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 75000000
+  },
+  "P-81706": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 188,
+    "position": "Centre-Back",
+    "value": 2000000
+  },
+  "P-81947": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 189,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 4920,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 8500000
+  },
+  "P-81972": {
+    "date": "2022-11-01",
+    "foot": "right",
+    "height": 187,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 1,
+      "minutes_played": 2321,
+      "red_cards": 1,
+      "yellow_cards": 6
+    },
+    "value": 1000000
+  },
+  "P-81997": {
+    "date": "2022-11-04",
+    "foot": "right",
+    "height": 195,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 10,
+      "goals": 10,
+      "minutes_played": 3967,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 15000000
+  },
+  "P-82000": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 203,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 2970,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 2000000
+  },
+  "P-82010": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 180,
+    "position": "Left Winger",
+    "value": 1200000
+  },
+  "P-82056": {
+    "foot": "right",
+    "height": 180,
+    "position": "Centre-Forward"
+  },
+  "P-82143": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 180,
+    "position": "Left-Back",
+    "value": 1500000
+  },
+  "P-82216": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 178,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 3,
+      "minutes_played": 2377,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 38000000
+  },
+  "P-82313": {
+    "date": "2022-11-04",
+    "foot": "left",
+    "height": 187,
+    "position": "Right Winger",
+    "season": {
+      "assists": 11,
+      "goals": 13,
+      "minutes_played": 2573,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 20000000
+  },
+  "P-82447": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 180,
+    "position": "Central Midfield",
+    "value": 1800000
+  },
+  "P-82657": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 194,
+    "position": "Goalkeeper",
+    "value": 900000
+  },
+  "P-82877": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 187,
+    "position": "Right-Back",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 1051,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 15000000
+  },
+  "P-82889": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 177,
+    "position": "Left-Back",
+    "value": 575000
+  },
+  "P-82945": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 180,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 2,
+      "minutes_played": 887,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 1800000
+  },
+  "P-82956": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 186,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 2697,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 15000000
+  },
+  "P-83169": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 176,
+    "position": "Left Winger",
+    "season": {
+      "assists": 7,
+      "goals": 8,
+      "minutes_played": 3013,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 50000000
+  },
+  "P-83560": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 189,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 2,
+      "minutes_played": 1691,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 20000000
+  },
+  "P-83610": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 179,
+    "position": "Left Winger",
+    "season": {
+      "assists": 3,
+      "goals": 1,
+      "minutes_played": 918,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 10000000
+  },
+  "P-83822": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 184,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 1,
+      "goals": 8,
+      "minutes_played": 1710,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 4000000
+  },
+  "P-84190": {
+    "date": "2022-11-09",
+    "foot": "left",
+    "height": 187,
+    "position": "Left-Back",
+    "season": {
+      "assists": 13,
+      "goals": 1,
+      "minutes_played": 2478,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 20000000
+  },
+  "P-84269": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 175,
+    "position": "Defensive Midfield",
+    "value": 600000
+  },
+  "P-84382": {
+    "foot": "right",
+    "height": 174,
+    "position": "Right-Back"
+  },
+  "P-84424": {
+    "date": "2022-11-09",
+    "foot": "left",
+    "height": 184,
+    "position": "Left-Back",
+    "season": {
+      "assists": 3,
+      "goals": 1,
+      "minutes_played": 2506,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 50000000
+  },
+  "P-84430": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 179,
+    "position": "Right-Back",
+    "season": {
+      "assists": 3,
+      "goals": 6,
+      "minutes_played": 3366,
+      "red_cards": 1,
+      "yellow_cards": 8
+    },
+    "value": 18000000
+  },
+  "P-84563": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 172,
+    "position": "Left Winger",
+    "value": 900000
+  },
+  "P-84787": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 188,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 3,
+      "goals": 3,
+      "minutes_played": 4362,
+      "red_cards": 0,
+      "yellow_cards": 9
+    },
+    "value": 80000000
+  },
+  "P-84852": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 169,
+    "position": "Second Striker",
+    "season": {
+      "assists": 2,
+      "goals": 14,
+      "minutes_played": 2294,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 3400000
+  },
+  "P-85204": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 192,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 3645,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 18000000
+  },
+  "P-85438": {
+    "foot": "left",
+    "height": 185,
+    "position": "Goalkeeper"
+  },
+  "P-85577": {
+    "date": "2022-11-10",
+    "foot": "right",
+    "height": 185,
+    "position": "Left Winger",
+    "value": 25000000
+  },
+  "P-85579": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 177,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 1,
+      "goals": 3,
+      "minutes_played": 727,
+      "red_cards": 1,
+      "yellow_cards": 2
+    },
+    "value": 5000000
+  },
+  "P-85630": {
+    "date": "2022-11-08",
+    "foot": "left",
+    "height": 184,
+    "position": "Centre-Forward",
+    "value": 5000000
+  },
+  "P-85670": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 188,
+    "position": "Central Midfield",
+    "value": 6000000
+  },
+  "P-85696": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 189,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 0,
+      "goals": 9,
+      "minutes_played": 1022,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 28000000
+  },
+  "P-85823": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 179,
+    "position": "Left Winger",
+    "season": {
+      "assists": 4,
+      "goals": 2,
+      "minutes_played": 1775,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 6000000
+  },
+  "P-85860": {
+    "date": "2022-11-01",
+    "foot": "right",
+    "height": 187,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 18,
+      "goals": 27,
+      "minutes_played": 3442,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 20000000
+  },
+  "P-85878": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 187,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 3,
+      "goals": 2,
+      "minutes_played": 946,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 35000000
+  },
+  "P-86095": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 182,
+    "position": "Left-Back",
+    "season": {
+      "assists": 0,
+      "goals": 1,
+      "minutes_played": 449,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 3500000
+  },
+  "P-86410": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 177,
+    "position": "Defensive Midfield",
+    "value": 3000000
+  },
+  "P-86466": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 181,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 2,
+      "minutes_played": 3594,
+      "red_cards": 0,
+      "yellow_cards": 9
+    },
+    "value": 9000000
+  },
+  "P-86871": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 183,
+    "position": "Right-Back",
+    "season": {
+      "assists": 3,
+      "goals": 1,
+      "minutes_played": 3282,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 35000000
+  },
+  "P-86878": {
+    "date": "2022-10-26",
+    "foot": "right",
+    "height": 167,
+    "position": "Central Midfield",
+    "value": 13000000
+  },
+  "P-86909": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 177,
+    "position": "Right Winger",
+    "season": {
+      "assists": 11,
+      "goals": 10,
+      "minutes_played": 2652,
+      "red_cards": 1,
+      "yellow_cards": 4
+    },
+    "value": 9000000
+  },
+  "P-86920": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 194,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 3,
+      "minutes_played": 2290,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 35000000
+  },
+  "P-86937": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 187,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 2,
+      "goals": 2,
+      "minutes_played": 851,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 15000000
+  },
+  "P-86951": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 178,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 2,
+      "goals": 3,
+      "minutes_played": 1274,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 3000000
+  },
+  "P-87003": {
+    "date": "2022-11-02",
+    "foot": "left",
+    "height": 177,
+    "position": "Left-Back",
+    "season": {
+      "assists": 5,
+      "goals": 2,
+      "minutes_played": 2635,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 60000000
+  },
+  "P-87008": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 175,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 17,
+      "goals": 25,
+      "minutes_played": 3007,
+      "red_cards": 0,
+      "yellow_cards": 14
+    },
+    "value": 75000000
+  },
+  "P-87169": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 188,
+    "position": "Centre-Forward",
+    "value": 1400000
+  },
+  "P-87190": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 183,
+    "position": "Left-Back",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1348,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 18000000
+  },
+  "P-87284": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 182,
+    "position": "Centre-Back",
+    "value": 400000
+  },
+  "P-87514": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 174,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 5,
+      "goals": 2,
+      "minutes_played": 2090,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 12000000
+  },
+  "P-87569": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 176,
+    "position": "Attacking Midfield",
+    "value": 1500000
+  },
+  "P-87786": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 176,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 466,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 2200000
+  },
+  "P-87958": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 178,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 4,
+      "goals": 2,
+      "minutes_played": 2841,
+      "red_cards": 0,
+      "yellow_cards": 13
+    },
+    "value": 25000000
+  },
+  "P-88273": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 185,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 741,
+      "red_cards": 1,
+      "yellow_cards": 1
+    },
+    "value": 600000
+  },
+  "P-88360": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 173,
+    "position": "Right Winger",
+    "value": 900000
+  },
+  "P-88433": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 173,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 6,
+      "goals": 2,
+      "minutes_played": 3406,
+      "red_cards": 0,
+      "yellow_cards": 15
+    },
+    "value": 90000000
+  },
+  "P-88529": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 173,
+    "position": "Right-Back",
+    "value": 650000
+  },
+  "P-88715": {
+    "date": "2022-11-09",
+    "foot": "left",
+    "height": 197,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 3150,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 8000000
+  },
+  "P-88928": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 178,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 2,
+      "goals": 5,
+      "minutes_played": 775,
+      "red_cards": 1,
+      "yellow_cards": 2
+    },
+    "value": 8000000
+  },
+  "P-89070": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 198,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 3690,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 18000000
+  },
+  "P-89217": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 198,
+    "position": "Centre-Back",
+    "value": 4500000
+  },
+  "P-89248": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 188,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 4873,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 45000000
+  },
+  "P-89266": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 170,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 4,
+      "goals": 2,
+      "minutes_played": 3561,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 45000000
+  },
+  "P-89321": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 189,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 2,
+      "goals": 0,
+      "minutes_played": 2262,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 1500000
+  },
+  "P-89452": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 173,
+    "position": "Right-Back",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1355,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 16000000
+  },
+  "P-89573": {
+    "date": "2022-11-01",
+    "foot": "right",
+    "height": 191,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 1394,
+      "red_cards": 0,
+      "yellow_cards": 10
+    },
+    "value": 9000000
+  },
+  "P-89598": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 189,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 2537,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 10000000
+  },
+  "P-89710": {
+    "date": "2022-11-01",
+    "foot": "right",
+    "height": 195,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 3,
+      "minutes_played": 1904,
+      "red_cards": 1,
+      "yellow_cards": 8
+    },
+    "value": 100000
+  },
+  "P-89750": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 192,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 9,
+      "goals": 19,
+      "minutes_played": 3068,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 4000000
+  },
+  "P-89845": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 185,
+    "position": "Centre-Forward",
+    "value": 1800000
+  },
+  "P-89863": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 189,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 2099,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 14000000
+  },
+  "P-89869": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 192,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 3,
+      "minutes_played": 3201,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 60000000
+  },
+  "P-89948": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 188,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 6,
+      "goals": 12,
+      "minutes_played": 2574,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 25000000
+  },
+  "P-90012": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 181,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 19,
+      "goals": 12,
+      "minutes_played": 4222,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 75000000
+  },
+  "P-90423": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 182,
+    "position": "Centre-Forward",
+    "value": 3000000
+  },
+  "P-90626": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 197,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 3,
+      "minutes_played": 2542,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 6000000
+  },
+  "P-90689": {
+    "date": "2022-11-10",
+    "foot": "left",
+    "height": 183,
+    "position": "Left-Back",
+    "value": 400000
+  },
+  "P-90796": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 185,
+    "position": "Left-Back",
+    "season": {
+      "assists": 5,
+      "goals": 2,
+      "minutes_played": 2593,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 15000000
+  },
+  "P-90867": {
+    "date": "2022-11-10",
+    "foot": "right",
+    "height": 185,
+    "position": "Central Midfield",
+    "value": 1750000
+  },
+  "P-90908": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 176,
+    "position": "Second Striker",
+    "season": {
+      "assists": 11,
+      "goals": 9,
+      "minutes_played": 2795,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 25000000
+  },
+  "P-90913": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 195,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 630,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 5000000
+  },
+  "P-91029": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 186,
+    "position": "Centre-Forward",
+    "value": 800000
+  },
+  "P-91268": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 191,
+    "position": "Central Midfield",
+    "value": 1200000
+  },
+  "P-91294": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 184,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 1,
+      "minutes_played": 2727,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 2000000
+  },
+  "P-91324": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 191,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 4,
+      "goals": 5,
+      "minutes_played": 4180,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 25000000
+  },
+  "P-91350": {
+    "date": "2022-11-09",
+    "foot": "both",
+    "height": 187,
+    "position": "Right-Back",
+    "season": {
+      "assists": 0,
+      "goals": 1,
+      "minutes_played": 713,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 8000000
+  },
+  "P-91431": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 175,
+    "position": "Right-Back",
+    "season": {
+      "assists": 4,
+      "goals": 1,
+      "minutes_played": 2240,
+      "red_cards": 1,
+      "yellow_cards": 13
+    },
+    "value": 12000000
+  },
+  "P-91543": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 176,
+    "position": "Left-Back",
+    "value": 1500000
+  },
+  "P-91889": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 176,
+    "position": "Left-Back",
+    "value": 500000
+  },
+  "P-92004": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 175,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 14,
+      "goals": 14,
+      "minutes_played": 3179,
+      "red_cards": 0,
+      "yellow_cards": 10
+    },
+    "value": 75000000
+  },
+  "P-92135": {
+    "date": "2022-11-01",
+    "foot": "right",
+    "height": 183,
+    "position": "Right-Back",
+    "season": {
+      "assists": 6,
+      "goals": 0,
+      "minutes_played": 1229,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 8000000
+  },
+  "P-92252": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 179,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 3,
+      "minutes_played": 760,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 8000000
+  },
+  "P-92343": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 180,
+    "position": "Right-Back",
+    "value": 300000
+  },
+  "P-92353": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 171,
+    "position": "Second Striker",
+    "season": {
+      "assists": 4,
+      "goals": 14,
+      "minutes_played": 2373,
+      "red_cards": 1,
+      "yellow_cards": 3
+    },
+    "value": 40000000
+  },
+  "P-92482": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 185,
+    "position": "Goalkeeper",
+    "value": 500000
+  },
+  "P-92513": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 197,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 3690,
+      "red_cards": 0,
+      "yellow_cards": 1
+    },
+    "value": 32000000
+  },
+  "P-92628": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 188,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 2,
+      "goals": 3,
+      "minutes_played": 2680,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 30000000
+  },
+  "P-92710": {
+    "date": "2022-11-07",
+    "foot": "both",
+    "height": 185,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 2,
+      "goals": 7,
+      "minutes_played": 2304,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 5000000
+  },
+  "P-92761": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 170,
+    "position": "Central Midfield",
+    "value": 1000000
+  },
+  "P-92812": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 176,
+    "position": "Left Winger",
+    "season": {
+      "assists": 18,
+      "goals": 23,
+      "minutes_played": 4758,
+      "red_cards": 0,
+      "yellow_cards": 7
+    },
+    "value": 120000000
+  },
+  "P-92987": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 187,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 14,
+      "goals": 17,
+      "minutes_played": 3690,
+      "red_cards": 0,
+      "yellow_cards": 5
+    },
+    "value": 30000000
+  },
+  "P-93173": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 183,
+    "position": "Centre-Back",
+    "value": 1000000
+  },
+  "P-93209": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 184,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 1,
+      "minutes_played": 602,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 1800000
+  },
+  "P-93688": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 180,
+    "position": "Central Midfield",
+    "value": 500000
+  },
+  "P-93781": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 181,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 5,
+      "goals": 0,
+      "minutes_played": 1779,
+      "red_cards": 0,
+      "yellow_cards": 10
+    },
+    "value": 2500000
+  },
+  "P-93884": {
+    "date": "2022-11-03",
+    "foot": "both",
+    "height": 186,
+    "position": "Left Winger",
+    "season": {
+      "assists": 15,
+      "goals": 8,
+      "minutes_played": 4214,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 10000000
+  },
+  "P-93920": {
+    "date": "2022-11-09",
+    "foot": "left",
+    "height": 180,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 3,
+      "goals": 5,
+      "minutes_played": 1976,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 3000000
+  },
+  "P-94091": {
+    "date": "2022-11-01",
+    "foot": "right",
+    "height": 182,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 2,
+      "goals": 0,
+      "minutes_played": 2795,
+      "red_cards": 0,
+      "yellow_cards": 11
+    },
+    "value": 18000000
+  },
+  "P-94093": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 176,
+    "position": "Left Winger",
+    "season": {
+      "assists": 1,
+      "goals": 4,
+      "minutes_played": 1046,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 4000000
+  },
+  "P-94271": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 190,
+    "position": "Goalkeeper",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 3510,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 25000000
+  },
+  "P-94317": {
+    "date": "2022-11-08",
+    "foot": "left",
+    "height": 191,
+    "position": "Goalkeeper",
+    "value": 1500000
+  },
+  "P-94422": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 170,
+    "position": "Right-Back",
+    "value": 1200000
+  },
+  "P-94500": {
+    "date": "2022-11-09",
+    "foot": "right",
+    "height": 179,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 5,
+      "goals": 4,
+      "minutes_played": 2021,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 5500000
+  },
+  "P-94579": {
+    "date": "2022-10-27",
+    "foot": "left",
+    "height": 179,
+    "position": "Left-Back",
+    "value": 1800000
+  },
+  "P-94647": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 185,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 2,
+      "goals": 2,
+      "minutes_played": 1181,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 12000000
+  },
+  "P-94779": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 173,
+    "position": "Right Winger",
+    "season": {
+      "assists": 1,
+      "goals": 0,
+      "minutes_played": 267,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 17000000
+  },
+  "P-94815": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 195,
+    "position": "Goalkeeper",
+    "value": 5000000
+  },
+  "P-95036": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 197,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 7,
+      "goals": 11,
+      "minutes_played": 3604,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 14000000
+  },
+  "P-95062": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 174,
+    "position": "Right Winger",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 263,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 3000000
+  },
+  "P-95181": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 175,
+    "position": "Attacking Midfield",
+    "season": {
+      "assists": 14,
+      "goals": 20,
+      "minutes_played": 3290,
+      "red_cards": 0,
+      "yellow_cards": 9
+    },
+    "value": 55000000
+  },
+  "P-95198": {
+    "date": "2022-11-07",
+    "foot": "right",
+    "height": 169,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 1,
+      "goals": 3,
+      "minutes_played": 1079,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 4000000
+  },
+  "P-95273": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 173,
+    "position": "Right-Back",
+    "value": 2000000
+  },
+  "P-95312": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 172,
+    "position": "Left Winger",
+    "season": {
+      "assists": 5,
+      "goals": 12,
+      "minutes_played": 3098,
+      "red_cards": 0,
+      "yellow_cards": 2
+    },
+    "value": 30000000
+  },
+  "P-95374": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 189,
+    "position": "Defensive Midfield",
+    "value": 400000
+  },
+  "P-95754": {
+    "date": "2022-11-10",
+    "foot": "right",
+    "height": 190,
+    "position": "Defensive Midfield",
+    "value": 450000
+  },
+  "P-95763": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 182,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 8,
+      "goals": 7,
+      "minutes_played": 2107,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 14000000
+  },
+  "P-95766": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 186,
+    "position": "Left-Back",
+    "season": {
+      "assists": 7,
+      "goals": 0,
+      "minutes_played": 4066,
+      "red_cards": 0,
+      "yellow_cards": 10
+    },
+    "value": 6500000
+  },
+  "P-95847": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 174,
+    "position": "Central Midfield",
+    "season": {
+      "assists": 3,
+      "goals": 0,
+      "minutes_played": 670,
+      "red_cards": 0,
+      "yellow_cards": 0
+    },
+    "value": 4000000
+  },
+  "P-96259": {
+    "date": "2022-11-04",
+    "foot": "right",
+    "height": 183,
+    "position": "Right Winger",
+    "season": {
+      "assists": 4,
+      "goals": 1,
+      "minutes_played": 1558,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 12000000
+  },
+  "P-96347": {
+    "date": "2022-10-31",
+    "foot": "right",
+    "height": 187,
+    "position": "Centre-Back",
+    "value": 6000000
+  },
+  "P-96510": {
+    "date": "2022-11-04",
+    "foot": "left",
+    "height": 173,
+    "position": "Left-Back",
+    "season": {
+      "assists": 3,
+      "goals": 2,
+      "minutes_played": 2481,
+      "red_cards": 2,
+      "yellow_cards": 7
+    },
+    "value": 5000000
+  },
+  "P-96662": {
+    "date": "2022-10-31",
+    "foot": "right",
+    "height": 184,
+    "position": "Goalkeeper",
+    "value": 1200000
+  },
+  "P-96697": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 168,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 0,
+      "goals": 0,
+      "minutes_played": 1182,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 3500000
+  },
+  "P-97485": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 181,
+    "position": "Left Winger",
+    "value": 1200000
+  },
+  "P-97615": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 188,
+    "position": "Right-Back",
+    "season": {
+      "assists": 7,
+      "goals": 7,
+      "minutes_played": 3656,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 28000000
+  },
+  "P-97698": {
+    "date": "2022-11-11",
+    "foot": "left",
+    "height": 180,
+    "position": "Left-Back",
+    "season": {
+      "assists": 2,
+      "goals": 1,
+      "minutes_played": 2706,
+      "red_cards": 1,
+      "yellow_cards": 7
+    },
+    "value": 4500000
+  },
+  "P-97778": {
+    "date": "2022-11-07",
+    "foot": "both",
+    "height": 179,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 20,
+      "goals": 7,
+      "minutes_played": 3210,
+      "red_cards": 0,
+      "yellow_cards": 8
+    },
+    "value": 60000000
+  },
+  "P-97800": {
+    "date": "2022-11-10",
+    "foot": "left",
+    "height": 179,
+    "position": "Central Midfield",
+    "value": 500000
+  },
+  "P-97838": {
+    "foot": "right",
+    "height": 183,
+    "position": "Centre-Back"
+  },
+  "P-97912": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 186,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 2,
+      "minutes_played": 1305,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 600000
+  },
+  "P-98199": {
+    "date": "2022-11-03",
+    "foot": "right",
+    "height": 185,
+    "position": "Defensive Midfield",
+    "season": {
+      "assists": 6,
+      "goals": 5,
+      "minutes_played": 4199,
+      "red_cards": 0,
+      "yellow_cards": 6
+    },
+    "value": 45000000
+  },
+  "P-98435": {
+    "date": "2022-11-10",
+    "foot": "left",
+    "height": 194,
+    "position": "Centre-Back",
+    "value": 20000000
+  },
+  "P-98747": {
+    "foot": "right",
+    "height": 192,
+    "position": "Defensive Midfield"
+  },
+  "P-98775": {
+    "date": "2022-11-11",
+    "foot": "right",
+    "height": 180,
+    "position": "Right Winger",
+    "season": {
+      "assists": 5,
+      "goals": 6,
+      "minutes_played": 1622,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 3000000
+  },
+  "P-98929": {
+    "date": "2022-11-02",
+    "foot": "right",
+    "height": 188,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 0,
+      "goals": 5,
+      "minutes_played": 2643,
+      "red_cards": 0,
+      "yellow_cards": 4
+    },
+    "value": 12000000
+  },
+  "P-99025": {
+    "date": "2022-11-03",
+    "foot": "left",
+    "height": 191,
+    "position": "Centre-Back",
+    "season": {
+      "assists": 1,
+      "goals": 3,
+      "minutes_played": 3417,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 38000000
+  },
+  "P-99177": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 177,
+    "position": "Defensive Midfield",
+    "value": 300000
+  },
+  "P-99461": {
+    "date": "2022-11-07",
+    "foot": "left",
+    "height": 190,
+    "position": "Centre-Forward",
+    "season": {
+      "assists": 3,
+      "goals": 10,
+      "minutes_played": 2368,
+      "red_cards": 0,
+      "yellow_cards": 3
+    },
+    "value": 6000000
+  },
+  "P-99590": {
+    "date": "2022-11-14",
+    "foot": "left",
+    "height": 187,
+    "position": "Attacking Midfield",
+    "value": 150000
+  },
+  "P-99817": {
+    "date": "2022-11-14",
+    "foot": "right",
+    "height": 174,
+    "position": "Central Midfield",
+    "value": 1000000
+  },
+  "P-99821": {
+    "date": "2022-10-27",
+    "foot": "right",
+    "height": 193,
+    "position": "Goalkeeper",
+    "value": 1500000
+  },
+  "P-99988": {
+    "date": "2022-11-08",
+    "foot": "right",
+    "height": 188,
+    "position": "Goalkeeper",
+    "value": 8500000
+  }
+}

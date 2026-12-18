@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+from src.profiles import ability, build, skill
 from src.team import Team
 
 DATA = Path(__file__).resolve().parents[1] / "data"
@@ -77,12 +78,19 @@ def catalogue(team):
     )
 
 
-CATALOG = {t: catalogue(t) for t in TEAMS}
+LEGACY = {t: catalogue(t) for t in TEAMS}
 # Index translations by the original spelling, never by mutable lineup position.
 RUSSIAN = json.loads((DATA / "names.ru.json").read_text(encoding="utf-8"))
-for team, nation in CATALOG.items():
+for team, nation in LEGACY.items():
     for player in nation["players"]:
         player["ru"] = RUSSIAN[team][player["name"]]
+
+CATALOG = build(NAMES, TEAMS)
+
+
+def roster(team, s):
+    return (CATALOG if s.get("edition") == 2022 else LEGACY)[team]["players"]
+
 
 if set(CATALOG) != set(NAMES) or set(CATALOG) != {t for g in GROUPS.values() for t in g}:
     raise ValueError("Group and squad lists disagree")
@@ -92,9 +100,10 @@ def slots(formation):
     return "G" + "".join(role * int(n) for role, n in zip("DMF", formation.split("-"), strict=True))
 
 
-def fresh(team):
-    n = len(CATALOG[team]["players"])
+def fresh(team, edition=2022):
+    n = len(roster(team, {"edition": edition}))
     s = dict(
+        edition=edition,
         morale=65,
         previous=[],
         talk="trust",
@@ -115,33 +124,37 @@ def fresh(team):
 
 def effective(p, energy, role):
     penalty = 0 if role == p["role"] else (35 if "G" in (role, p["role"]) else 8)
-    return p["rating"] - penalty - (100 - energy) * 0.22
+    return (
+        (ability(p["skills"], role) if "skills" in p else p["rating"])
+        - penalty
+        - (100 - energy) * 0.22
+    )
 
 
 def available(s, i):
     return not (s["injury"][i] or s["ban"][i])
 
 
-def field_players(team, xi):
+def field_players(team, xi, s=None):
     """Both the actual keeper and registered keepers are ineligible for standards."""
-    roster = CATALOG[team]["players"]
-    return [p for p in xi[1:] if p is not None and roster[p]["role"] != "G"]
+    players = roster(team, s) if s is not None else CATALOG[team]["players"]
+    return [p for p in xi[1:] if p is not None and players[p]["role"] != "G"]
 
 
 def assign(team, s):
-    players = CATALOG[team]["players"]
-    field = field_players(team, s["xi"])
-    for key, bonus in [("captain", ""), ("penalty", "F"), ("setpiece", "M")]:
+    players = roster(team, s)
+    field = field_players(team, s["xi"], s)
+    for key, attribute in [("captain", None), ("penalty", "finish"), ("setpiece", "pass")]:
         pool = s["xi"] if key == "captain" else field
         if s[key] is None or s[key] not in pool:
             s[key] = max(
                 (i for i in pool if i is not None),
-                key=lambda i: players[i]["rating"] + 5 * (players[i]["role"] == bonus),
+                key=lambda i: skill(players[i], attribute) if attribute else players[i]["rating"],
             )
 
 
 def auto(team, s):
-    players = CATALOG[team]["players"]
+    players = roster(team, s)
     pool = [i for i in range(len(players)) if available(s, i)]
     if len(pool) < 11:
         raise ValueError("Недостаточно доступных игроков")
@@ -174,7 +187,7 @@ def choose(team, s, form, xi, tactic, roles, live=None):
         raise ValueError("Проверьте состав и доступность игроков")
     if set(roles) != {"captain", "penalty", "setpiece"} or not set(roles.values()) <= set(ids):
         raise ValueError("Назначьте капитана и исполнителей из состава")
-    eligible = field_players(team, xi)
+    eligible = field_players(team, xi, s)
     if roles["penalty"] not in eligible or roles["setpiece"] not in eligible:
         raise ValueError("Для пенальти и угловых выберите полевого игрока")
     if live:

@@ -1,6 +1,7 @@
 """One ledger of match events, including shoot-outs separate from regulation goals."""
 
-from src.squads import CATALOG, assign, available, choose, effective, field_players, slots
+from src.profiles import skill
+from src.squads import assign, available, choose, effective, field_players, roster, slots
 
 
 def kickoff(fixture, seed):
@@ -58,7 +59,7 @@ def record(m, side, kind, player=None, other=None, **details):
 
 
 def strength(team, s):
-    players = CATALOG[team]["players"]
+    players = roster(team, s)
     lines = {r: [] for r in "GDMF"}
     for r, i in zip(slots(s["formation"]), s["xi"]):
         if i is not None:
@@ -73,7 +74,7 @@ def strength(team, s):
 
 def automatic_sub(m, side, s):
     t = m["teams"][side]
-    players = CATALOG[t]["players"]
+    players = roster(t, s)
     bench = [
         i
         for i in range(len(players))
@@ -106,6 +107,8 @@ def foul(m, side, s, rng):
     stat["fouls"] += 1
     player = rng.choice([p for p in s["xi"][1:] if p is not None])
     draw = rng.random()
+    discipline = skill(roster(m["teams"][side], s)[player], "discipline")
+    draw *= max(0.65, 1 + (discipline - 75) * 0.012)
     if draw >= 0.164 or len([i for i in s["xi"] if i is not None]) <= 7:
         return
     second = player in m["booked"][side]
@@ -129,12 +132,12 @@ def shootout(m, squads, rng):
     m["pens"] = [0, 0]
     orders = []
     for t, s in zip(m["teams"], squads):
-        ps = CATALOG[t]["players"]
-        field = field_players(t, s["xi"])
+        ps = roster(t, s)
+        field = field_players(t, s["xi"], s)
         orders.append(
             sorted(
                 [i for i in s["xi"] if i is not None],
-                key=lambda i: (i in field, i == s["penalty"], ps[i]["rating"]),
+                key=lambda i: (i in field, i == s["penalty"], skill(ps[i], "finish")),
                 reverse=True,
             )
         )
@@ -143,8 +146,10 @@ def shootout(m, squads, rng):
     while True:
         for i in range(2):
             p = orders[i][kicks[i] % size]
-            rating = CATALOG[m["teams"][i]]["players"][p]["rating"]
-            keeper = CATALOG[m["teams"][1 - i]]["players"][squads[1 - i]["xi"][0]]["rating"]
+            rating = skill(roster(m["teams"][i], squads[i])[p], "finish")
+            keeper = skill(
+                roster(m["teams"][1 - i], squads[1 - i])[squads[1 - i]["xi"][0]], "reflex"
+            )
             goal = rng.random() < 0.76 + (rating - keeper) * 0.004
             record(m, i, "converted" if goal else "missed", p, context="penalty", x=94, y=34)
             m["pens"][i] += int(goal)

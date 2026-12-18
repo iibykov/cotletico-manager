@@ -3,8 +3,9 @@
 from random import Random
 
 from src.match import record
+from src.profiles import skill
 from src.simulation import clamp
-from src.squads import CATALOG, slots
+from src.squads import roster, slots
 
 
 def check_goal(m, i, p, rng, corner):
@@ -57,9 +58,9 @@ def shot_position(m, side, context):
 
 def expected_goals(x, y, context, rating, defense, keeper):
     if context == "penalty":
-        return 0.76
+        return round(clamp(0.76 + (rating - keeper) * 0.003, 0.58, 0.90), 3)
     if context == "free":
-        return 0.07
+        return round(clamp(0.07 + (rating - keeper) * 0.0015, 0.025, 0.14), 3)
     if context == "keeper":
         return 0.10
     quality = (rating - defense) * 0.0018 + (80 - keeper) * 0.001
@@ -70,9 +71,13 @@ def expected_goals(x, y, context, rating, defense, keeper):
 
 def shot(m, i, s, lines, rng, *, penalty=False, corner=False, joined=False, free=False):
     stat = m["stats"][i]
-    players = CATALOG[m["teams"][i]]["players"]
+    players = roster(m["teams"][i], s)
     options = [
-        (p, {"D": 1, "M": 3, "F": 8}[r])
+        (
+            p,
+            ({"D": 4, "M": 2, "F": 6} if corner else {"D": 1, "M": 3, "F": 8})[r]
+            * (skill(players[p], "header" if corner else "finish") / 76) ** 2,
+        )
         for p, r in zip(s["xi"][1:], slots(s["formation"])[1:])
         if p is not None and players[p]["role"] != "G" and not (corner and p == s["setpiece"])
     ]
@@ -92,14 +97,40 @@ def shot(m, i, s, lines, rng, *, penalty=False, corner=False, joined=False, free
         context = "free"
     x, y = shot_position(m, i, context)
     keeper, defense, *_ = lines[1 - i]
-    xg = expected_goals(x, y, context, players[p]["rating"], defense, keeper)
-    location = dict(x=x, y=y, xg=xg)
+    shooter = players[p]
+    shape = m.get("shape", [{}, {}])[1 - i]
+    setup = {}
+    if context == "play":
+        motion = Random(m["seed"] ^ 0xBA11)
+        pressure = shape.get("press", 0)
+        control = (skill(shooter, "dribble") + skill(shooter, "speed")) / 2
+        # A first-time finish or a run into space, with the point of contact saved for replay.
+        if motion.random() > clamp(
+            0.18 + 0.09 * pressure + 0.008 * (defense - control), 0.07, 0.42
+        ):
+            run = clamp(motion.uniform(5, 10) + 0.08 * (control - defense) - pressure, 3, 12)
+            x = round(min(x + run * 0.24, 100), 1)
+            y = round(y + (34 - y) * 0.12, 1)
+            setup["receive"] = [
+                round(x - run, 1),
+                round(y + (1 if y >= 34 else -1) * run * motion.uniform(0.25, 0.68), 1),
+            ]
+    if corner:
+        quality = skill(shooter, "header")
+    elif free:
+        quality = 0.65 * skill(shooter, "distance") + 0.35 * skill(shooter, "pass")
+    else:
+        quality = skill(shooter, "distance" if x < 87 else "finish")
+    xg = expected_goals(x, y, context, quality, defense, keeper)
+    location = dict(x=x, y=y, xg=xg, shape=shape, **setup)
     draw = rng.random()
     # Cosmetic and review draws use an independent stream, so a change of wording
     # or the addition of a bench reaction cannot influence the next possession.
     detail = Random(m["seed"] ^ 0xC071E7)
     if draw < xg and not penalty and not free and not check_goal(m, i, p, detail, corner):
         return
+    if "receive" in setup:
+        m["touches"].append([i, *setup["receive"]])
     m["touches"].append([i, x, y])
     stat["shots"] += 1
     stat["xg"] = round(stat["xg"] + xg, 3)
@@ -107,7 +138,14 @@ def shot(m, i, s, lines, rng, *, penalty=False, corner=False, joined=False, free
         stat["onTarget"] += 1
         assist = None
         if not penalty and not free and rng.random() < 0.76:
-            assist = s["setpiece"] if corner else rng.choice([j for j, w in options if j != p])
+            passers = [j for j, w in options if j != p]
+            assist = (
+                s["setpiece"]
+                if corner
+                else rng.choices(
+                    passers, weights=[skill(players[j], "vision") ** 3 for j in passers]
+                )[0]
+            )
         record(m, i, "goal", p, assist, context=context, **location)
         reaction(m, i, detail)
     elif draw < (0.92 if penalty else 0.35 + xg * 0.35):

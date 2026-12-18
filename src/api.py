@@ -19,7 +19,7 @@ from src.coaching import TALKS, init_match, prepare, speech
 from src.commands import Lineup
 from src.rooms import mount
 from src.schedule import STADIUMS, tables
-from src.squads import CATALOG, DATA, FORMATIONS, GROUPS, assign, auto
+from src.squads import CATALOG, DATA, FORMATIONS, GROUPS, LEGACY, assign, auto
 from src.tournament import awards, finish, new, play, seek, start
 
 DB = Path(os.environ.get("COTLETICO_DB", DATA.parent / "saves.sqlite"))
@@ -68,6 +68,7 @@ def save(db, id, rev, g):
 
 def view(id, rev, g, partial=False):
     result = dict(
+        edition=next(iter(g["states"].values())).get("edition", 0),
         id=id,
         rev=rev,
         team=g["team"],
@@ -100,8 +101,10 @@ class Decision(BaseModel):
 
 
 @app.get("/api/catalog")
-def catalog():
-    return dict(teams=CATALOG, groups=GROUPS, formations=FORMATIONS, stadiums=STADIUMS)
+def catalog(legacy: bool = False):
+    return dict(
+        teams=LEGACY if legacy else CATALOG, groups=GROUPS, formations=FORMATIONS, stadiums=STADIUMS
+    )
 
 
 @app.get("/api/games")

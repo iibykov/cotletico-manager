@@ -11,7 +11,7 @@ from src.tournament import awards, finish, new, play, start
 
 
 def test_rosters_and_pairs():
-    assert sum(len(t["players"]) for t in CATALOG.values()) == 749
+    assert sum(len(t["players"]) for t in CATALOG.values()) == 831
     for team in CATALOG:
         assert len(set(fresh(team)["xi"])) == 11
     pairs = [frozenset(m["teams"]) for m in fixtures()]

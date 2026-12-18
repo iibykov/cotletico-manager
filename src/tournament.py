@@ -6,7 +6,7 @@ from src.coaching import adjust_mood, init_match, prepare, recover_mood
 from src.match import kickoff
 from src.match_event_generator import advance
 from src.schedule import fixtures, playoff
-from src.squads import CATALOG, TEAMS, auto, available, fresh
+from src.squads import TEAMS, auto, available, fresh, roster
 
 
 def new(team, seed):
@@ -138,6 +138,10 @@ def awards(g):
     best = []
     for role, n in zip("GDMF", [1, 4, 3, 3]):
         best.extend(
-            [r for r in ranking if CATALOG[r["team"]]["players"][r["id"]]["role"] == role][:n]
+            [
+                r
+                for r in ranking
+                if roster(r["team"], g["states"][r["team"]])[r["id"]]["role"] == role
+            ][:n]
         )
     return dict(ranking=ranking, best=best)
