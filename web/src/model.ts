@@ -100,10 +100,12 @@ export type Row = {
   gd: number;
   points: number;
 };
-export type Game = {
+export type Game = TournamentState & {
   id: number;
   rev: number;
   seed: number;
+};
+export type TournamentState = {
   team: string;
   champion: string | null;
   squad: Squad;
@@ -133,9 +135,12 @@ export type Screen =
   | "leaders"
   | "bracket";
 export type Controls = {
-  g: Game;
+  g: TournamentState;
   go: (v: Screen) => void;
-  send: (action: string, extra?: object) => Promise<Game | undefined>;
+  send: (
+    action: string,
+    extra?: object,
+  ) => Promise<TournamentState | undefined>;
   open: (m: Match) => void;
   busy: boolean;
 };

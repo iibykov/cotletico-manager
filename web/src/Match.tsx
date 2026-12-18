@@ -162,7 +162,7 @@ export function MatchView({
       ),
     );
     return () => clearTimeout(timer);
-  }, [running, replay, busy, speed, g.rev, settings, review, room, m.halftime]);
+  }, [running, replay, busy, speed, m, settings, review, room, m.halftime]);
   const labels = {
     possession: "Владение",
     shots: "Удары",

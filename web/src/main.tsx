@@ -39,6 +39,7 @@ import {
 import { Team, Table } from "./ui";
 import { Choose, Hub, Leaders, Calendar, Bracket } from "./Tournament";
 import { Rooms } from "./Room";
+import { local } from "./room/useRoom";
 import { MatchView } from "./Match";
 import { SquadView } from "./Squad";
 
@@ -410,7 +411,7 @@ init()
     root.render(
       location.hash === "#friends" ||
         location.hash.startsWith("#room=") ||
-        !["localhost", "127.0.0.1"].includes(location.hostname) ? (
+        !local ? (
         <Rooms />
       ) : (
         <App />

@@ -1,4 +1,10 @@
-import { db, name, type Fixture, type Match, type Game } from "./model";
+import {
+  db,
+  name,
+  type Fixture,
+  type Match,
+  type TournamentState,
+} from "./model";
 import { ChevronRight } from "lucide-react";
 export function Flag({ t }: { t: string }) {
   return <img className="flag" alt="" src={"/flags/" + db.teams[t].flag} />;
@@ -24,7 +30,7 @@ export function Versus({ m }: { m: Fixture }) {
     </div>
   );
 }
-export function Table({ g, k }: { g: Game; k: string }) {
+export function Table({ g, k }: { g: TournamentState; k: string }) {
   return (
     <div className="panel tablewrap">
       <h3>Группа {k}</h3>
