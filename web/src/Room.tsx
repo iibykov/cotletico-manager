@@ -121,10 +121,6 @@ export function Rooms() {
                 replay={report}
                 room={controls}
                 paused={room.mode === "paused"}
-                speed={4}
-                autoplay={false}
-                setSpeed={() => {}}
-                settings={false}
               />
             ) : g.champion ? (
               <Hub {...c} />
