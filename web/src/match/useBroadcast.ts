@@ -72,7 +72,7 @@ export function useBroadcast({
         }
       },
       Math.max(
-        speed === 8 ? 440 : 900 / speed,
+        speed === 8 ? 440 : (m.track != null ? 2850 : 900) / speed,
         m.events.at(-1)?.minute === m.minute &&
           m.events.at(-1)?.added === m.added &&
           ["own", "goal", "woodwork", "clearance"].includes(

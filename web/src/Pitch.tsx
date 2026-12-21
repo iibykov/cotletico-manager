@@ -6,7 +6,15 @@ import { HeatMap, ShotMap, result } from "./pitch/Maps";
 import { ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
 import { clock, name, playerName, type Match } from "./model";
 import { Flag } from "./ui";
-export function Pitch({ m }: { m: Match }) {
+export function Pitch({
+  m,
+  control,
+  pace,
+}: {
+  m: Match;
+  control?: () => void;
+  pace?: number;
+}) {
   const [tab, view] = useState(m.track !== undefined ? 3 : 0),
     [side, change] = useState(0),
     [pick, select] = useState<number | null>(null),
@@ -42,7 +50,7 @@ export function Pitch({ m }: { m: Match }) {
         ))}
       </div>
       {tab === 3 ? (
-        <Film m={m} />
+        <Film m={m} control={control} pace={pace} />
       ) : (
         <>
           {tab === 0 ? (

@@ -149,8 +149,40 @@ def estimate(team, p, market, fallback):
     scores["pass"] += assists * 0.7
     scores.update({key.rstrip("_"): v for key, v in edits.items()})
     skills = {k: round(clamp(v, 5, 99)) for k, v in scores.items()}
+    # Gameplay archetypes and temperament are estimates, not biographical claims.
+    style = (
+        "keeper"
+        if role == "G"
+        else "creator"
+        if skills["vision"] >= 90 and skills["dribble"] < 94
+        else "dribbler"
+        if skills["dribble"] >= 93 and skills["speed"] < 92
+        else "runner"
+        if skills["speed"] >= 87 and role in "MF"
+        else "target"
+        if role == "F" and skills["header"] >= 82
+        else "creator"
+        if role == "M" and skills["pass"] >= 80
+        else "dribbler"
+        if role == "F" and skills["dribble"] >= 80
+        else "stopper"
+        if role == "D"
+        else "balanced"
+    )
+    traits = dict(
+        leadership=round(
+            clamp(53 + 1.6 * (age - 20) + minutes / 220 + (0.1 * skills["vision"]), 38, 96)
+        ),
+        composure=round(clamp(level + age_bonus + (skills["discipline"] - 75) * 0.18, 42, 98)),
+        aggression=round(
+            clamp(67 + (76 - skills["discipline"]) * 0.9 + (6 if role == "D" else 0), 32, 95)
+        ),
+        consistency=round(clamp(59 + minutes / 135 + age_bonus, 43, 94)),
+    )
     return dict(
         **p,
+        style=style,
+        traits=traits,
         pos=pos,
         role=role,
         skills=skills,

@@ -1,3 +1,4 @@
+import { matchCall, variants } from "./match/calls";
 import { db, type Match, type Moment } from "./model";
 
 // Cycle through each type of call without changing a replay on every render.
@@ -10,25 +11,35 @@ export function describe(m: Match, e: Moment, index: number) {
   const subject = who.charAt(0).toUpperCase() + who.slice(1);
   const gen = p?.genitive ?? who;
   const n = m.events.slice(0, index).filter((x) => x.kind === e.kind).length;
-  const pick = (...options: string[]) =>
-    options[
-      ((m.commentaryKey ?? m.number) + n + e.kind.length) % options.length
-    ];
+  const pick = variants(m, e, n);
+  const detail = matchCall(m, e, index, pick);
+  if (detail) return detail;
   const penalty =
     e.context === "penalty" ||
     (!e.context && index > 0 && m.events[index - 1].kind === "penalty");
   switch (e.kind) {
     case "added":
-      return "Компенсированное время · +" + e.minutes + " мин.";
+      return pick(
+        `Компенсированное время · +${e.minutes} мин.`,
+        `На табло резервного арбитра +${e.minutes}. Время ещё есть.`,
+        `Арбитр смотрит на часы. Играть ещё как минимум ${e.minutes} мин.`,
+      );
     case "switch":
       return "Команды меняются воротами. Ещё 15 минут до возможной серии пенальти.";
     case "own":
       return pick(
         `Автогол! ${subject} прерывает прострел и срезает мяч в свои ворота.`,
         `Рикошет! Последним мяча коснулся ${who}. Судья фиксирует автогол.`,
+        `Вот это неудача! ${subject} пытался разрядить обстановку, а отправил мяч за спину своему вратарю.`,
+        `В свои ворота! ${subject} меняет направление полёта мяча, и голкипер уже бессилен.`,
       );
     case "free":
-      return `Опасный штрафной! ${subject} ставит мяч, вратарь выстраивает стенку.`;
+      return pick(
+        `Опасный штрафной! ${subject} ставит мяч, вратарь выстраивает стенку.`,
+        `Мяч установлен. ${subject} ждёт свистка, голкипер выглядывает из-за стенки.`,
+        `Штрафной на ударной позиции. Попробует пробить ${who}.`,
+        `${subject} отмеряет шаги для разбега. До ворот рукой подать!`,
+      );
     case "plan":
       return (
         {
@@ -44,7 +55,11 @@ export function describe(m: Match, e: Moment, index: number) {
       )[e.plan!];
     case "goal": {
       if (e.context === "free")
-        return `Гол со штрафного! ${subject} обводит стенку и попадает в угол.`;
+        return pick(
+          `Гол со штрафного! ${subject} обводит стенку и попадает в угол.`,
+          `Пробил сам! ${subject} со штрафного отправляет мяч в сетку.`,
+          `Гол! Ни стенка, ни вратарь не спасли. Удар со штрафного исполнил ${who}.`,
+        );
 
       if (penalty)
         return pick(
@@ -70,8 +85,8 @@ export function describe(m: Match, e: Moment, index: number) {
         return (
           pick(
             `Гол после углового! ${subject} выше всех в штрафной.`,
-            `Гол! ${subject} подставляет ногу у дальней штанги.`,
-            `Подача на ближнюю, ${who} головой срезает мяч в сетку!`,
+            `Гол! ${subject} первым добирается до мяча после подачи с угла поля.`,
+            `Угловой обернулся голом! Подачу замыкает ${who}.`,
           ) + assist
         );
       return (
@@ -175,7 +190,11 @@ export function describe(m: Match, e: Moment, index: number) {
         `${subject} слишком жёстко пошёл в стык. Жёлтая карточка.`,
       );
     case "second":
-      return `Вторая жёлтая! ${subject} покидает поле. Команда в меньшинстве.`;
+      return pick(
+        `Вторая жёлтая! ${subject} вынужден покинуть поле.`,
+        `${subject} уже имел предупреждение. Ещё одна жёлтая превращается в красную!`,
+        `Судья лезет в карман. Для ${gen} это второе предупреждение. Удаление!`,
+      );
     case "red":
       return pick(
         `Прямая красная! ${subject} сбил соперника на выходе один на один.`,
@@ -184,6 +203,10 @@ export function describe(m: Match, e: Moment, index: number) {
     case "corner":
       return pick(
         `К угловому флажку подходит ${who}.`,
+        `Защитники спорят, кто кого держит. ${subject} готовится подать угловой.`,
+        `Мяч установлен в секторе. ${subject} ждёт, когда партнёры займут позиции.`,
+        `Угловой! Голкипер командует обороной. У флажка ${who}.`,
+        `В штрафной тесно. С угла поля будет подавать ${who}.`,
         `${subject} подаёт угловой в центр штрафной.`,
         `Угловой. ${subject} поднял руку и разбегается для подачи.`,
         `${subject} закручивает мяч с углового в сторону ворот.`,
@@ -200,6 +223,10 @@ export function describe(m: Match, e: Moment, index: number) {
           ? `Замена. ${subject} выходит вместо ${other.genitive}.`
           : `Замена. Поле покидает ${other?.short}, в игру вступает ${who}.`,
         `Замена. Уходит ${other?.short}. На поле появляется ${who}.`,
+        `Замена. ${subject} получает последние инструкции. К бровке идёт ${other?.short}.`,
+        `Замена. ${subject} уже на газоне. Игру завершил ${other?.short}.`,
+        `Замена. Короткое рукопожатие у кромки поля. В игру входит ${who}, уходит ${other?.short}.`,
+        `Замена. Свежие силы понадобились тренеру. Выходит ${who}, отдыхать отправляется ${other?.short}.`,
         `Замена. ${subject} вступает в игру, а ${other?.short} отправляется на скамейку.`,
       );
     case "offside":
@@ -216,7 +243,12 @@ export function describe(m: Match, e: Moment, index: number) {
     case "extra":
       return "Основное время закончилось вничью. Впереди ещё два тайма по 15 минут.";
     case "end":
-      return "Финальный свисток!";
+      return pick(
+        "Финальный свисток!",
+        "Всё, время истекло! Судья завершает матч.",
+        "Звучит последний свисток. Тренеры пожимают друг другу руки.",
+        "На этом всё! Футболисты идут к своим трибунам.",
+      );
     case "penalty":
       return pick(
         `Судья указывает на точку! Мяч устанавливает ${who}.`,
@@ -225,13 +257,15 @@ export function describe(m: Match, e: Moment, index: number) {
     case "converted":
       return pick(
         `Серия пенальти. ${subject} точно бьёт в угол.`,
-        `Серия пенальти. ${subject} пробил по центру и забил.`,
+        `Серия пенальти. ${subject} отправляет мяч в сетку.`,
+        `Спокойно, без лишних движений. ${subject} реализовал свой удар.`,
         `Серия пенальти. ${subject} переиграл вратаря!`,
       );
     case "missed":
       return pick(
         `Серия пенальти. ${subject} не забивает!`,
-        `Серия пенальти. ${subject} отправляет мяч над перекладиной.`,
+        `Серия пенальти. ${subject} не смог переиграть голкипера.`,
+        `Вздох с трибун! ${subject} упускает шанс с точки.`,
       );
     default:
       return "Игра продолжается.";

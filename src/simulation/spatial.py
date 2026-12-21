@@ -1,26 +1,24 @@
 """Successive actions in a fixed world. Team 0 attacks east, team 1 west.
 
-Five decision windows per game minute. A window represents an action, not one
+Six decision windows per game minute. A window represents an action, not one
 second. The compressed clock skips time between actions (and dead ball waits).
 """
 
 from base64 import b64encode
-from math import hypot
 
 from src.match import foul, record
 from src.simulation import clamp
+from src.simulation.combinations import choose_pass, corner_setup, intercept, loose_ball
 from src.simulation.possession import keeper_forward
+from src.simulation.shape import distance, move, nearest, orient, plan
 from src.simulation.shots import reaction, shot
-from src.squads import roster, slots
+from src.squads import roster
 
 # Wire layout, also in web/src/pitch/filmData.ts. 9 header bytes + 22 triples.
 RESET, PASS, MISS, RUN, WON, LOST, SHOT, GOAL, SAVE, FOUL, CROSS, OFFSIDE = range(12)
 PENALTY_SETUP, CONVERTED, MISSED, OWN_GOAL, DISALLOWED = range(12, 17)
+DEFLECT, RECOVER, EXIT, ERROR = range(17, 21)
 NONE = 255
-
-
-def orient(side, x):
-    return 105 - x if side else x
 
 
 def frame(m, sides, field, action, actor, target, x, y, loft=0):
@@ -44,30 +42,13 @@ def frame(m, sides, field, action, actor, target, x, y, loft=0):
     m["track"] += b64encode(data).decode()
 
 
-def zones(s):
-    result = []
-    for role in "GDMF":
-        count = slots(s["formation"]).count(role)
-        for k in range(count):
-            result.append((role, (k + 0.5) / count - 0.5))
-    return result
-
-
-def distance(a, b):
-    return hypot(a[0] - b[0], a[1] - b[1])
-
-
-def nearest(points, ids, ball):
-    return min(ids, key=lambda j: distance(points[j], ball))
-
-
-def kickoff(m, sides, layouts, active):
+def kickoff(m, sides, active):
     points = [
         [
-            [orient(i, {"G": 6, "D": 23, "M": 38, "F": 49}[role]), 34 + lane * 55]
-            for role, lane in layout
+            [orient(i, min(49, ax * 0.74)), 68 - ay if i else ay]
+            for ax, ay in plan(s, i == m["owner"])
         ]
-        for i, layout in enumerate(layouts)
+        for i, s in enumerate(sides)
     ]
     side = m["owner"]
     j = nearest(points[side], active[side], (52, 34))
@@ -81,70 +62,9 @@ def kickoff(m, sides, layouts, active):
     return field
 
 
-def move(m, sides, field, layouts, active, players, ball, marker):
-    """Move towards role targets, capped by individual speed and remaining energy."""
-    bx, by = ball
-    for i, s in enumerate(sides):
-        own = m["owner"] == i
-        tac = s["tactic"]
-        progress = orient(i, bx)
-        line = clamp(0.65 * progress + 3 + 4 * tac["line"], 9, 61)
-        shift = (by - 34) * 0.37
-        for j, (role, lane) in enumerate(layouts[i]):
-            p = s["xi"][j]
-            if p is None or own and j == field["carrier"]:
-                continue
-            u, v = field["points"][i][j]
-            job = s.get("orders", {}).get(str(p))
-            if role == "G":
-                x = clamp(progress * 0.18 + 1.5, 2, 17)
-                if progress < 18 and not own:
-                    x = min(9, progress * 0.55)
-                y = 34 + shift * 0.41
-            else:
-                y = 34 + lane * (54 + 7 * tac["width"] if own else 45) + shift
-                if own:
-                    x = {
-                        "D": progress * 0.58 + 8,
-                        "M": progress * 0.69 + 23,
-                        "F": progress * 0.55 + 48,
-                    }[role]
-                    x += tac["style"] * 3
-                    if job == "run":
-                        x += 8
-                    elif job == "false9":
-                        x -= 12
-                    elif job == "playmaker":
-                        x, y = progress + 3, 34 + shift
-                    elif job == "wing":
-                        x += 6
-                        y = 5 if lane < 0 else 63
-                    if role == "F" and progress > 65 and job != "wing":
-                        y = 34 + (y - 34) * 0.62
-                else:
-                    x = line + {"D": 0, "M": 14, "F": 29}[role]
-                    if j == marker or job == "press" and distance((u, v), ball) < 19:
-                        x = progress - 1.6
-                        y = by
-                    elif role == "D":
-                        x -= 1.4 * (1 - abs(lane))
-                    if job == "screen":
-                        x, y = line + 6, 34 + shift
-                if job == "hold":
-                    x = min(x, line + 3)
-            x = orient(i, clamp(x, 1, 102))
-            y = clamp(y, 2, 66)
-            pace = players[i][p]["skills"]["speed"]
-            step = (6.25 + pace * 0.054) * (1 - (100 - s["energy"][p]) * 0.003)
-            if not own and j == marker:
-                step *= 1 + 0.17 * tac["press"]
-            w = min(1, step / max(0.01, hypot(x - u, y - v)))
-            field["points"][i][j] = [u + w * (x - u), v + w * (y - v)]
-
-
 def change(m, f, i, j, assist=None):
     m["owner"] = i
-    f.update(carrier=j, last=assist, receive=None)
+    f.update(carrier=j, last=assist, receive=None, wall=False, combo="", carries=0)
 
 
 def strike(m, sides, f, rng, j, x, y, pressure, context="play"):
@@ -152,6 +72,21 @@ def strike(m, sides, f, rng, j, x, y, pressure, context="play"):
     s = sides[i]
     p = s["xi"][j]
     f["points"][i][j] = [orient(i, x), y]
+    if context in ("free", "penalty"):
+        opp = f["points"][1 - i]
+        opp[0] = [orient(i, 104), 34]
+        wall = [a for a in range(1, 11) if sides[1 - i]["xi"][a] is not None][:4]
+        if context == "free":
+            for k, a in enumerate(wall):
+                opp[a] = [orient(i, x + 9.2), y + (34 - y) * 0.34 + 1.15 * (k - 1.5)]
+        else:
+            for side in range(2):
+                for a in range(1, 11):
+                    if side == i and a == j:
+                        continue
+                    point = f["points"][side][a]
+                    if orient(i, point[0]) > 84:
+                        point[:] = [orient(i, 81 + side * 3), 5 + a * 5.5]
     if context == "corner":
         frame(m, sides, f, CROSS, s["setpiece"], p, orient(i, x), y, 10)
     elif context != "play":
@@ -177,6 +112,8 @@ def strike(m, sides, f, rng, j, x, y, pressure, context="play"):
             point=[round(x, 1), round(y, 1)],
             player=p,
             pressure=pressure,
+            combo=f.get("combo", "") if context == "play" else "",
+            rushed=bool(m["minute"] >= 76 and m["score"][i] <= m["score"][1 - i]),
             receive=f["receive"] if context == "play" else None,
             assist=assist,
             frame=len(m["track"]) // 100,
@@ -194,26 +131,45 @@ def strike(m, sides, f, rng, j, x, y, pressure, context="play"):
     f["points"][1 - i][0] = [orient(i, 102), dest if saved else 34 + (dest - 34) * 0.5]
     outcome = {"goal": GOAL, "save": SAVE, "disallowed": DISALLOWED}.get(kind, SHOT)
     frame(m, sides, f, outcome, p, keeper, orient(i, end), dest, 2)
+    if event:
+        event["keeper"] = keeper
+        event["direction"] = 1 if dest > 34 else -1
     if goal:
         m["owner"] = 1 - i
         f["period"] = -1
     else:
+        if kind in ("woodwork", "clearance") or saved and rng.random() < 0.30:
+            active = [
+                [
+                    a
+                    for a, pid in enumerate(side["xi"])
+                    if a and pid is not None and roster(m["teams"][k], side)[pid]["role"] != "G"
+                ]
+                for k, side in enumerate(sides)
+            ]
+            rx, ry = rng.uniform(88, 97), clamp(dest + rng.uniform(-10, 10), 14, 54)
+            frame(m, sides, f, DEFLECT, p, keeper, orient(i, rx), ry, 3)
+            side, a, winner = loose_ball(f, sides, i, active, rx, ry)
+            change(m, f, side, a)
+            frame(m, sides, f, RECOVER, winner, NONE, *f["points"][side][a], 1)
+            record(m, side, "rebound", winner, frame=len(m["track"]) // 100 - 1)
+            f["combo"] = "rebound"
+            return
         change(m, f, 1 - i, 0)
         if not saved:
             frame(m, sides, f, RESET, keeper, NONE, *f["points"][1 - i][0])
 
 
 def sequence(m, sides, rng):
-    layouts = [zones(s) for s in sides]
     players = [roster(t, s) for t, s in zip(m["teams"], sides)]
     active = [
         [j for j, p in enumerate(s["xi"]) if j and p is not None and players[i][p]["role"] != "G"]
         for i, s in enumerate(sides)
     ]
     f = m.get("field")
-    for _ in range(5):
+    for _ in range(6):
         if not f or f["period"] != m["period"]:
-            f = kickoff(m, sides, layouts, active)
+            f = kickoff(m, sides, active)
         i = m["owner"]
         o = 1 - i
         s = sides[i]
@@ -241,17 +197,49 @@ def sequence(m, sides, rng):
         bonus = (
             mood + 2 * tac["style"] + 3 * (m["talks"][i] == "push") - 3 * (m["talks"][o] == "focus")
         )
+        traits = players[i][p]["traits"]
+        mental = players[o][q]["traits"]
+        form = (
+            (((m["number"] * 31 + p * 17 + i * 13) % 21 - 10) / 10)
+            * (100 - traits["consistency"])
+            * 0.12
+        )
+        bonus += form + (players[i][s["captain"]]["traits"]["leadership"] - 75) * 0.055
+        if m["minute"] > 75:
+            bonus += (traits["composure"] - 75) * 0.10
+        tasked = other.get("marking", {}).get(str(q))
+        if tasked and tasked["target"] == p:
+            press += 0.75 if tasked["mode"] == "press" else 0.45
         pressure = clamp((10 - d) / 10 + 0.12 * press + 0.13 * (opposition == "press"), 0, 1.3)
         m["stats"][i]["possession"] += 1
         m["touches"].append([i, round(x, 1), round(y, 1)])
         release = points[:]
         limit = max(52.5, x, sorted(orient(i, opp[a][0]) for a in [0, *active[o]])[-2])
-        move(m, sides, f, layouts, active, players, ball, mark)
+        move(m, sides, f, active, players, ball, mark)
+        style = players[i][p]["style"]
+        # Occasional bad control under pressure, particularly when tired.
+        if (
+            j
+            and x < 46
+            and d < 5
+            and rng.random()
+            < 0.009 + (100 - traits["composure"]) * 0.0004 + (100 - s["energy"][p]) * 0.00022
+        ):
+            frame(m, sides, f, ERROR, p, q, *opp[mark])
+            record(m, i, "mistake", p, rival=q, frame=len(m["track"]) // 100 - 1)
+            change(m, f, o, mark)
+            f["combo"] = "mistake"
+            continue
         if j and x > 82 and distance(ball, opp[0]) < 6 and rng.random() < 0.3:
-            frame(m, sides, f, LOST, p, other["xi"][0], *opp[0])
+            frame(m, sides, f, EXIT, p, other["xi"][0], *opp[0])
+            record(m, o, "sweep", other["xi"][0], rival=p, frame=len(m["track"]) // 100 - 1)
             change(m, f, o, 0)
             continue
-        if j and d < 6 and rng.random() < 0.097 + 0.012 * press:
+        if (
+            j
+            and d < 6
+            and rng.random() < 0.079 + 0.012 * press + (mental["aggression"] - 67) * 0.001
+        ):
             foul(m, o, other, rng, q)
             if other["xi"][mark] is None:
                 active[o].remove(mark)
@@ -261,27 +249,62 @@ def sequence(m, sides, rng):
                 strike(m, sides, f, rng, s["xi"].index(s["penalty"]), 94, 34, 0, "penalty")
                 break
             if 74 < x < 89 and abs(y - 34) < 17 and rng.random() < 0.62:
+                if s.get("free") == "layoff" or (
+                    s.get("free", "auto") == "auto" and x < 78 and abs(y - 34) > 10
+                ):
+                    taker = s["xi"].index(s["setpiece"])
+                    points[taker] = [orient(i, x), y]
+                    a = max(
+                        (a for a in active[i] if a != taker),
+                        key=lambda a: players[i][s["xi"][a]]["skills"]["distance"],
+                    )
+                    points[a] = [orient(i, x - 2), y + (-6 if y > 34 else 6)]
+                    frame(m, sides, f, RESET, s["setpiece"], NONE, *points[taker])
+                    frame(m, sides, f, PASS, s["setpiece"], s["xi"][a], *points[a])
+                    record(
+                        m, i, "layoff", s["setpiece"], s["xi"][a], frame=len(m["track"]) // 100 - 1
+                    )
+                    change(m, f, i, a, s["setpiece"])
+                    f["combo"] = "layoff"
+                    continue
                 record(m, i, "free", s["setpiece"])
                 strike(m, sides, f, rng, s["xi"].index(s["setpiece"]), x, y, 0, "free")
                 break
-            f.update(last=None, receive=None)
+            change(m, f, i, j)
             continue
         if j and x > 76 and d < 7 and rng.random() < 0.15 + 0.04 * tac["width"]:
             m["stats"][i]["corners"] += 1
             joined = keeper_forward(m, i, rng)
             if joined:
                 record(m, i, "forward", s["xi"][0])
-            record(m, i, "corner", s["setpiece"])
+            routine = s.get("corner", "auto")
+            record(m, i, "corner", s["setpiece"], routine=routine)
             taker = s["xi"].index(s["setpiece"])
-            points[taker] = [orient(i, 104), 1 if y < 34 else 67]
-            frame(m, sides, f, RESET, s["setpiece"], NONE, *points[taker])
+            pool = corner_setup(points, opp, active, i, taker, y < 34, joined)
+            if routine == "short":
+                a = pool[0]
+                points[a] = [orient(i, 96), 5 if y < 34 else 63]
+                frame(m, sides, f, RESET, s["setpiece"], NONE, *points[taker])
+                frame(m, sides, f, PASS, s["setpiece"], s["xi"][a], *points[a])
+                change(m, f, i, a, s["setpiece"])
+                f["combo"] = "short"
+                break
             if rng.random() < 0.39:
-                pool = [a for a in active[i] if a != taker] + ([0] if joined else [])
                 h = rng.choices(
                     pool, weights=[players[i][s["xi"][a]]["skills"]["header"] ** 2 for a in pool]
                 )[0]
-                strike(m, sides, f, rng, h, rng.randint(93, 100), rng.randint(27, 41), 0, "corner")
+                ty = 34 + (-1 if y < 34 else 1) * (
+                    4 if routine == "near" else -5 if routine == "far" else rng.randint(-7, 7)
+                )
+                tx = rng.randint(93, 100)
+                # Select the aerial challenger before the restart to avoid a cross-field jump.
+                home = nearest(points, pool, (orient(i, tx), ty))
+                points[h], points[home] = points[home], points[h]
+                points[h] = [orient(i, tx - 3), ty + 2]
+                frame(m, sides, f, RESET, s["setpiece"], NONE, *points[taker])
+                strike(m, sides, f, rng, h, tx, ty, 0, "corner")
             else:
+                frame(m, sides, f, RESET, s["setpiece"], NONE, *points[taker])
                 frame(m, sides, f, MISS, s["setpiece"], other["xi"][0], *opp[0], 10)
                 change(m, f, o, 0)
             break
@@ -298,13 +321,26 @@ def sequence(m, sides, rng):
             f["period"] = -1
             break
         desire = (
-            0.19 + (x - 78) * 0.034 - abs(y - 34) * 0.014 + (skill["finish"] - 74 + bonus) * 0.005
+            0.124
+            + (x - 78) * 0.034
+            - abs(y - 34) * 0.018
+            + (skill["finish"] - 74 + bonus) * 0.005
+            + 0.11 * (f.get("carries", 0) > 0)
+            + 0.12 * (style == "target" and f.get("combo") == "cross")
+            - 0.09 * (d > 6 and x < 88 and not f.get("carries"))
+            + 0.16 * (f.get("combo") == "rebound")
+            - 0.11 * (style == "creator")
         )
         if j and x > 77 and rng.random() < clamp(desire, 0.03, 0.92):
             strike(m, sides, f, rng, j, x, y, pressure * 10 - bonus)
             break
         if j and d < 4.2:
-            risk = 0.20 + 0.15 * pressure + (defender["tackle"] - skill["dribble"] - bonus) * 0.005
+            risk = (
+                0.215
+                + 0.15 * pressure
+                + 0.035 * (players[o][q]["style"] == "stopper")
+                + (defender["tackle"] - skill["dribble"] - bonus) * 0.005
+            )
             if rng.random() < clamp(risk, 0.12, 0.76):
                 frame(m, sides, f, LOST, p, q, *opp[mark])
                 change(m, f, o, mark)
@@ -313,6 +349,11 @@ def sequence(m, sides, rng):
         dribble = (
             0.295
             + (0.19 if x > 62 else 0)
+            + 0.13 * (x > 70 and d > 6 and not f.get("carries"))
+            + 0.16 * (style == "dribbler")
+            + 0.11 * (style == "runner" and d > 6)
+            - 0.16 * (style == "creator")
+            - 0.065 * f.get("carries", 0)
             + 0.0026 * (skill["dribble"] + skill["speed"] - 150)
             - pressure * 0.11
         )
@@ -323,47 +364,31 @@ def sequence(m, sides, rng):
         if j and rng.random() < dribble:
             if not f["receive"]:
                 f["receive"] = [round(x, 1), round(y, 1)]
-            speed = (5.2 + skill["speed"] * 0.04) * (s["energy"][p] / 200 + 0.5)
+            speed = (2.1 + skill["speed"] * 0.053) * (s["energy"][p] / 200 + 0.5)
             dy = clamp((34 - y) * 0.34, -5, 5) if x > 63 else rng.uniform(-4, 4)
+            if d < 6:
+                dy = clamp(dy * 0.45 + (3.4 if y > opp[mark][1] else -3.4), -5, 5)
+                speed *= 0.72
+            f["carries"] = f.get("carries", 0) + 1
             points[j] = [orient(i, min(101, x + speed)), clamp(y + dy, 2, 66)]
             frame(m, sides, f, RUN, p, NONE, *points[j])
             continue
-        best = -1e9
-        for a in active[i]:
-            if a == j:
-                continue
-            tx, ty = points[a]
-            forward = orient(i, tx) - x
-            length = distance(ball, points[a])
-            receiving = s.get("orders", {}).get(str(s["xi"][a]))
-            score = (
-                forward * 0.36 - abs(length - 16 - 9 * tac["passing"]) * 0.45 + rng.uniform(0, 19)
-            )
-            score += (
-                6 * (receiving == "playmaker")
-                + 3 * (receiving == "run")
-                + abs(ty - 34) * tac["width"] * 0.28
-            )
-            if s["xi"][a] == f["last"]:
-                score += 4 * (job == "false9")
-            if orient(i, release[a][0]) > limit:
-                score -= 15
-            if score > best:
-                best = score
-                dest = a
+        dest, combo = choose_pass(
+            f, i, j, s, active[i], active[o], release, limit, players[i][p], pressure, rng
+        )
         tx, ty = points[dest]
         length = distance(ball, (tx, ty))
         cross = x > 69 and abs(y - 34) > 13 and abs(ty - 34) < 13
         closest = nearest(opp, active[o], (tx, ty))
         # Offside is measured at release, with two opposing players between receiver and goal.
         if orient(i, release[dest][0]) > limit:
-            record(m, i, "offside")
+            record(m, i, "offside", s["xi"][dest], p)
             frame(m, sides, f, OFFSIDE, p, s["xi"][dest], tx, ty)
             change(m, f, o, closest)
             frame(m, sides, f, RESET, other["xi"][closest], NONE, *opp[closest])
             continue
         risk = (
-            0.058
+            0.063
             + 0.005 * max(0, length - 13)
             + pressure * 0.13
             + 0.11 * cross
@@ -376,11 +401,21 @@ def sequence(m, sides, rng):
         risk += 0.06 * (distance(opp[closest], (tx, ty)) < 4)
         loft = 8 if cross or length > 30 else 1
         if rng.random() < clamp(risk, 0.045, 0.58):
+            closest = intercept(ball, (tx, ty), active[o], opp)
             frame(m, sides, f, MISS, p, other["xi"][closest], *opp[closest], loft)
             change(m, f, o, closest)
         else:
             frame(m, sides, f, CROSS if cross else PASS, p, s["xi"][dest], tx, ty, loft)
+            if (
+                combo
+                and (combo != "diagonal" or x > 46)
+                and m["minute"] - f.get("lastCall", -5) >= 4
+            ):
+                record(m, i, combo, p, s["xi"][dest], frame=len(m["track"]) // 100 - 1)
+                f["lastCall"] = m["minute"]
             change(m, f, i, dest, p)
+            f["wall"] = j != 0 and length < 21 and x > 34 and combo != "wall"
+            f["combo"] = combo or ("cross" if cross else "")
 
 
 def penalties(m, sides):

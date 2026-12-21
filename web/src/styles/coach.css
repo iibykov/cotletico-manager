@@ -1,0 +1,206 @@
+.tacticsMode {
+  margin: 0 auto 20px;
+  max-width: 570px;
+  border: 1px solid var(--line);
+}
+.boardField {
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  isolation: isolate;
+}
+.boardField button {
+  position: absolute;
+  background: var(--lime);
+  font-size: clamp(11px, 1vw, 16px);
+  font-weight: 900;
+  color: #082015;
+  border-radius: 100%;
+  width: 7.25%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1.6px solid #082015;
+  box-shadow: 0 2px 6px #0005;
+  cursor: grab;
+}
+.boardField button.chosen {
+  box-shadow:
+    0 0 0 3px #fff,
+    0 6px 12px #0008;
+  z-index: 2;
+  background: #fff;
+}
+.boardField button:active {
+  cursor: grabbing;
+}
+.boardField button:disabled {
+  background: #ffbf68;
+  opacity: 1;
+}
+.whiteboard select {
+  max-width: 100%;
+  min-width: 0;
+}
+.tip {
+  margin: 0 0 16px;
+  padding: 14px 20px;
+  border: 1px solid #85cbed41;
+  border-radius: 12px;
+  background: #16383b;
+  font-size: 14px;
+}
+.tip h4 {
+  display: flex;
+  align-items: center;
+  color: #8fd9f9;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.tip svg {
+  width: 17px;
+}
+.traits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 18px;
+  font-size: 13px;
+  margin: 12px 0;
+}
+.traits b {
+  color: #8ed8ff;
+}
+.cameraTools,
+.theatreScore {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  margin: 10px 0;
+}
+.cameraTools label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.cameraTools input {
+  accent-color: var(--lime);
+  width: 16px;
+  height: 16px;
+}
+.cameraTools select {
+  padding: 7px 8px;
+  max-width: 44%;
+}
+.cameraTools button {
+  padding: 8px;
+}
+.cameraTools button svg {
+  width: 20px;
+  height: 20px;
+}
+.theatreScore {
+  font: 600 clamp(17px, 2.4vw, 27px) var(--heading);
+  justify-content: center;
+  gap: 20px;
+}
+.film.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: #041410;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(6px, 1vw, 18px);
+  overflow: auto;
+}
+.film.expanded > * {
+  width: min(100%, 1080px);
+  flex-shrink: 0;
+  margin-block: 3px;
+}
+.film.expanded .grass {
+  flex: 1 1 auto;
+  min-height: 110px;
+  width: 100%;
+  object-fit: contain;
+  background: radial-gradient(ellipse, #1d644f, #0d382b);
+}
+.film.expanded .secondary {
+  min-height: 28px;
+  font-size: 12px;
+}
+.film.expanded .filmLabel {
+  font-size: 16px;
+}
+.film.expanded .filmBar button {
+  min-width: 44px;
+}
+body:has(.expanded) {
+  overflow: hidden;
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .film.expanded {
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    grid-template-rows: repeat(7, auto);
+    align-content: center;
+    gap: 4px;
+  }
+  .film.expanded .grass {
+    grid-row: 1/8;
+    grid-column: 1;
+    height: 93dvh;
+  }
+  .film.expanded > *:not(.grass) {
+    grid-column: 2;
+    font-size: 11px;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .film.expanded select {
+    font-size: 11px;
+    padding: 4px;
+  }
+  .film.expanded .filmControls select:first-child {
+    max-width: 65%;
+  }
+}
+@media (max-width: 600px) {
+  .cameraTools,
+  .tacticsMode button,
+  .whiteboard .tabs button,
+  .traits {
+    font-size: 11px;
+  }
+  .cameraTools select {
+    padding: 6px 3px;
+  }
+  .whiteboard h3 {
+    font-size: 16px;
+  }
+  .whiteboard .between {
+    gap: 4px;
+  }
+  .traits {
+    grid-template-columns: 1fr;
+  }
+}
+.paper .story {
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.brief {
+  color: #b5cfc4;
+  font-size: 14px;
+  display: block;
+  text-align: left;
+  margin: 6px 0 16px;
+}
+.brief:hover {
+  color: var(--lime);
+}

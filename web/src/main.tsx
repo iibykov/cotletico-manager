@@ -62,7 +62,7 @@ function App() {
   const [settings, show] = useState(false);
   const [replay, review] = useState<Match>();
   const [speed, setSpeed] = useState(
-    Number(localStorage.getItem("speed")) || 2,
+    Number(localStorage.getItem("speed")) || 1,
   );
   const [seed, input] = useState(localStorage.getItem("seed") || "");
   const [autoplay, autostart] = useState(false);
@@ -206,7 +206,7 @@ function App() {
       {home ? (
         <main className="shell hero">
           <div className="eyebrow">
-            <span /> Чемпионат мира · Катар 2022 · v2.0
+            <span /> Чемпионат мира · Катар 2022 · v{db.shapes ? "2.2" : "2.0"}
           </div>
           <h1>
             COTLETICO
@@ -406,7 +406,9 @@ function App() {
                   localStorage.setItem("engine", e.target.value);
                 }}
               >
-                <option value="spatial">2.0 · Живой футбол</option>
+                <option value="spatial">
+                  {db.shapes ? "2.2" : "2.0"} · Живой футбол
+                </option>
                 <option value="classic">Классический</option>
               </select>
             </label>

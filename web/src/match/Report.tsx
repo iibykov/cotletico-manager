@@ -22,7 +22,17 @@ function commentary(m: Match, e: Moment, index: number) {
   );
 }
 
-export function Report({ m }: { m: Match }) {
+export function Report({
+  m,
+  control,
+  pace,
+  advice,
+}: {
+  m: Match;
+  control?: () => void;
+  pace?: number;
+  advice?: React.ReactNode;
+}) {
   const labels = {
     possession: "Владение",
     shots: "Удары",
@@ -36,9 +46,10 @@ export function Report({ m }: { m: Match }) {
   return (
     <>
       <div className="cols matchcols">
-        <Pitch m={m} />
+        <Pitch m={m} control={control} pace={pace} />
 
         <section className="panel pad">
+          {advice}
           <h3>Трансляция</h3>
           <div className="feed">
             {[...m.events].reverse().map((e, i) => (

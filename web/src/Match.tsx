@@ -11,6 +11,7 @@ import {
 import { type Controls, type Talk, type Match } from "./model";
 import { Talks } from "./Coaching";
 import type { StadiumAudio } from "./sound";
+import { Assistant } from "./Coach";
 import { Report } from "./match/Report";
 import { Scoreboard } from "./match/Scoreboard";
 import { useBroadcast, type SoloProps } from "./match/useBroadcast";
@@ -43,7 +44,7 @@ export function MatchView(props: MatchProps) {
           "room" in props && props.room
         )}
       </Scoreboard>
-      <Report m={m} />
+      <Report m={m} advice={!replay && <Assistant m={m} g={g} />} />
     </>
   );
 }
@@ -128,7 +129,12 @@ function SoloMatch(props: SoloProps) {
           </>
         )}
       </Scoreboard>
-      <Report m={m} />
+      <Report
+        advice={<Assistant m={m} g={g} />}
+        m={m}
+        pace={speed}
+        control={!review && !m.halftime ? () => run(!running) : undefined}
+      />
     </>
   );
 }

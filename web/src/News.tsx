@@ -1,6 +1,7 @@
 import { useState } from "react";
 import {
   db,
+  clock,
   name,
   type Controls,
   type TournamentState,
@@ -8,7 +9,15 @@ import {
 } from "./model";
 import { FixtureRow, Team } from "./ui";
 
-const answers: Record<string, string> = {
+import {
+  fans,
+  forecast,
+  interview,
+  matchStory,
+  controversy,
+} from "./newspaper";
+
+const legacy: Record<string, string> = {
   credit: "Всё решили ребята. Завтра у всей команды выходной.",
   calm: "Давайте сначала посмотрим запись. У меня с последним повтором ещё есть вопросы.",
   blame: "На тренировке у нас другой футбол. Кто-нибудь видел, куда он делся?",
@@ -17,45 +26,12 @@ function quantity(n: number, forms: [string, string, string]) {
   const i = new Intl.PluralRules("ru-RU").select(n);
   return n + " " + forms[i === "one" ? 0 : i === "few" ? 1 : 2];
 }
-function reaction(m: Match) {
-  const kinds = m.events.map((e) => e.kind);
-  if (kinds.includes("disallowed"))
-    return "Повтор посмотрели все, кроме соседа. Он до сих пор празднует.";
-  if (kinds.includes("woodwork"))
-    return "В следующем матче попрошу место подальше от штанги. До сих пор звенит.";
-  if (kinds.includes("forward"))
-    return "Когда вратарь побежал на угловой, я уже встал у своих ворот. На всякий случай.";
-  if (kinds.includes("own"))
-    return "Самая точная передача вечера, и ведь никто не просил!";
-  if (m.pens) return "Пенальти закончились. Где мой пульсометр?";
-  if (m.score[0] === m.score[1])
-    return "Ничья. У каждого тренера теперь своя версия, кто потерял два очка.";
+function published(g: TournamentState, m: Match, team: string, option: string) {
   return (
-    name(m.winner!) +
-    " сегодня в порядке. С таким составом я бы тоже справился!"
-  );
-}
-function headline(m: Match) {
-  const [a, b] = m.teams.map(name),
-    w = m.winner && name(m.winner);
-  const late = m.events.some((e) => e.kind === "goal" && e.minute >= 88);
-  const hero = m.events.find(
-    (e) => e.kind === "goal" && m.teams[e.side] === m.winner,
-  );
-  const star = hero && db.teams[m.teams[hero.side]].players[hero.player!].short;
-  if (m.number === 64) return w + " — чемпион мира! Кубок нашёл хозяина";
-  if (m.pens)
-    return "Лотерея без билетов. " + w + " проходит дальше по пенальти";
-  if (!w && !m.score[0]) return a + " и " + b + " оставили сетки чистыми";
-  if (!w) return "Поровну! " + a + " и " + b + " делят очки";
-  if (m.teams.some((t) => db.teams[t].rating > db.teams[m.winner!].rating + 5))
-    return w + " удивляет фаворита. Букмекеры закрыли ноутбуки";
-  if (late) return "Развязка под занавес. " + w + " забирает победу";
-  if (Math.abs(m.score[0] - m.score[1]) >= 3)
-    return w + " устраивает голевое пиршество";
-  return star
-    ? star + " забивает, " + w + " побеждает"
-    : w + " берёт верх в упорной борьбе";
+    g.interviewEdition?.includes(m.number + "/" + team)
+      ? interview(m, team).answers
+      : legacy
+  )[option];
 }
 function Achievements({ g }: { g: TournamentState }) {
   const team = g.team || g.champion;
@@ -147,26 +123,29 @@ function Achievements({ g }: { g: TournamentState }) {
 export function News({ g, open, send, busy }: Controls) {
   const days = Array.from(new Set(g.results.map((m) => m.date))).reverse();
   const [selected, pick] = useState("");
-  const day = selected || days[0];
+  const recent = g.results.filter((m) => m.teams.includes(g.team)).at(-1);
+  const day = selected || (!g.champion && recent?.date) || days[0];
+  const [feature, choose] = useState<number>();
   const issue = g.results.filter((m) => m.date === day);
-  const lead = issue.find((m) => m.teams.includes(g.team)) || issue.at(-1);
+  const lead =
+    issue.find((m) => m.number === feature) ||
+    issue.find((m) => m.teams.includes(g.team)) ||
+    issue.at(-1);
   const next = g.live || g.pending[0];
   const cover = lead || next;
-  const recent = g.results.filter((m) => m.teams.includes(g.team)).at(-1);
+
   const key = recent && recent.number + "/" + g.team;
   const upcoming = (day && g.results.find((m) => m.date > day)) || next;
-  const prediction =
-    upcoming &&
-    upcoming.teams
-      .slice()
-      .sort((a, b) => db.teams[b].rating - db.teams[a].rating);
+  const story = lead && matchStory(lead);
+  const conference = recent && interview(recent, g.team);
   const drama = issue
+    .slice()
+    .sort((a, b) => Number(b === lead) - Number(a === lead))
     .flatMap((m) => m.events.map((e) => ({ m, e })))
     .find(({ e }) =>
       ["disallowed", "coach", "red", "second", "bench", "own"].includes(e.kind),
     );
   const star = g.ranking[0];
-  const top = lead && lead.stats[0].shots > lead.stats[1].shots ? 0 : 1;
   return (
     <>
       <div className="paperHead">
@@ -180,7 +159,10 @@ export function News({ g, open, send, busy }: Controls) {
           <select
             aria-label="Номер газеты"
             value={day}
-            onChange={(e) => pick(e.target.value)}
+            onChange={(e) => {
+              pick(e.target.value);
+              choose(undefined);
+            }}
           >
             {days.map((d) => (
               <option key={d} value={d}>
@@ -205,9 +187,7 @@ export function News({ g, open, send, busy }: Controls) {
                 {db.stadiums[cover.stadium].name}　/　{cover.stage}
               </small>
               <h2>
-                {lead
-                  ? headline(lead)
-                  : "Мяч в центре. Кто увезёт кубок из Катара?"}
+                {story?.headline ?? "Мяч в центре. Кто увезёт кубок из Катара?"}
               </h2>
               {lead && (
                 <p>
@@ -218,18 +198,19 @@ export function News({ g, open, send, busy }: Controls) {
                   {lead.stats.map((a) => a.onTarget).join(" – ")}.
                 </p>
               )}
+              {story?.body && <p className="story">{story.body}</p>}
+              {story?.note && (
+                <div className="mt-4">
+                  <small>Тактический блокнот</small>
+                  <p>{story.note}</p>
+                </div>
+              )}
               {drama && (
                 <div className="controversy">
-                  <b>Разбор на повышенных тонах · {drama.e.minute}′</b>
+                  <b>Разбор на повышенных тонах · {clock(drama.e)}</b>
                   <p>
                     {drama.m.teams.map(name).join(" — ")}.{" "}
-                    {drama.e.kind === "disallowed"
-                      ? "VAR отменил гол. В студии уже четвёртый раз ставят на паузу один и тот же кадр."
-                      : drama.e.kind === "own"
-                        ? "После автогола защитники попросили перепроверить, в какую сторону атакует команда."
-                        : drama.e.kind === "coach" || drama.e.kind === "bench"
-                          ? "После гола на скамейке закипели страсти. Четвёртый арбитр оказался в центре внимания."
-                          : "После удаления тренер и судья разошлись во взглядах на правила."}
+                    {controversy(drama.m, drama.e)}
                   </p>
                 </div>
               )}
@@ -239,30 +220,38 @@ export function News({ g, open, send, busy }: Controls) {
             <h3>Матчи выпуска</h3>
             {issue.length ? (
               issue.map((m) => (
-                <FixtureRow key={m.number} m={m} open={open} me={g.team} />
+                <div key={m.number}>
+                  <FixtureRow m={m} open={open} me={g.team} />
+                  {m !== lead && (
+                    <button
+                      className="brief"
+                      onClick={() => {
+                        choose(m.number);
+                        document
+                          .querySelector(".paper")
+                          ?.scrollIntoView({ block: "start" });
+                      }}
+                    >
+                      {matchStory(m).headline} →
+                    </button>
+                  )}
+                </div>
               ))
             ) : (
               <p>Первый номер выйдет после стартовой встречи.</p>
             )}
           </section>
-          {prediction && (
+          {upcoming && (
             <section className="panel pad">
               <h3>Прогноз · Лев Бровкин</h3>
               <p className="mt-3">
                 {upcoming.teams.map(name).join(" — ")}.{" "}
-                {Math.abs(
-                  db.teams[prediction[0]].rating -
-                    db.teams[prediction[1]].rating,
-                ) < 2
-                  ? "По составам почти равны. Ставлю на 1–1 в основное время."
-                  : "Мой фаворит — " +
-                    name(prediction[0]) +
-                    ". По силе состава жду победу в один мяч."}
+                {forecast(upcoming)}{" "}
               </p>
               <small>Колонка перед ближайшим матчем</small>
             </section>
           )}
-          {g.champion && star && (
+          {g.champion && day === days[0] && star && (
             <section className="panel pad">
               <div className="eyebrow">Премия года · 2022</div>
               <h2 className="my-3">🥩 Золотая котлета</h2>
@@ -276,20 +265,23 @@ export function News({ g, open, send, busy }: Controls) {
           )}
         </div>
         <aside className="stack">
-          {recent && key && (
+          {recent && key && conference && (
             <section className="panel pad">
               <h3>Микрофон · Вера Пасова</h3>
+              <small>
+                После вашей последней игры ·{" "}
+                {recent.date.split("-").reverse().join(".")}
+              </small>
               <p className="my-3">
-                {recent.teams.map(name).join(" — ")}.{" "}
-                {recent.winner === g.team
-                  ? "Кого похвалите за эту победу?"
-                  : "Что скажете болельщикам после этого матча?"}
+                {recent.teams.map(name).join(" — ")}. {conference.q}{" "}
               </p>
               {g.interviews?.[key] ? (
-                <blockquote>«{answers[g.interviews[key]]}»</blockquote>
+                <blockquote>
+                  «{published(g, recent, g.team, g.interviews[key])}»
+                </blockquote>
               ) : (
                 <>
-                  {Object.entries(answers).map(([answer, text]) => (
+                  {Object.entries(conference.answers).map(([answer, text]) => (
                     <button
                       className="quote"
                       key={answer}
@@ -312,24 +304,12 @@ export function News({ g, open, send, busy }: Controls) {
           <section className="panel pad">
             <h3>Голос трибун</h3>
             {lead ? (
-              <>
-                <p className="post">
-                  <b>@у_углового</b>
-                  {quantity(lead.stats[top].shots, [
-                    "удар",
-                    "удара",
-                    "ударов",
-                  ])}{" "}
-                  у сборной «{name(lead.teams[top])}»!{" "}
-                  {lead.score[top]
-                    ? "Ещё пару повторов, и я сам научусь так бить."
-                    : "Может, пора проверить размер ворот?"}
+              fans(lead).map(([handle, text]) => (
+                <p className="post" key={handle}>
+                  <b>{handle}</b>
+                  {text}
                 </p>
-                <p className="post">
-                  <b>@диванный_мистер</b>
-                  {reaction(lead)}
-                </p>
-              </>
+              ))
             ) : (
               <p className="post">
                 <b>@сектор_Б</b>Билеты есть. Голос пока тоже. Начинаем?
@@ -339,9 +319,10 @@ export function News({ g, open, send, busy }: Controls) {
               m.teams.map((t) => {
                 const a = g.interviews?.[m.number + "/" + t];
                 return (
-                  a && (
+                  a &&
+                  (m !== recent || t !== g.team) && (
                     <p className="post" key={m.number + t}>
-                      <b>Тренер · {name(t)}</b>«{answers[a]}»
+                      <b>Тренер · {name(t)}</b>«{published(g, m, t, a)}»
                     </p>
                   )
                 );

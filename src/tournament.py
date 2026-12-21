@@ -16,7 +16,7 @@ def new(team, seed, engine="spatial"):
         team=team,
         seed=seed,
         engine=engine,
-        states={t: fresh(t) for t in TEAMS},
+        states={t: fresh(t, positional=engine == "spatial") for t in TEAMS},
         results=[],
         live=None,
         pending=fixtures(),
@@ -53,6 +53,7 @@ def start(g):
 
 
 def recover(s, m, i, team):
+    s.pop("marking", None)
     for p, val in enumerate(s["energy"]):
         s["energy"][p] = min(100, val + 27)
         s["injury"][p] = max(0, s["injury"][p] - 1)

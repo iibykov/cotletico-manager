@@ -46,6 +46,21 @@ export function MarketTotal({
   );
 }
 
+const styles: Record<string, string> = {
+  keeper: "Вратарь",
+  creator: "Диспетчер",
+  dribbler: "Дриблёр",
+  runner: "Рывки за спину",
+  target: "Игра на завершении",
+  stopper: "Отбор мяча",
+  balanced: "Универсал",
+};
+const personality: Record<string, string> = {
+  leadership: "Лидерство",
+  composure: "Хладнокровие",
+  aggression: "Агрессивность",
+  consistency: "Стабильность",
+};
 export function PlayerProfile({
   players,
   index,
@@ -118,6 +133,21 @@ export function PlayerProfile({
             </div>
           ))}
       </div>
+      {p.traits && (
+        <>
+          <h4>Стиль · {styles[p.style!]}</h4>
+          <div className="traits">
+            {Object.entries(p.traits).map(([k, v]) => (
+              <div className="between" key={k}>
+                {personality[k]} <b>{v}</b>
+              </div>
+            ))}
+          </div>
+          <p className="muted mb-4">
+            Игровая модель характера по возрасту, практике и навыкам.
+          </p>
+        </>
+      )}
       <h4>Год до ЧМ · Клубные матчи</h4>
       {s ? (
         <div className="formStrip">

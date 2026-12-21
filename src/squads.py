@@ -100,7 +100,20 @@ def slots(formation):
     return "G" + "".join(role * int(n) for role, n in zip("DMF", formation.split("-"), strict=True))
 
 
-def fresh(team, edition=2022):
+def preferences(formation):
+    """Preferred positions for each slot, from the left touchline to the right."""
+    d, m, f = map(int, formation.split("-"))
+    backs = ["CB"] * 3 if d == 3 else ["LB LWB"] + ["CB"] * (d - 2) + ["RB RWB"]
+    middle = {
+        3: ["CM CAM", "CDM", "CM CAM"],
+        4: ["LM", "CDM", "CM CAM", "RM"],
+        5: ["LM", "CM", "CDM", "CM CAM", "RM"],
+    }[m]
+    forwards = {1: ["ST"], 2: ["LW SS", "ST RW"], 3: ["LW", "ST SS", "RW"]}[f]
+    return [pos.split() for pos in ["GK", *backs, *middle, *forwards]]
+
+
+def fresh(team, edition=2022, positional=False):
     n = len(roster(team, {"edition": edition}))
     s = dict(
         edition=edition,
@@ -118,6 +131,8 @@ def fresh(team, edition=2022):
         penalty=None,
         setpiece=None,
     )
+    if positional:
+        s["positional"] = True
     auto(team, s)
     return s
 
@@ -159,10 +174,14 @@ def auto(team, s):
     if len(pool) < 11:
         raise ValueError("Недостаточно доступных игроков")
     s["xi"] = []
-    for role in slots(s["formation"]):
+    lanes = preferences(s["formation"]) if s.get("positional") else [[]] * 11
+    for role, preferred in zip(slots(s["formation"]), lanes, strict=True):
         i = max(
             pool,
-            key=lambda i: (players[i]["role"] == role, effective(players[i], s["energy"][i], role)),
+            key=lambda i: (
+                players[i]["role"] == role,
+                effective(players[i], s["energy"][i], role) + 8 * (players[i]["pos"] in preferred),
+            ),
         )
         s["xi"].append(i)
         pool.remove(i)
@@ -213,4 +232,14 @@ def choose(team, s, form, xi, tactic, roles, live=None):
                 )
             )
             live["used"][side].append(new)
+    if live and live.get("field"):
+        field = live["field"]
+        old = s["xi"]
+        points = field["points"][side]
+        # Swapping positions changes destinations, not where a player is standing.
+        vacant = iter(k for k, id in enumerate(old) if id not in xi or id is None)
+        indices = [old.index(id) if id is not None and id in old else next(vacant) for id in xi]
+        field["points"][side] = [points[k] for k in indices]
+        if live["owner"] == side:
+            field["carrier"] = indices.index(field["carrier"])
     s.update(formation=form, xi=xi, tactic=tactic, **roles)

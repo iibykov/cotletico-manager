@@ -113,7 +113,7 @@ def foul(m, side, s, rng, player=None):
     if draw >= 0.164 or len([i for i in s["xi"] if i is not None]) <= 7:
         return
     second = player in m["booked"][side]
-    if second and "track" in m and draw > 0.045:
+    if second and "track" in m and draw > 0.030:
         return
     if draw >= 0.006:
         stat["yellow"] += 1

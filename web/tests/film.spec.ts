@@ -42,3 +42,13 @@ test("highlights preserve the approach to a shot and keep the shoot-out", () => 
   expect(sequence(match, 0, 20)).toEqual(match.slice(14, 21));
   expect(sequence(match, 0, 35)).toEqual(match.slice(34, 36));
 });
+
+test("the ball loses height and speed on successive bounces", () => {
+  const a = frame(0, 8),
+    b = { ...frame(1, 17), z: 1 };
+  expect(ballAt(a, b, 0.315).z).toBeCloseTo(1);
+  expect(ballAt(a, b, 0.63).z).toBeCloseTo(0);
+  expect(ballAt(a, b, 0.63).x).toBeCloseTo(7.3);
+  expect(ballAt(a, b, 0.815).z).toBeCloseTo(0.32);
+  expect(ballAt(a, b, 1).x).toBeCloseTo(10);
+});

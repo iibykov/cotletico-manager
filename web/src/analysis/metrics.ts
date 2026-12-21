@@ -83,7 +83,7 @@ function calculate(m: Match) {
       if (kind === 1 || kind === 10) actor.ok++;
       passes.push({ f, x, y: pos.y });
     }
-    if (kind === 4 || kind === 5) {
+    if ([4, 5, 19, 20].includes(kind)) {
       const defender = get(1 - side, q);
       actor.duels++;
       defender.duels++;
@@ -91,9 +91,9 @@ function calculate(m: Match) {
       else defender.won++;
     }
     if (kind === 8) get(1 - side, q).saves++;
-    if (x <= 42 && [2, 4, 5, 9].includes(kind)) {
+    if (x <= 42 && [2, 4, 5, 9, 20].includes(kind)) {
       pressing[1 - side].attempts++;
-      if (kind === 2 || kind === 5) pressing[1 - side].won++;
+      if (kind === 2 || kind === 5 || kind === 20) pressing[1 - side].won++;
     }
   }
   for (const e of m.events) {

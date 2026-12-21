@@ -17,6 +17,10 @@ export const actions = [
   "Пенальти · не забит",
   "Автогол",
   "VAR · отменён",
+  "Отскок",
+  "Подбор",
+  "Выход вратаря",
+  "Ошибка",
 ];
 export type Point = { id: number; x: number; y: number; side: number };
 export type Frame = {
@@ -72,8 +76,8 @@ export function sequence(data: Frame[], mode: number, focus?: number) {
   const show = new Set<number>();
   for (const f of data) {
     if (
-      f.kind >= 12 ||
-      (mode === 1 ? [6, 7, 8, 10, 11] : [7, 8]).includes(f.kind)
+      (f.kind >= 12 && f.kind <= 18) ||
+      (mode === 1 ? [6, 7, 8, 10, 11, 19, 20] : [7, 8]).includes(f.kind)
     )
       for (let i = f.index - (mode === 1 ? 6 : 4); i <= f.index; i++)
         show.add(i);
@@ -95,6 +99,13 @@ export function ballAt(a: Frame, b: Frame, progress: number) {
       Math.abs(Math.sin(2 * Math.PI * t));
     const pos = Math.min(1, t + lead);
     return { x: a.x + dx * pos, y: a.y + dy * pos, z: 0 };
+  }
+  if (b.kind === 17) {
+    // Peak height and forward speed drop with each bounce.
+    const u = t < 0.63 ? t / 0.63 : (t - 0.63) / 0.37;
+    const z = 4 * u * (1 - u) * b.z * (t < 0.63 ? 1 : 0.32);
+    const progress = t < 0.63 ? u * 0.73 : 0.73 + u * 0.27;
+    return { x: a.x + dx * progress, y: a.y + dy * progress, z };
   }
   const shot = [6, 7, 8, 13, 14, 15, 16].includes(b.kind);
   const fraction = Math.min(1, shot ? t / 0.69 : t);

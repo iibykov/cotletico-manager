@@ -131,9 +131,13 @@ def shot(
         quality = 0.65 * skill(shooter, "distance") + 0.35 * skill(shooter, "pass")
     else:
         quality = skill(shooter, "distance" if x < 87 else "finish")
+    if attempt and attempt.get("rushed"):
+        quality += (shooter["traits"]["composure"] - 75) * 0.3
     xg = expected_goals(x, y, context, quality, defense, keeper)
     if attempt:
         setup["frame"] = attempt["frame"]
+        if attempt.get("combo"):
+            setup["combo"] = attempt["combo"]
         if context == "play":
             xg = round(clamp(xg + 0.023, 0.025, 0.36), 3)
     location = dict(x=x, y=y, xg=xg, shape=shape, **setup)

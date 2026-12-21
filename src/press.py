@@ -10,6 +10,7 @@ def interview(game, team, number, answer):
     if key in archive:
         raise ValueError("Интервью уже опубликовано")
     archive[key] = answer
+    game.setdefault("interviewEdition", []).append(key)
     if not game["champion"]:
         s = game["states"][team]
         s["morale"] = max(25, min(95, s["morale"] + {"credit": 2, "calm": 1, "blame": -2}[answer]))

@@ -185,6 +185,7 @@ class Room:
                 }
             data["game"] = dict(
                 interviews=g.get("interviews", {}),
+                interviewEdition=g.get("interviewEdition", []),
                 engine=g.get("engine", "classic"),
                 team=team,
                 squad=g["states"][team],

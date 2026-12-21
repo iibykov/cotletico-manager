@@ -2,6 +2,8 @@ type PlayerName = { name: string; short: string; genitive: string };
 export type Player = {
   number?: number;
   birth?: string;
+  style?: string;
+  traits?: Record<string, number>;
   adjusted?: boolean;
   skills?: Record<string, number>;
   market?: {
@@ -32,6 +34,8 @@ export type Nation = {
   rating: number;
 };
 export type Catalog = {
+  preferences: Record<string, string[][]>;
+  shapes: Record<string, Record<"attack" | "defend", [number, number][]>>;
   teams: Record<string, Nation>;
   groups: Record<string, string[]>;
   formations: string[];
@@ -50,6 +54,11 @@ export type Fixture = {
   stadium: number;
 };
 export type Moment = {
+  rival?: number;
+  keeper?: number;
+  direction?: number;
+  routine?: string;
+  combo?: string;
   added?: number;
   minutes?: number;
   plan?: string;
@@ -87,6 +96,15 @@ export type Match = Fixture & {
   winner: string | null;
 };
 export type Squad = {
+  marking?: Record<number, { target: number; mode: "tight" | "press" }>;
+  board?: Partial<
+    Record<
+      "attack" | "defend",
+      { formation: string; points: [number, number][] }
+    >
+  >;
+  corner?: string;
+  free?: string;
   orders?: Record<number, string>;
   morale: number;
   previous: number[];
@@ -130,6 +148,7 @@ export type Game = TournamentState & {
 };
 export type TournamentState = {
   interviews?: Record<string, string>;
+  interviewEdition?: string[];
   engine?: "spatial" | "classic";
   team: string;
   champion: string | null;

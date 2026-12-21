@@ -310,3 +310,73 @@ test("friends resume with their private keys, retaining the chat", async ({
     await friend.close();
   }
 });
+
+test("coach moves a fullback, saves both phases and watches the match from behind goal", async ({
+  page,
+}) => {
+  await career(page);
+  await button(page, "Состав").click();
+  await button(page, "Тактическая доска").click();
+  const fullback = page.locator(".boardField button").nth(1);
+  const pos = await fullback.boundingBox();
+  await page.mouse.move(pos!.x + pos!.width / 2, pos!.y + pos!.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(
+    pos!.x + pos!.width / 2 + 40,
+    pos!.y + pos!.height / 2 + 45,
+    { steps: 6 },
+  );
+  await page.mouse.up();
+  expect((await fullback.boundingBox())!.x).toBeGreaterThan(pos!.x + 30);
+  const coords = await fullback.getAttribute("style");
+  await page.getByRole("button", { name: /^Без мяча/ }).click();
+  await page.getByLabel("Схема фазы").selectOption("5-4-1");
+  await page.getByLabel("Кого опекать").selectOption({ index: 1 });
+  await button(page, "Давить при приёме").click();
+  await page.getByLabel("Угловой", { exact: true }).selectOption("far");
+  await page.getByLabel("Штрафной", { exact: true }).selectOption("layoff");
+  await button(page, "Применить").click();
+  await expect(page.locator("h1")).toHaveText("Аргентина");
+  await page.reload();
+  await page.getByRole("button", { name: /Продолжить · Аргентина/ }).click();
+  await button(page, "Состав").click();
+  await button(page, "Тактическая доска").click();
+  await expect(fullback).toHaveAttribute("style", coords!);
+  await expect(page.getByRole("button", { name: /^Без мяча/ })).toContainText(
+    "5-4-1",
+  );
+  await expect(button(page, "Давить при приёме")).toHaveClass(/active/);
+  await expect(page.getByLabel("Угловой", { exact: true })).toHaveValue("far");
+  await expect(page.getByLabel("Штрафной", { exact: true })).toHaveValue(
+    "layoff",
+  );
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    390,
+  );
+  await button(page, "Обзор").click();
+  await button(page, "Симуляция").click();
+  await page.getByLabel("Камера").selectOption("1");
+  await button(page, "Во весь экран").click();
+  await expect(page.locator(".theatreScore")).toContainText("Аргентина");
+  await page.getByLabel("Камера").selectOption("2");
+  await expect(page.locator(".expanded .grass > g").first()).toHaveAttribute(
+    "transform",
+    /matrix/,
+  );
+  await button(page, "Свернуть").click();
+  await button(page, "Повторы").click();
+  await page.getByLabel("Камера").selectOption("2");
+  await expect(page.getByLabel("Замедлять голы")).toBeChecked();
+  await expect(page.locator(".filmLabel")).toBeVisible();
+  await button(page, "Газета").click();
+  await expect(page.locator(".paper .story")).toBeVisible();
+  const issue = page.getByLabel("Номер газеты");
+  const day = await issue.inputValue();
+  const article = await page.locator(".paper").innerText();
+  await issue.selectOption({ index: 0 });
+  await issue.selectOption(day);
+  await expect(page.locator(".paper")).toHaveText(article, {
+    useInnerText: true,
+  });
+});
