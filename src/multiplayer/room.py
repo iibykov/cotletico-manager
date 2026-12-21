@@ -5,6 +5,7 @@ import time
 from dataclasses import dataclass, field
 
 from src.coaching import TALKS, speech
+from src.press import interview
 from src.schedule import tables
 from src.tournament import awards, new, play, seek, start
 
@@ -15,6 +16,10 @@ class Room:
     host: str
     lan: bool
     invite: str
+    internet: bool = False
+    names: dict = field(default_factory=dict)
+    messages: list = field(default_factory=list)
+    sent: dict = field(default_factory=dict)
     game: dict | None = None
     ready: set[str] = field(default_factory=set)
     skips: set[str] = field(default_factory=set)
@@ -93,6 +98,26 @@ class Room:
 
     def act(self, d):
         team = self.members[d.token]
+        if d.action == "interview" and self.game:
+            interview(self.game, team, d.number, d.answer)
+            self.rev += 1
+            return
+        if d.action == "chat":
+            text = d.text.strip()
+            if not text or time.monotonic() - self.sent.get(team, -100) < 0.65:
+                raise ValueError("Подождите немного перед отправкой")
+            self.sent[team] = time.monotonic()
+            self.messages.append(
+                dict(
+                    team=team,
+                    text=text,
+                    minute=(self.game and self.game["live"] or {}).get("minute"),
+                    id=self.rev,
+                )
+            )
+            self.messages = self.messages[-60:]
+            self.rev += 1
+            return
         if d.action == "poll":
             return
         if d.epoch != self.epoch:
@@ -135,6 +160,9 @@ class Room:
         data = dict(
             team=team,
             players=list(self.members.values()),
+            names=self.names,
+            messages=self.messages,
+            internet=self.internet,
             host=token == self.host,
             invite=self.invite,
             actors=sorted(self.actors()),
@@ -152,9 +180,12 @@ class Room:
                 live = {
                     k: v
                     for k, v in live.items()
-                    if k not in ("seed", "lines", "talks", "starting", "width")
+                    if k
+                    not in ("seed", "commentaryKey", "lines", "talks", "starting", "width", "field")
                 }
             data["game"] = dict(
+                interviews=g.get("interviews", {}),
+                engine=g.get("engine", "classic"),
                 team=team,
                 squad=g["states"][team],
                 live=live,
@@ -162,7 +193,10 @@ class Room:
                 champion=g["champion"],
             )
             if not partial:
-                data["game"].update(results=g["results"], tables=tables(g), **awards(g))
+                results = [
+                    {k: v for k, v in m.items() if k != "commentaryKey"} for m in g["results"]
+                ]
+                data["game"].update(results=results, tables=tables(g), **awards(g))
             else:
                 data["partial"] = True
         return data

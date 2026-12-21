@@ -17,6 +17,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from src.coaching import TALKS, init_match, prepare, speech
 from src.commands import Lineup
+from src.press import interview
 from src.rooms import mount
 from src.schedule import STADIUMS, tables
 from src.squads import CATALOG, DATA, FORMATIONS, GROUPS, LEGACY, assign, auto
@@ -68,6 +69,8 @@ def save(db, id, rev, g):
 
 def view(id, rev, g, partial=False):
     result = dict(
+        interviews=g.get("interviews", {}),
+        engine=g.get("engine", "classic"),
         edition=next(iter(g["states"].values())).get("edition", 0),
         id=id,
         rev=rev,
@@ -88,14 +91,17 @@ def view(id, rev, g, partial=False):
 
 
 class Create(BaseModel):
+    engine: Literal["spatial", "classic"] = "spatial"
     team: str | None = None
     seed: int | None = Field(None, ge=0, le=2**31 - 1)
 
 
 class Decision(BaseModel):
     rev: int
+    number: int = 0
+    answer: str = ""
     talk: str = "trust"
-    action: Literal["talk", "start", "tick", "skip", "finish", "lineup", "auto"]
+    action: Literal["interview", "talk", "start", "tick", "skip", "finish", "lineup", "auto"]
     steps: int = Field(1, ge=1, le=15)
     lineup: Lineup | None = None
 
@@ -122,7 +128,7 @@ def history():
 def create(data: Create):
     if data.team is not None and data.team not in CATALOG:
         raise HTTPException(422, "Выберите сборную")
-    g = new(data.team, data.seed if data.seed is not None else secrets.randbits(30))
+    g = new(data.team, data.seed if data.seed is not None else secrets.randbits(30), data.engine)
     if not data.team:
         finish(g)
     with connection() as db:
@@ -141,12 +147,16 @@ def decide(id: int, d: Decision):
         rev, g = load(db, id)
         if rev != d.rev:
             raise HTTPException(409, "Игра изменена в другом окне. Обновите страницу.")
-        if g["champion"]:
+        if g["champion"] and d.action != "interview":
             raise HTTPException(409, "Турнир завершён")
         team = g["team"]
+        if not team:
+            raise HTTPException(409, "Нет тренера")
         s = g["states"][team]
         try:
-            if d.action == "talk":
+            if d.action == "interview":
+                interview(g, team, d.number, d.answer)
+            elif d.action == "talk":
                 if d.talk not in TALKS or team not in (g["live"] or g["pending"][0])["teams"]:
                     raise ValueError("Установка недоступна")
                 if g["live"]:

@@ -105,6 +105,7 @@ def test_halftime_survives_reload(tmp_path, monkeypatch):
 def client(monkeypatch, tmp_path):
     monkeypatch.setattr(api, "DB", tmp_path / "isolated.sqlite")
     monkeypatch.setattr(rooms, "rooms", {})
+    monkeypatch.setattr(rooms.archive, "DB", tmp_path / "rooms.sqlite")
     yield TestClient(api.app)
     rooms.rooms.clear()
     rooms.cleanup()
@@ -216,3 +217,90 @@ def test_partial_room_snapshot_is_private_and_requires_the_same_phase(client):
     assert "partial" not in fresh
     assert not {"seed", "states"} & fresh["game"].keys()
     assert not {"seed", "lines", "talks", "starting", "width"} & fresh["game"]["live"].keys()
+
+
+def test_external_guest_isolated_chat_suspend_recovery(client, monkeypatch):
+    def publish(app, cleanup):
+        nonlocal remote
+        remote = TestClient(app)
+        return "https://example.test"
+
+    remote = None
+    monkeypatch.setattr(rooms.tunnel, "start", publish)
+    local = client.post("/api/host", json=dict(team="Japan")).json()
+    host = client.post("/api/host", json=dict(team="Qatar", internet=True, nickname="Кот")).json()
+    code, owner = host["code"], host["token"]
+    assert host["invite"] == "https://example.test/#room=" + code
+    assert remote.get("/api/health").json() == {"guest": True}
+    assert remote.get("/api/games").status_code == 404
+    assert remote.get("/api/catalog").status_code == 200
+    assert remote.post("/api/host", json=dict(team="Japan")).status_code != 200
+    assert (
+        remote.post("/api/room", json=dict(action="preview", code=local["code"])).status_code == 404
+    )
+    assert remote.post("/api/room", content="x" * 17000).status_code == 413
+
+    def send(c, action, token="", status=200, **extra):
+        r = c.post("/api/room", json=dict(code=code, token=token, action=action, **extra))
+        assert r.status_code == status, r.text[:160]
+        if c is remote:
+            assert owner not in r.text
+        return r.json()
+
+    send(remote, "recover", owner, 403)
+    other = send(remote, "join", team="Ecuador", nickname="Тренер")["token"]
+    spectator = send(remote, "join", team="Japan")["token"]
+    msg = send(remote, "chat", other, text=" ⚽ ")
+    assert msg["messages"][0]["text"] == "⚽"
+    assert send(client, "poll", owner)["names"]["Ecuador"] == "Тренер"
+    prep = send(client, "begin", owner, epoch=host["epoch"])
+    send(client, "ready", owner, epoch=prep["epoch"])
+    live = send(remote, "ready", other, epoch=prep["epoch"])
+    assert live["mode"] == "live"
+    rooms.rooms[code].clock -= 2
+    seen = send(remote, "poll", spectator)
+    assert seen["game"]["live"]["track"] and "field" not in seen["game"]["live"]
+    send(remote, "pause", spectator, 409, epoch=live["epoch"])
+    rooms.rooms.clear()
+    send(remote, "recover", other, 404)
+    send(client, "recover", other, 403)
+    resumed = send(client, "recover", owner)
+    assert resumed["mode"] == "paused" and resumed["messages"] == msg["messages"]
+    assert resumed["game"]["live"]["track"].startswith(seen["game"]["live"]["track"])
+    assert send(remote, "recover", other)["team"] == "Ecuador"
+    assert send(client, "suspend", owner) == {"closed": True}
+    send(remote, "poll", other, 404)
+    assert send(client, "recover", owner)["mode"] == "paused"
+    send(client, "close", owner)
+    assert rooms.archive.load(code) is None
+
+
+def test_configured_https_proxy_uses_only_guest_listener(client, monkeypatch):
+    import socket
+
+    import httpx2
+
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        port = sock.getsockname()[1]
+    monkeypatch.setenv("COTLETICO_GUEST_PORT", str(port))
+    monkeypatch.setenv("COTLETICO_PUBLIC_URL", "http://example.test")
+    assert client.post("/api/host", json=dict(team="Qatar", internet=True)).status_code == 409
+    monkeypatch.setenv("COTLETICO_PUBLIC_URL", "https://example.test/")
+    h = client.post("/api/host", json=dict(team="Qatar", internet=True)).json()
+    assert h["invite"].startswith("https://example.test/#room=")
+    with httpx2.Client(base_url=f"http://127.0.0.1:{port}", trust_env=False) as remote:
+        assert remote.get("/api/health").json() == {"guest": True}
+        assert remote.get("/api/games").status_code == 404
+        assert remote.post("/api/host", json=dict(team="England")).status_code != 200
+        other = remote.post(
+            "/api/room", json=dict(action="join", code=h["code"], team="Ecuador")
+        ).json()
+        assert other["team"] == "Ecuador"
+        msg = remote.post(
+            "/api/room",
+            json=dict(action="chat", code=h["code"], token=other["token"], text="Привет!"),
+        )
+        assert msg.json()["messages"][0]["text"] == "Привет!"
+    client.post("/api/room", json=dict(action="close", code=h["code"], token=h["token"]))
+    assert not rooms.tunnel.alive()

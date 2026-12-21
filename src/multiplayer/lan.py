@@ -46,17 +46,21 @@ class GuestServer:
         if self.listener:
             self.listener.should_exit = True
 
-    def start(self, guest, cleanup):
+    def start(self, guest, cleanup, loopback=False, port=0):
         if self.listener and not self.listener.should_exit:
             return self.address
-        host = local_address()
+        host = "127.0.0.1" if loopback else local_address()
         sock = socket.socket()
         try:
-            sock.bind((host, 0))
+            if port:
+                sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            sock.bind((host, port))
             sock.listen()
         except OSError:
             sock.close()
-            raise ValueError("Не удалось открыть комнату в локальной сети") from None
+            raise ValueError(
+                "Не удалось открыть гостевой порт. Проверьте адрес и повторите попытку."
+            ) from None
         self.address = f"http://{host}:{sock.getsockname()[1]}"
         self.listener = uvicorn.Server(
             uvicorn.Config(guest, log_level="warning", access_log=False, lifespan="off")
