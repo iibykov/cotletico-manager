@@ -3,12 +3,13 @@
 from argparse import ArgumentParser
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 
 from src.tournament import finish, new
 
 
-def sample(seed):
-    game = new(None, seed)
+def sample(seed, engine="spatial"):
+    game = new(None, seed, engine)
     finish(game)
     matches = game["results"]
     events = [e for m in matches for e in m["events"]]
@@ -28,12 +29,13 @@ def main():
     parser = ArgumentParser()
     parser.add_argument("--cups", type=int, default=100)
     parser.add_argument("--jobs", type=int, default=2)
+    parser.add_argument("--engine", choices=["spatial", "classic"], default="spatial")
     args = parser.parse_args()
     if min(args.cups, args.jobs) < 1:
         parser.error("Use positive values")
     with ProcessPoolExecutor(args.jobs) as pool:
         winners, goals, shots, draws, pens, keepers, reviews, disallowed = zip(
-            *pool.map(sample, range(args.cups), chunksize=10)
+            *pool.map(partial(sample, engine=args.engine), range(args.cups), chunksize=10)
         )
     n = args.cups
     print(f"{n} cups / {n * 64} games")

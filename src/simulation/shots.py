@@ -69,7 +69,9 @@ def expected_goals(x, y, context, rating, defense, keeper):
     return round(clamp(probability, 0.025, 0.34), 3)
 
 
-def shot(m, i, s, lines, rng, *, penalty=False, corner=False, joined=False, free=False):
+def shot(
+    m, i, s, lines, rng, *, penalty=False, corner=False, joined=False, free=False, attempt=None
+):
     stat = m["stats"][i]
     players = roster(m["teams"][i], s)
     options = [
@@ -84,23 +86,31 @@ def shot(m, i, s, lines, rng, *, penalty=False, corner=False, joined=False, free
     if joined:
         options.append((s["xi"][0], 5))
     p = (
-        s["penalty"]
-        if penalty
-        else s["setpiece"]
-        if free
-        else rng.choices([p for p, w in options], weights=[w for p, w in options])[0]
+        attempt["player"]
+        if attempt
+        else (
+            s["penalty"]
+            if penalty
+            else s["setpiece"]
+            if free
+            else rng.choices([p for p, w in options], weights=[w for p, w in options])[0]
+        )
     )
     context = (
         "penalty" if penalty else "keeper" if p == s["xi"][0] else "corner" if corner else "play"
     )
     if free:
         context = "free"
-    x, y = shot_position(m, i, context)
+    x, y = attempt["point"] if attempt else shot_position(m, i, context)
     keeper, defense, *_ = lines[1 - i]
     shooter = players[p]
     shape = m.get("shape", [{}, {}])[1 - i]
     setup = {}
-    if context == "play":
+    if attempt:
+        if attempt.get("receive"):
+            setup["receive"] = attempt["receive"]
+        defense += attempt["pressure"]
+    elif context == "play":
         motion = Random(m["seed"] ^ 0xBA11)
         pressure = shape.get("press", 0)
         control = (skill(shooter, "dribble") + skill(shooter, "speed")) / 2
@@ -122,6 +132,10 @@ def shot(m, i, s, lines, rng, *, penalty=False, corner=False, joined=False, free
     else:
         quality = skill(shooter, "distance" if x < 87 else "finish")
     xg = expected_goals(x, y, context, quality, defense, keeper)
+    if attempt:
+        setup["frame"] = attempt["frame"]
+        if context == "play":
+            xg = round(clamp(xg + 0.023, 0.025, 0.36), 3)
     location = dict(x=x, y=y, xg=xg, shape=shape, **setup)
     draw = rng.random()
     # Cosmetic and review draws use an independent stream, so a change of wording
@@ -137,7 +151,9 @@ def shot(m, i, s, lines, rng, *, penalty=False, corner=False, joined=False, free
     if draw < xg:
         stat["onTarget"] += 1
         assist = None
-        if not penalty and not free and rng.random() < 0.76:
+        if attempt:
+            assist = attempt.get("assist")
+        elif not penalty and not free and rng.random() < 0.76:
             passers = [j for j, w in options if j != p]
             assist = (
                 s["setpiece"]

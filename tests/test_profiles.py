@@ -75,7 +75,7 @@ def test_legacy_and_current_careers_coexist(tmp_path, monkeypatch):
 def test_controlled_runs_and_first_time_finishes():
     from src.tournament import finish
 
-    g = new(None, 7)
+    g = new(None, 7, engine="classic")
     finish(g)
     shots = [e for m in g["results"] for e in m["events"] if e.get("context") == "play"]
     runs = [e for e in shots if "receive" in e]

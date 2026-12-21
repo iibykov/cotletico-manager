@@ -102,16 +102,19 @@ def automatic_sub(m, side, s):
     )
 
 
-def foul(m, side, s, rng):
+def foul(m, side, s, rng, player=None):
     stat = m["stats"][side]
     stat["fouls"] += 1
-    player = rng.choice([p for p in s["xi"][1:] if p is not None])
+    if player is None:
+        player = rng.choice([p for p in s["xi"][1:] if p is not None])
     draw = rng.random()
     discipline = skill(roster(m["teams"][side], s)[player], "discipline")
     draw *= max(0.65, 1 + (discipline - 75) * 0.012)
     if draw >= 0.164 or len([i for i in s["xi"] if i is not None]) <= 7:
         return
     second = player in m["booked"][side]
+    if second and "track" in m and draw > 0.045:
+        return
     if draw >= 0.006:
         stat["yellow"] += 1
         if not second:

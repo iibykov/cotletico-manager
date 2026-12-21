@@ -7,6 +7,7 @@ from src.match import automatic_sub, record, strength
 from src.simulation.clock import finish_minute, tick
 from src.simulation.possession import keeper_forward, minute
 from src.simulation.shots import reaction
+from src.simulation.spatial import penalties, sequence
 from src.squads import roster
 
 __all__ = ["advance", "keeper_forward", "reaction"]
@@ -65,9 +66,14 @@ def advance(m, states, managed, steps=160, stop_at_half=False):
             dict(line=s["tactic"]["line"], press=s["tactic"]["press"], backs=int(s["formation"][0]))
             for s in squads
         ]
-        minute(m, squads, m["lines"], rng)
+        if "track" in m:
+            sequence(m, squads, rng)
+        else:
+            minute(m, squads, m["lines"], rng)
         adjust_mood(m)
         if finish_minute(m, squads, managed, rng, stop_at_half):
+            if m["pens"] and "track" in m:
+                penalties(m, squads)
             return True
         # Save the next draw before pausing, including at the half-time boundary.
         m["seed"] = rng.getrandbits(52)

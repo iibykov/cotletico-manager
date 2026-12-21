@@ -9,12 +9,13 @@ from src.schedule import fixtures, playoff
 from src.squads import TEAMS, auto, available, fresh, roster
 
 
-def new(team, seed):
+def new(team, seed, engine="spatial"):
     if team is not None and team not in TEAMS:
         raise ValueError("Неизвестная сборная")
     g = dict(
         team=team,
         seed=seed,
+        engine=engine,
         states={t: fresh(t) for t in TEAMS},
         results=[],
         live=None,
@@ -36,6 +37,10 @@ def start(g):
         raise ValueError("Матч недоступен")
     f = g["pending"].pop(0)
     m = kickoff(f, g["seed"] * 100 + f["number"])
+    if g.get("engine") == "spatial" and all(
+        g["states"][t].get("edition") == 2022 for t in m["teams"]
+    ):
+        m.update(track="", engine="spatial")
     for i, t in enumerate(m["teams"]):
         s = g["states"][t]
         if t not in managers(g):
@@ -83,7 +88,7 @@ def play(g, steps=160, stop_at_half=False):
     for i, t in enumerate(m["teams"]):
         recover(g["states"][t], m, i, t)
         recover_mood(g["states"][t], m, i)
-    for k in ("seed", "lines", "phase", "owner", "booked", "hurt", "sent", "out"):
+    for k in ("seed", "field", "shape", "lines", "phase", "owner", "booked", "hurt", "sent", "out"):
         m.pop(k, None)
     g["results"].append(m)
     g["live"] = None
