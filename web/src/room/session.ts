@@ -3,6 +3,9 @@ import type { TournamentState } from "../model";
 export type RoomState = {
   invite: string;
   players: string[];
+  names: Record<string, string>;
+  messages: { team: string; text: string; id: number; minute?: number }[];
+  internet: boolean;
   team: string;
   host: boolean;
   actors: string[];

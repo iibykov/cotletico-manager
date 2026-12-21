@@ -3,9 +3,11 @@ import { expect, test, type Page } from "@playwright/test";
 function button(page: Page, name: string) {
   return page.getByRole("button", { name, exact: true }).first();
 }
-async function career(page: Page) {
+async function career(page: Page, classic = false) {
   await page.goto("/");
   await button(page, "Настройки").click();
+  if (classic)
+    await page.getByLabel("Движок новых турниров").selectOption("classic");
   await page.getByPlaceholder("Случайный").fill("11");
   await button(page, "Готово").click();
   await button(page, "Новая игра").click();
@@ -15,7 +17,7 @@ async function career(page: Page) {
 test("seven matches to the trophy, reports and saved history", async ({
   page,
 }) => {
-  await career(page);
+  await career(page, true);
   for (let i = 0; i < 7; i++) {
     await button(page, "Симуляция").click();
     await expect(page.locator(".scoreboard")).toContainText("Матч завершён");
@@ -100,6 +102,7 @@ test("VAR temporarily holds the score and displays the referee decision", async 
 }) => {
   await page.goto("/");
   await button(page, "Настройки").click();
+  await page.getByLabel("Движок новых турниров").selectOption("classic");
   await page.getByPlaceholder("Случайный").fill("37");
   await page.getByLabel("Скорость трансляции").selectOption("8");
   await button(page, "Готово").click();
@@ -216,4 +219,94 @@ test("historic price, attributes and source credits", async ({ page }) => {
   await button(page, "Настройки").click();
   await page.locator(".credits summary").click();
   await expect(page.locator(".credits")).toContainText("Kaggle");
+});
+
+test("individual instructions, match film, analysis and the daily paper", async ({
+  page,
+}) => {
+  await career(page);
+  await page.getByText("Анализ соперника", { exact: true }).click();
+  await expect(page.locator(".scouting")).toContainText("Саудовская Аравия");
+  await button(page, "Состав").click();
+  await button(page, "Роли").click();
+  const order = page.locator(".orders select").last();
+  await order.selectOption("false9");
+  await button(page, "Применить").click();
+  await button(page, "Состав").click();
+  await button(page, "Роли").click();
+  await expect(order).toHaveValue("false9");
+  await button(page, "Обзор").click();
+  await button(page, "Симуляция").click();
+  await expect(page.locator(".film .grass > g[transform]")).toHaveCount(22);
+  const player = page.getByLabel("Режим просмотра");
+  await player.selectOption("1");
+  await page.getByLabel("Скорость повтора").selectOption("4");
+  await player.selectOption("2");
+  await expect(page.locator(".filmLabel")).toBeVisible();
+  await expect(page.locator(".statList button").first()).toBeVisible();
+  await button(page, "Передачи").click();
+  await expect(page.locator(".laboratory .grass line").first()).toBeVisible();
+  await page.locator(".statList button").first().click();
+  await button(page, "Движение").click();
+  await expect(
+    page.locator('.laboratory circle[fill="url(#warm)"]').first(),
+  ).toBeVisible();
+  await button(page, "Аналитика").click();
+  await page.getByLabel("Сборная 2").selectOption("France");
+  await expect(page.locator(".compareSkill")).toHaveCount(12);
+  await expect(page.getByText("Сборная тура", { exact: true })).toBeVisible();
+  await button(page, "Газета").click();
+  await expect(page.locator(".medal")).toHaveCount(7);
+  await page.locator(".quote").first().click();
+  await expect(page.locator("blockquote")).toContainText("Всё решили ребята");
+  await page.getByLabel("Номер газеты").selectOption({ index: 1 });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator(".paper h2")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    390,
+  );
+  await button(page, "Главное меню").click();
+  await page.getByRole("button", { name: /Продолжить · Аргентина/ }).click();
+  await button(page, "Газета").click();
+  await expect(page.locator("blockquote")).toContainText("Всё решили ребята");
+});
+
+test("friends resume with their private keys, retaining the chat", async ({
+  page,
+  browser,
+}) => {
+  const friend = await browser.newPage();
+  try {
+    await page.goto("/");
+    await button(page, "Играть с друзьями").click();
+    await page.getByLabel("Имя тренера").fill("Тренер");
+    await button(page, "Создать комнату").click();
+    const link = await page.getByLabel("Ссылка для друзей").inputValue();
+    await friend.goto(link);
+    await button(friend, "Присоединиться").click();
+    await friend.locator(".recovery summary").click();
+    const privateKey = await friend.getByLabel("Ключ тренера").inputValue();
+    await friend.getByLabel("Сообщение друзьям").fill("Удачи!");
+    await button(friend, "Отправить").click();
+    await expect(page.locator(".chatStream")).toContainText("Удачи!");
+    await button(page, "Начать турнир").click();
+    await expect(page.getByText("Установка на матч")).toBeVisible();
+    await button(page, "Сохранить и выйти всем").click();
+    await expect(friend.locator("h1")).toHaveText("Комната закрыта");
+    await page.goto("/#friends");
+    await page.getByRole("button", { name: /Продолжить · Катар/ }).click();
+    await expect(page.locator(".chatStream")).toContainText("Удачи!");
+    await friend.goto(link);
+    await friend.reload();
+    await friend.getByLabel("Личный ключ", { exact: true }).fill(privateKey);
+    await button(friend, "Вернуться в турнир").click();
+    await expect(friend.locator(".chatStream")).toContainText("Удачи!");
+    await button(friend, "🥩").click();
+    await expect(page.locator(".chatStream")).toContainText("🥩");
+    page.once("dialog", (dialog) => dialog.accept());
+    await button(page, "Закрыть комнату").click();
+    await expect(friend.locator("h1")).toHaveText("Комната закрыта");
+  } finally {
+    await friend.close();
+  }
 });

@@ -1,3 +1,4 @@
+import { Scouting } from "./analysis/Center";
 import { MarketTotal } from "./PlayerProfile";
 import { Conditions, Talks, Mood } from "./Coaching";
 import { useState } from "react";
@@ -256,6 +257,12 @@ export function Hub({ g, go, send, open, busy }: Controls) {
             <div className="panel pad briefing">
               <h3>Перед матчем</h3>
               <Mood s={g.squad} />
+              {g.engine === "spatial" && (
+                <details className="briefScout">
+                  <summary>Анализ соперника</summary>
+                  <Scouting m={m} team={g.team} results={g.results} />
+                </details>
+              )}
               <Talks
                 choice={g.squad.talk}
                 onChoose={(talk) => send("talk", { talk })}

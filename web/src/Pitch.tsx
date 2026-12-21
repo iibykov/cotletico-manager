@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Film } from "./pitch/Film";
 import { Ground, away } from "./pitch/Ground";
 import { Replay } from "./pitch/Replay";
 import { HeatMap, ShotMap, result } from "./pitch/Maps";
@@ -6,7 +7,7 @@ import { ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
 import { clock, name, playerName, type Match } from "./model";
 import { Flag } from "./ui";
 export function Pitch({ m }: { m: Match }) {
-  const [tab, view] = useState(0),
+  const [tab, view] = useState(m.track !== undefined ? 3 : 0),
     [side, change] = useState(0),
     [pick, select] = useState<number | null>(null),
     [version, restart] = useState(0);
@@ -25,7 +26,12 @@ export function Pitch({ m }: { m: Match }) {
   return (
     <section className="panel pad pitchview">
       <div className="tabs">
-        {["Повторы", "Удары", "Тепловая карта"].map((x, i) => (
+        {[
+          "Повторы",
+          "Удары",
+          "Тепловая карта",
+          ...(m.track !== undefined ? ["Весь матч"] : []),
+        ].map((x, i) => (
           <button
             key={x}
             className={tab === i ? "active" : ""}
@@ -35,117 +41,128 @@ export function Pitch({ m }: { m: Match }) {
           </button>
         ))}
       </div>
-      {tab === 0 ? (
-        <div className="between playname">
-          <button
-            aria-label="Предыдущий момент"
-            disabled={index <= 0}
-            onClick={() => select(index - 1)}
-          >
-            <ChevronLeft />
-          </button>
-          {e ? (
-            <>
-              <Flag t={m.teams[e.kind === "own" ? 1 - e.side : e.side]} />
-              <select
-                aria-label="Выбрать момент"
-                value={index}
-                onChange={(ev) => select(+ev.target.value)}
+      {tab === 3 ? (
+        <Film m={m} />
+      ) : (
+        <>
+          {tab === 0 ? (
+            <div className="between playname">
+              <button
+                aria-label="Предыдущий момент"
+                disabled={index <= 0}
+                onClick={() => select(index - 1)}
               >
-                {clips.map((x, j) => (
-                  <option key={j} value={j}>
-                    {clock(x)} · {playerName(m, x)} · {result[x.kind]}
-                  </option>
-                ))}
-              </select>
-            </>
-          ) : (
-            <small>Ожидаем первый удар</small>
-          )}
-          <button
-            aria-label="Следующий момент"
-            disabled={index >= clips.length - 1}
-            onClick={() => select(index + 1)}
-          >
-            <ChevronRight />
-          </button>
-        </div>
-      ) : (
-        <div className="teamselect">
-          {m.teams.map((t, i) => (
-            <button
-              className={side === i ? "active" : ""}
-              key={t}
-              onClick={() => change(i)}
-            >
-              <Flag t={t} />
-              {name(t)}
-            </button>
-          ))}
-        </div>
-      )}
-      <Ground>
-        {tab === 0 &&
-          (e ? (
-            <Replay
-              key={m.number + "-" + index + "-" + version}
-              e={e}
-              missing={[0, 1].map(
-                (side) =>
-                  m.events
-                    .slice(0, m.events.indexOf(e))
-                    .filter(
-                      (x) =>
-                        x.side === side && ["red", "second"].includes(x.kind),
-                    ).length,
+                <ChevronLeft />
+              </button>
+              {e ? (
+                <>
+                  <Flag t={m.teams[e.kind === "own" ? 1 - e.side : e.side]} />
+                  <select
+                    aria-label="Выбрать момент"
+                    value={index}
+                    onChange={(ev) => select(+ev.target.value)}
+                  >
+                    {clips.map((x, j) => (
+                      <option key={j} value={j}>
+                        {clock(x)} · {playerName(m, x)} · {result[x.kind]}
+                      </option>
+                    ))}
+                  </select>
+                </>
+              ) : (
+                <small>Ожидаем первый удар</small>
               )}
-            />
+              <button
+                aria-label="Следующий момент"
+                disabled={index >= clips.length - 1}
+                onClick={() => select(index + 1)}
+              >
+                <ChevronRight />
+              </button>
+            </div>
           ) : (
-            <circle cx="52.5" cy="34" r="1" fill="white" />
-          ))}
-
-        {tab === 1 && (
-          <ShotMap
-            m={m}
-            shots={shots}
-            open={(shot) => {
-              select(clips.indexOf(shot));
-              view(0);
-            }}
-          />
-        )}
-        {tab === 2 && <HeatMap touches={m.touches} side={side} />}
-      </Ground>
-      {tab === 0 ? (
-        <div className="between pitchinfo">
-          <small>
-            {e
-              ? name(m.teams[e.side]) +
-                (e.xg ? " · " + e.xg.toFixed(2) + " xG" : "")
-              : "Атака слева направо →"}
-          </small>
-          {pick !== null && (
-            <button className="link" onClick={() => select(null)}>
-              Авто
-            </button>
+            <div className="teamselect">
+              {m.teams.map((t, i) => (
+                <button
+                  className={side === i ? "active" : ""}
+                  key={t}
+                  onClick={() => change(i)}
+                >
+                  <Flag t={t} />
+                  {name(t)}
+                </button>
+              ))}
+            </div>
           )}
-          <button
-            disabled={!e}
-            className="link"
-            onClick={() => restart(version + 1)}
-          >
-            <RotateCcw /> Повторить
-          </button>
-        </div>
-      ) : tab === 1 ? (
-        <p className="pitchinfo">
-          <span className="lime">Голы</span> ·{" "}
-          <span style={{ color: away }}>В створ</span> ·{" "}
-          <span style={{ color: "#ffb06a" }}>Мимо</span> · Нажмите на удар для
-          повтора
-        </p>
-      ) : (
-        <p className="pitchinfo">Зоны владения и ударов · Атака →</p>
+          {tab === 0 && e?.frame != null && m.track ? (
+            <Film m={m} focus={e.frame} key={version + "-" + index} />
+          ) : (
+            <Ground>
+              {tab === 0 &&
+                (e ? (
+                  <Replay
+                    key={m.number + "-" + index + "-" + version}
+                    e={e}
+                    missing={[0, 1].map(
+                      (side) =>
+                        m.events
+                          .slice(0, m.events.indexOf(e))
+                          .filter(
+                            (x) =>
+                              x.side === side &&
+                              ["red", "second"].includes(x.kind),
+                          ).length,
+                    )}
+                  />
+                ) : (
+                  <circle cx="52.5" cy="34" r="1" fill="white" />
+                ))}
+
+              {tab === 1 && (
+                <ShotMap
+                  m={m}
+                  shots={shots}
+                  open={(shot) => {
+                    select(clips.indexOf(shot));
+                    view(0);
+                  }}
+                />
+              )}
+              {tab === 2 && <HeatMap touches={m.touches} side={side} />}
+            </Ground>
+          )}
+          {tab === 0 ? (
+            <div className="between pitchinfo">
+              <small>
+                {e
+                  ? name(m.teams[e.side]) +
+                    (e.xg ? " · " + e.xg.toFixed(2) + " xG" : "")
+                  : "Атака слева направо →"}
+              </small>
+              {pick !== null && (
+                <button className="link" onClick={() => select(null)}>
+                  Авто
+                </button>
+              )}
+              <button
+                disabled={!e}
+                className="link"
+                onClick={() => restart(version + 1)}
+              >
+                <RotateCcw /> Повторить
+              </button>
+            </div>
+          ) : tab === 1 ? (
+            <p className="pitchinfo">
+              <span className="lime">Голы</span> ·{" "}
+              <span style={{ color: away }}>В створ</span> ·{" "}
+              <span style={{ color: "#ffb06a" }}>Мимо</span> · Нажмите на удар
+              для повтора
+            </p>
+          ) : (
+            <p className="pitchinfo">Зоны владения и ударов · Атака →</p>
+          )}
+        </>
       )}
     </section>
   );

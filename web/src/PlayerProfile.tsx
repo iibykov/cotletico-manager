@@ -1,6 +1,6 @@
 import type { Player } from "./model";
 
-const labels: Record<string, string> = {
+export const labels: Record<string, string> = {
   pass: "Пас",
   vision: "Видение поля",
   finish: "Завершение",

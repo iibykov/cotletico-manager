@@ -57,6 +57,7 @@ export type Moment = {
   y?: number;
   xg?: number;
   minute: number;
+  frame?: number;
   side: number;
   kind: string;
   player: number | null;
@@ -67,6 +68,7 @@ export type Moment = {
   context?: "free" | "keeper" | "play" | "penalty" | "corner";
 };
 export type Match = Fixture & {
+  track?: string;
   commentaryKey?: number;
   added?: number;
   halftime?: boolean;
@@ -85,6 +87,7 @@ export type Match = Fixture & {
   winner: string | null;
 };
 export type Squad = {
+  orders?: Record<number, string>;
   morale: number;
   previous: number[];
   talk: Talk;
@@ -126,6 +129,8 @@ export type Game = TournamentState & {
   seed: number;
 };
 export type TournamentState = {
+  interviews?: Record<string, string>;
+  engine?: "spatial" | "classic";
   team: string;
   champion: string | null;
   squad: Squad;
@@ -145,6 +150,8 @@ export type Save = {
 };
 export type Screen =
   | "home"
+  | "press"
+  | "analysis"
   | "choose"
   | "history"
   | "hub"

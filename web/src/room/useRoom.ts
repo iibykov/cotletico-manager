@@ -4,6 +4,15 @@ import { mergeRoom, type Reply, type RoomState } from "./session";
 
 export const local = ["localhost", "127.0.0.1"].includes(location.hostname);
 export const key = (code: string) => "cotletico-room/" + code;
+export function savedRooms(): {
+  id: string;
+  team: string;
+  token: string;
+  host: boolean;
+  date: string;
+}[] {
+  return JSON.parse(localStorage.getItem("roomList") || "[]");
+}
 const invitation = location.hash.startsWith("#room=")
   ? location.hash.slice(6)
   : "";
@@ -35,7 +44,24 @@ export function useRoom(onPhase: (mode: RoomState["mode"]) => void) {
     if (v.token) {
       const id = v.code || code;
       sessionStorage.setItem(key(id), v.token);
-      sessionStorage.setItem("recent-room", id);
+      const saved = savedRooms().filter(
+        (x) => x.id !== id || x.token !== v.token,
+      );
+      localStorage.setItem(
+        "roomList",
+        JSON.stringify(
+          [
+            {
+              id,
+              team: v.team,
+              token: v.token,
+              host: v.host,
+              date: new Date().toLocaleDateString("ru-RU"),
+            },
+            ...saved,
+          ].slice(0, 40),
+        ),
+      );
       history.replaceState(null, "", "/#room=" + id);
       setCode(id);
       identify(v.token);
@@ -103,6 +129,11 @@ export function useRoom(onPhase: (mode: RoomState["mode"]) => void) {
               ...extra,
             },
       );
+      if (action === "close" && "closed" in v)
+        localStorage.setItem(
+          "roomList",
+          JSON.stringify(savedRooms().filter((x) => x.id !== code)),
+        );
       return accept(v);
     } catch (e) {
       warn((e as Error).message);
@@ -113,6 +144,7 @@ export function useRoom(onPhase: (mode: RoomState["mode"]) => void) {
 
   return {
     code,
+    token,
     connecting: !!token,
     closed,
     room,

@@ -363,6 +363,48 @@ export function SquadView({ g, go, send, busy }: Controls) {
                 </select>
               </label>
             ))}
+          {tab === 2 && g.engine === "spatial" && (
+            <div className="orders">
+              <h3>Персональные установки</h3>
+              <p className="muted">
+                Действуют в выбранной схеме и сохраняются за игроком при
+                заменах.
+              </p>
+              {s.xi.slice(1).map(
+                (id) =>
+                  id !== null && (
+                    <label key={id} className="between row">
+                      <b>{players[id].short}</b>
+                      <select
+                        aria-label={"Установка · " + players[id].short}
+                        value={s.orders?.[id] || "auto"}
+                        onChange={(e) =>
+                          set({
+                            ...s,
+                            orders: { ...s.orders, [id]: e.target.value },
+                          })
+                        }
+                      >
+                        {Object.entries({
+                          auto: "По позиции",
+                          hold: "Держать позицию",
+                          playmaker: "Плеймейкер",
+                          screen: "Опорник",
+                          wing: "Играть по бровке",
+                          false9: "Ложная девятка",
+                          run: "Забегать за спину",
+                          press: "Прессинговать",
+                        }).map(([v, k]) => (
+                          <option key={v} value={v}>
+                            {k}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ),
+              )}
+            </div>
+          )}
           {g.live && subs > limit && (
             <p className="warning">
               Превышен лимит замен. Верните одного из игроков на поле.

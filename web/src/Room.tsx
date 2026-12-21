@@ -3,12 +3,15 @@ import { ArrowLeft, X } from "lucide-react";
 import { db, date, type Screen, type Match, type Talk } from "./model";
 import { Conditions, Mood } from "./Coaching";
 import { MatchView } from "./Match";
+import { News } from "./News";
+import { Center } from "./analysis/Center";
 import { SquadView } from "./Squad";
 import { Hub, Leaders, Calendar, Bracket } from "./Tournament";
 import { Versus, Team, FixtureRow, Table } from "./ui";
 
+import { Social } from "./room/Social";
 import { RoomEntry } from "./room/RoomEntry";
-import { Lobby, Members } from "./room/Lobby";
+import { Lobby, Members, LinkCheck } from "./room/Lobby";
 import { Decisions } from "./room/Decisions";
 import { local, useRoom } from "./room/useRoom";
 
@@ -55,6 +58,8 @@ export function Rooms() {
     ["tables", "Группы"],
     ["bracket", "Плей-офф"],
     ["leaders", "Лидеры"],
+    ["analysis", "Аналитика"],
+    ["press", "Газета"],
   ] as const;
   return (
     <div className="app">
@@ -87,7 +92,13 @@ export function Rooms() {
       </header>
       <main className="shell content">
         {closed ? (
-          <h1>Комната закрыта</h1>
+          <>
+            <h1>Комната закрыта</h1>
+            <p>
+              Если турнир сохранён, ведущий может снова открыть его в разделе
+              «Играть с друзьями».
+            </p>
+          </>
         ) : !room ? (
           <RoomEntry {...connection} />
         ) : !g ? (
@@ -100,7 +111,11 @@ export function Rooms() {
                 {room.players.length} в турнире · {g.results.length} / 64
               </small>
             </div>
-            {page === "squad" ? (
+            {page === "press" ? (
+              <News {...c} />
+            ) : page === "analysis" ? (
+              <Center {...c} />
+            ) : page === "squad" ? (
               <SquadView {...c} />
             ) : page === "calendar" ? (
               <Calendar {...c} />
@@ -158,13 +173,28 @@ export function Rooms() {
             </details>
           </>
         )}
+        {!closed && room?.internet && room.host && room.game && (
+          <LinkCheck invite={room.invite} />
+        )}
+        {!closed && room && <Social room={room} connection={connection} />}
+        {!closed && room?.host && (
+          <button
+            className="secondary mt-5 mx-auto"
+            disabled={busy}
+            onClick={async () => {
+              await send("suspend");
+            }}
+          >
+            Сохранить и выйти всем
+          </button>
+        )}
         {!closed && room?.host && (
           <button
             className="link mt-5 mx-auto"
             onClick={() => {
               if (
                 window.confirm(
-                  "Закрыть комнату для всех и завершить турнир без сохранения?",
+                  "Закрыть комнату для всех и удалить её сохранение?",
                 )
               )
                 send("close");

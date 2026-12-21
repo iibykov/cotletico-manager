@@ -1,6 +1,8 @@
 import { createRoot } from "react-dom/client";
 import { useEffect, useState, useRef } from "react";
 import {
+  ChartNoAxesCombined,
+  Newspaper,
   ArrowLeft,
   ArrowRight,
   CalendarDays,
@@ -42,6 +44,8 @@ import { Choose, Hub, Leaders, Calendar, Bracket } from "./Tournament";
 import { Rooms } from "./Room";
 import { local } from "./room/useRoom";
 import { MatchView } from "./Match";
+import { News } from "./News";
+import { Center } from "./analysis/Center";
 import { SquadView } from "./Squad";
 
 function App() {
@@ -52,6 +56,9 @@ function App() {
   const [busy, wait] = useState(false);
   const lock = useRef(false);
   const [language, setLanguage] = useState<Language>(initialLanguage);
+  const [engine, chooseEngine] = useState(
+    localStorage.getItem("engine") || "spatial",
+  );
   const [settings, show] = useState(false);
   const [replay, review] = useState<Match>();
   const [speed, setSpeed] = useState(
@@ -100,6 +107,7 @@ function App() {
     if (
       await request("games", {
         team,
+        engine,
         ...(seed !== "" ? { seed: Number(seed) } : {}),
       })
     )
@@ -132,6 +140,8 @@ function App() {
     ["tables", "Группы", Table2],
     ["bracket", "Плей-офф", Waypoints],
     ["leaders", "Лидеры", Medal],
+    ["analysis", "Аналитика", ChartNoAxesCombined],
+    ["press", "Газета", Newspaper],
   ] as const;
   const home = page === "home";
   return (
@@ -151,9 +161,10 @@ function App() {
               {nav
                 .filter(
                   ([id]) =>
-                    id !== "squad" ||
-                    (!g.champion &&
-                      (g.live || g.pending[0]).teams.includes(g.team)),
+                    (id !== "analysis" || g.engine === "spatial") &&
+                    (id !== "squad" ||
+                      (!g.champion &&
+                        (g.live || g.pending[0]).teams.includes(g.team))),
                 )
                 .map(([id, label, Icon]) => (
                   <button
@@ -195,7 +206,7 @@ function App() {
       {home ? (
         <main className="shell hero">
           <div className="eyebrow">
-            <span /> Чемпионат мира · Катар 2022
+            <span /> Чемпионат мира · Катар 2022 · v2.0
           </div>
           <h1>
             COTLETICO
@@ -248,6 +259,30 @@ function App() {
           {page === "history" && (
             <>
               <h1>История турниров</h1>
+              {saves.some((x) => x.champion) && (
+                <section className="panel pad mb-5">
+                  <h3>Зал славы</h3>
+                  <p className="muted">
+                    Завершено турниров ·{" "}
+                    {saves.filter((s) => s.champion).length}　Ваши титулы ·{" "}
+                    {
+                      saves.filter((s) => s.team && s.champion === s.team)
+                        .length
+                    }
+                  </p>
+                  {Array.from(new Set(saves.map((s) => s.champion))).map(
+                    (t) =>
+                      t && (
+                        <div className="row" key={t}>
+                          <Team t={t} />
+                          <strong className="lime ml-auto">
+                            {saves.filter((s) => s.champion === t).length} 🏆
+                          </strong>
+                        </div>
+                      ),
+                  )}
+                </section>
+              )}
               <div className="stack">
                 {!saves.length && (
                   <div className="panel pad">
@@ -285,6 +320,8 @@ function App() {
               </div>
             </>
           )}
+          {page === "press" && <News {...c} />}
+          {page === "analysis" && <Center {...c} />}
           {page === "hub" && <Hub {...c} />}
           {page === "squad" && <SquadView {...c} />}
           {page === "match" && (replay || g?.live) && (
@@ -358,6 +395,19 @@ function App() {
                 </option>
                 <option value="ru">Русский</option>
                 <option value="original">Оригинальное написание</option>
+              </select>
+            </label>
+            <label className="slider block">
+              Движок новых турниров
+              <select
+                value={engine}
+                onChange={(e) => {
+                  chooseEngine(e.target.value);
+                  localStorage.setItem("engine", e.target.value);
+                }}
+              >
+                <option value="spatial">2.0 · Живой футбол</option>
+                <option value="classic">Классический</option>
               </select>
             </label>
             <label className="slider block">
